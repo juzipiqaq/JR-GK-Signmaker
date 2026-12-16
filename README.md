@@ -1,16 +1,16 @@
-# 唐人街 · 导视工坊 | JR-GK Signmaker
+# 导视工坊 | JR-GK Signmaker
 
 **为 Minecraft 轨道交通建设打造的双语导视设计工具。**
 
-唐人街导视工坊（JR-GK Signmaker）是一款基于网页的轨道交通导视设计与批量生产工具。它以日本铁路车站导视和 GK Design 的设计案例为视觉参考，结合 Minecraft 的方块尺度与地图画使用场景，将线路管理、站名牌、站序图和车站动线导视整合在同一个工作空间中。
+导视工坊（JR-GK Signmaker）是一款基于网页的轨道交通导视设计与批量生产工具。它以日本铁路车站导视和 GK Design 的设计案例为视觉参考，结合 Minecraft 的方块尺度与地图画使用场景，将线路管理、站名牌、站序图和车站动线导视整合在同一个工作空间中。
 
-项目最初面向「唐人街MC」轨道交通建设，希望让设计者不必逐张制作和反复修改导视图片，而是以统一的线路资料、组件和排版规则，持续维护一整套风格一致的车站导视系统。
+这个项目源于我自己在 Minecraft 服务器中建设轨道交通的需求。由于需要反复制作和更新大量车站导视图片，我决定自己做一个工具，以统一的线路资料、组件和排版规则来维护整套风格一致的车站导视系统，并将它分享给有类似需求的玩家。
 
-**当前正式版本：V1.0.1（2026-12-16）**
+**当前正式版本：V1.0.2（2026-12-16）**
 
 - [在线使用导视工坊](https://juzipiqaq.github.io/JR-GK-Signmaker/)
 - [查看最新版本与更新记录](https://github.com/juzipiqaq/JR-GK-Signmaker/releases/latest)
-- [下载 V1.0.1 离线 ZIP](https://github.com/juzipiqaq/JR-GK-Signmaker/releases/download/V1.0.1/JR-GK-Signmaker-V1.0.1.zip)
+- [下载 V1.0.2 离线 ZIP](https://github.com/juzipiqaq/JR-GK-Signmaker/releases/download/V1.0.2/JR-GK-Signmaker-V1.0.2.zip)
 
 ## 设计理念
 
@@ -23,11 +23,12 @@
 
 | 功能模块 | 功能说明 |
 | --- | --- |
-| 线路与车站管理 | 创建编号线路或命名线路，编辑中英文站名、线路缩写、线路颜色与可选累计运行时间；支持批量粘贴站名、拖动调整站序和同名站换乘标注。 |
+| 线路与车站管理 | 创建编号线路或命名线路，编辑中英文站名、线路缩写、线路颜色与可选累计运行时间；支持批量粘贴站名、拖动调整站序、一键反转全部车站顺序和同名站换乘标注。 |
 | 自动生成导视 | 选择线路与本站后，自动生成站名牌 A、站名牌 B 或 JR 式站序图，并根据线路数据填充相邻站、首末站等信息。 |
 | 车站动线模板 | 提供站厅指引、出入口、进出站闸机、改札口、换乘指引、双向及单向站台等模板。 |
 | 自由排版 | 新建空白导视，组合箭头、线路标识、目的地方向、出口、双语文字、分隔线、留白和设施图标；支持拖动排序、组件复制、撤销及重做。 |
 | 全局视觉设置 | 统一管理中英文字体，支持自定义线路颜色及重庆轨道交通、东京 Metro、都营地铁、香港地铁等参考色板。 |
+| 外观模式 | 右上角可选择白昼、暗夜或跟随系统，自动记住选择，不影响导出的图像颜色。 |
 | 多画布与工程管理 | 在同一个工程中保留多张导视画布，支持名称管理、浏览器本地自动保存，以及 JSON 导入和导出。 |
 | PNG 与批量导出 | 生成透明背景 PNG，支持自定义文件名、备注、批量选择车站与运行方向，可下载 ZIP，或在支持的浏览器中导出至指定文件夹。 |
 
@@ -39,7 +40,7 @@
 
 ### 2. 建立线路资料
 
-在「线路首页」新建或选择线路，设置线路号或名称、颜色、缩写，再按实际行车顺序填写中英文站名。已有站名表可以使用批量粘贴，并通过拖动调整顺序，最后点击「保存线路」。
+首次打开时从空白线路库开始，不再预置示例线路及站名。在「线路首页」新建或选择线路，设置线路号或名称、颜色、缩写，再按实际行车顺序填写中英文站名。已有站名表可以使用批量粘贴，并通过拖动调整顺序；若需要将首末站完全互换，可以点击「反转站序」。当累计分钟有效且末站时间已填写时，反转功能会自动换算累计时间并保留当前选中的本站。最后点击「保存线路」。
 
 ### 3. 生成并编辑导视
 
@@ -72,9 +73,16 @@
 - 字体使用设备中的可用字体。首选字体缺失时会使用回退字体，因此不同设备的文字宽度与排版效果可能略有差异。
 - 指定文件夹导出依赖浏览器的目录访问能力。若浏览器不支持该功能或没有授权，可以使用 ZIP 下载。
 - 浏览器自动保存的数据不会自动跨设备、浏览器或本地文件与在线网页同步。请定期保存 JSON 工程备份。
-- V1.0.1 的工程 JSON 格式版本为 4，并提供对符合要求的旧版 v2 工程的读取支持。更早的自由排版工程可尝试使用同目录的 `自由排版.html` 打开。
+- V1.0.2 继续沿用工程 JSON 格式版本 4，并提供对符合要求的旧版 v2 工程的读取支持。更早的自由排版工程可尝试使用同目录的 `自由排版.html` 打开。
 
 ## 版本记录
+
+### V1.0.2 · 2026-12-16
+
+- 正式更名为「导视工坊」，统一网页标题、应用名称与新的工程及批量文件名称。
+- 新增白昼、暗夜及跟随系统三种界面外观，保存外观偏好；导出的 PNG 保持原设计色彩。
+- 新增一键反转站序，可自动换算累计分钟并保留选中的本站。
+- 移除内置示例线路及原有站名，新用户从空白线路库开始，保留已有本地保存数据和旧工程兼容。
 
 ### V1.0.1 · 2026-12-16
 
@@ -102,12 +110,12 @@
 
 ## 设计参考与第三方资源
 
-本项目参考日本铁路导视的视觉语言，包括 [GK Design 新宿站导视案例](https://www.gk-design.co.jp/sekkei/jr-east-sign.html)，并使用 [Signmaker](https://github.com/hcrk9/signmaker) 的部分设施图标（MIT License，Copyright © 2026 hachi）。相关第三方许可声明保留于源文件中。线路色板用于设计参考，并非官方色彩规范。
+本项目参考日本铁路导视的视觉语言，包括 [GK Design 新宿站导视案例](https://www.gk-design.co.jp/sekkei/jr-east-sign.html)，特别感谢 [hachi (@hcrk9)](https://github.com/hcrk9) 的开源项目 [Signmaker](https://github.com/hcrk9/signmaker)，本项目使用了其中部分设施图标（MIT License），相关第三方许可声明保留于源文件中。线路色板用于设计参考，并非官方色彩规范。
 
-唐人街导视工坊是独立的 Minecraft 社区创作工具，并非 JR、GK Design 或任何实际轨道交通运营方的官方产品，也不能作为真实车站的施工或安全导视规范。第三方图标的 MIT 许可不等同于本项目整体采用 MIT 许可；本仓库目前未单独声明整体授权许可证。
+导视工坊是独立的 Minecraft 社区创作工具，并非 JR、GK Design 或任何实际轨道交通运营方的官方产品，也不能作为真实车站的施工或安全导视规范。第三方图标的 MIT 许可不等同于本项目整体采用 MIT 许可；本仓库目前未单独声明整体授权许可证。
 
 ## English overview
 
-JR-GK Signmaker is an independent, browser-based design toolkit for Minecraft railway and metro signage. Inspired by Japanese railway wayfinding, it brings bilingual station names, line management, reusable templates, customizable components and batch PNG exports into one workflow. It supports editable JSON projects, configurable Minecraft block-based canvas sizes, and both online and offline use.
+JR-GK Signmaker is an independent, browser-based design toolkit for Minecraft railway and metro signage. Inspired by Japanese railway wayfinding, it brings bilingual station names, line management, reusable templates, customizable components and batch PNG exports into one workflow. It supports editable JSON projects, one-click reversal of station order, light/dark/system appearance modes, configurable Minecraft block-based canvas sizes, and both online and offline use. New projects start with an empty network.
 
 [Open the web app](https://juzipiqaq.github.io/JR-GK-Signmaker/) · [Download a release](https://github.com/juzipiqaq/JR-GK-Signmaker/releases/latest)

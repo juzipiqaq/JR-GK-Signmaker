@@ -1,9 +1,9 @@
-<!doctype html><meta charset=utf-8><title>唐人街 · 导视工坊</title>
+<!doctype html><meta charset=utf-8><title>导视工坊 · 自由排版（旧版）</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font:13px system-ui;color:#223047}header,nav{display:flex;gap:8px;align-items:center;padding:12px 18px;background:white}header{border-bottom:1px solid #ddd}strong{font-size:17px;margin-right:auto}button,input,select{font:inherit;border:1px solid #dce1ea;background:white;border-radius:7px;padding:8px;color:inherit;min-width:0}button{cursor:pointer}button:hover,.on{background:#e0edff;color:#1459c5}.blue{background:#1565e9;color:white}main{display:grid;grid-template-columns:185px 1fr 225px;height:calc(100vh - 64px)}aside{padding:14px;overflow:auto}section{background:radial-gradient(#ced4df 1px,transparent 1px) 0 0/18px 18px,#f1f4f8;display:flex;flex-direction:column;min-width:0}article{margin:auto;width:93%}canvas{width:100%;box-shadow:0 10px 25px #20305024;touch-action:none}small,p{color:#68778c;line-height:2}#layers button,aside select{width:100%;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin:2px 0}label{display:flex;align-items:center;margin:8px 0;gap:6px}input{width:70%;margin-left:auto}nav{flex-wrap:wrap;background:transparent;justify-content:center}footer{text-align:center;padding:20px;color:#607087}
 </style>
-<header><strong>▰　唐人街　/　导视工坊</strong><button onclick="undo()">撤销</button><button onclick="pick.click()">打开工程</button><button onclick="save()">保存 JSON</button><button onclick="png(true)">整格 PNG</button><button class=blue onclick="png()">导出 PNG</button></header>
-<main><aside>版式预设<select id=tpl onchange="preset(+this.value)"><option>工业区 · 站厅</option><option>方向指引牌</option><option>JR 风格 · 站名</option><option>东京地铁 · 站号</option><option>重庆轨道 · 换乘</option></select><p>图层　/　上方优先</p><div id=layers></div></aside>
+<header><strong>▰　导视工坊 / 自由排版（旧版）</strong><button onclick="undo()">撤销</button><button onclick="pick.click()">打开工程</button><button onclick="save()">保存 JSON</button><button onclick="png(true)">整格 PNG</button><button class=blue onclick="png()">导出 PNG</button></header>
+<main><aside>版式预设<select id=tpl onchange="preset(+this.value)"><option>示例站 · 站厅</option><option>方向指引牌</option><option>JR 风格 · 站名</option><option>东京地铁 · 站号</option><option>重庆轨道 · 换乘</option></select><p>图层　/　上方优先</p><div id=layers></div></aside>
 <section><nav><button onclick="add('文字')">Ｔ 文字</button><button onclick="add('矩形')">▰ 色块</button><button onclick="add('圆形')">● 圆形</button><button onclick="add('箭头')">➜ 箭头</button><button onclick="pic.click()">＋ SVG / PNG</button></nav><article><p id=info></p><canvas id=cv></canvas></article><footer>拖动排版　·　方向键微调　·　Shift × 10　·　⌘ D 复制　·　Delete 删除</footer></section>
 <aside>画板<div id=board></div><hr><p>所选图层</p><div id=props></div><button onclick="order(1)">上移</button> <button onclick="order(-1)">下移</button> <button onclick="del()">删除</button><p>地图画尺寸<select onchange="resize(this.value)"><option value="">按比例缩放至…</option><option value="1024">8 格宽</option><option value="1536">12 格宽</option><option value="2048">16 格宽</option></select>每格 128 px，高度按比例取整至像素。</p></aside></main>
 <input hidden type=file id=pick accept=".json"><input hidden type=file id=pic accept="image/png,image/svg+xml,image/jpeg">
@@ -17,9 +17,9 @@ function preset(n){
 mark();let dark=n<2||n===4,F=dark?'#ffffff':'#142235',B='#3a88fe',Y='#ffce29'
 d={w:n<2?1650:1536,h:n<2?192:384,bg:dark?'#101c2e':'#ffffff',a:[]}
 let t=(s,x,y,w,h,c=F)=>item('文字',x,y,w,h,c,s),r=(x,y,w,h,c)=>item('矩形',x,y,w,h,c),a=(i,x,y=64,h=64)=>item('图标',x,y,h,h,F,'',icons[i]),pair=(s,e,x,w)=>{t(s,x,49,w,40);t(e,x,104,w,23)},line=(i,x)=>{r(x,45,9,99,i===1?'#ff2600':B);t(i+'',x+16,49,48,72);t('号线',x+66,58,58,26);t('Line '+i,x+66,98,58,18)}
-if(n<2){a(0,22);line(1,105);line(2,247);pair('临水 城堡 方向','For Mill, Castle',393,288);r(701,30,2,132,'#657182');a(1,723);pair('西口','West Exit',808,105);pair('西改札','West Gate',931,129);r(1080,30,2,132,'#657182');pair(n?'临水 城堡 方向':'全物品 东山 方向',n?'For Mill, Castle':'For M.S., Higashiyama',1100,300);line(2,1421);a(2,1560)}
-if(n===2){t('工业区',603,15,350,108);t('Industrial District',550,145,540,52);r(0,225,1536,47,'#139451');t('临水   Mill',54,291,440,52);t('城堡   Castle   →',1075,291,420,52)}
-if(n===3){item('圆形',70,60,260,260,B);item('圆形',99,89,202,202,'#ffffff');t('02',134,131,137,103);t('工业区',405,45,610,131);t('Industrial District',410,210,720,66);t('→',1250,65,240,190);r(0,350,1536,34,B)}
+if(n<2){a(0,22);line(1,105);line(2,247);pair('目的地 方向','For Destination',393,288);r(701,30,2,132,'#657182');a(1,723);pair('西口','West Exit',808,105);pair('西改札','West Gate',931,129);r(1080,30,2,132,'#657182');pair(n?'目的地 方向':'换乘方向',n?'For Destination':'For Transfer',1100,300);line(2,1421);a(2,1560)}
+if(n===2){t('本站',603,15,350,108);t('Current Station',550,145,540,52);r(0,225,1536,47,'#139451');t('上一站   Previous',54,291,440,52);t('下一站   Next   →',1075,291,420,52)}
+if(n===3){item('圆形',70,60,260,260,B);item('圆形',99,89,202,202,'#ffffff');t('02',134,131,137,103);t('本站',405,45,610,131);t('Current Station',410,210,720,66);t('→',1250,65,240,190);r(0,350,1536,34,B)}
 if(n===4){r(0,0,1536,22,B);a(2,45,105,180);r(270,85,202,210,B);t('2',320,87,121,174);t('换乘 2 号线',535,69,660,98);t('Transfer to Line 2',541,213,640,54);t('西口',1260,99,230,83,Y);t('West Exit',1262,207,230,39,Y)}
 ui(-1)}
 function draw(clean=false){
@@ -43,7 +43,7 @@ cv.onpointerdown=e=>{let [x,y]=pos(e);ui(d.a.findLastIndex(o=>{let u=x-o.x-o.w/2
 cv.onpointermove=e=>{if(drag&&k>=0){let [x,y]=pos(e);Object.assign(d.a[k],{x:Math.round(x-drag[0]),y:Math.round(y-drag[1])});draw()}}
 cv.onpointerup=cv.onpointercancel=()=>{drag=null;ui()}
 onkeydown=e=>{if(e.target.matches('input,select'))return;let s=e.key,m=e.metaKey||e.ctrlKey,o=d.a[k],v=e.shiftKey?10:1;if(m&&s==='z'){e.preventDefault();undo()}else if(o){if(m&&s==='d'){e.preventDefault();mark();d.a.push({...o,x:o.x+20,y:o.y+20});ui(d.a.length-1)}else if(['Delete','Backspace'].includes(s))del();else if(s.startsWith('Arrow')){e.preventDefault();mark();o.x+=v*((s==='ArrowRight')-(s==='ArrowLeft'));o.y+=v*((s==='ArrowDown')-(s==='ArrowUp'));ui()}}}
-function out(h,n){let a=document.createElement('a');a.href=h;a.download='唐人街导视.'+n;a.click()}
+function out(h,n){let a=document.createElement('a');a.href=h;a.download='导视工坊.'+n;a.click()}
 function save(){out(URL.createObjectURL(new Blob([JSON.stringify(d)])),'json')}
 function png(tile=false){if(d.a.some(o=>o.src&&!cache[o.src]?.naturalWidth))return alert('图标未加载完成');draw(true);let c=cv;if(tile){c=document.createElement('canvas');c.width=Math.ceil(d.w/128)*128;c.height=Math.ceil(d.h/128)*128;let ctx=c.getContext('2d');ctx.fillStyle=d.bg;ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(cv,Math.floor((c.width-d.w)/2),Math.floor((c.height-d.h)/2))}out(c.toDataURL(),'png');draw()}
 pic.onchange=()=>{let r=new FileReader;r.onload=()=>add('图标',r.result);r.readAsDataURL(pic.files[0]);pic.value=''}
