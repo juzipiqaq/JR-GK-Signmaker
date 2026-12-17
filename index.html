@@ -1,26 +1,173 @@
-<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>导视工坊 V1.0.2</title>
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>导视工坊 V1.0.5</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font:13px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#20252c;min-width:920px}header,.row,nav,footer{display:flex;align-items:center;gap:8px}header{padding:0 20px;height:64px;border-bottom:1px solid #ddd}b{font-size:16px}i{background:#ffda00;padding:5px 9px;font:bold 21px Arial;margin-right:4px}small,p,summary{color:#727984;line-height:1.7}button,input,select{background:white;font:inherit;border:1px solid #dfe2e7;border-radius:7px;color:inherit;padding:9px;min-width:0}button,select,summary{cursor:pointer}button:hover,.selected{background:#edf4ff;border-color:#77a8ff;color:#115dd5}.primary{background:#1262dd;color:white;border-color:transparent}.grow{flex:1}main{display:grid;grid-template-columns:210px 1fr 238px;height:calc(100vh - 64px)}aside{overflow:auto;padding:20px 16px}h3{font-size:14px;margin:0 0 12px}hr{border:none;border-top:1px solid #e7eaf0;margin:18px 0}section{display:flex;flex-direction:column;background:radial-gradient(#d3d8e0 .8px,transparent 1px) 0 0/16px 16px,#f3f5f8;min-width:0}nav,footer{padding:15px 18px}footer{font-size:12px;color:#68717d}#stage{overflow:auto;flex:1;display:flex;align-items:center;padding:24px}article{width:100%;flex:none}#sheet{position:relative;background:repeating-conic-gradient(#e3e6ea 0 25%,#f8f9fa 0 50%) 0 0/16px 16px;box-shadow:0 4px 20px #20355415;outline:1px solid #c6cdd8}canvas{display:block;width:100%}#hits,#grids,#cue,#hits div{position:absolute;inset:0}#grids,#cue{pointer-events:none}#hits div{cursor:grab;bottom:auto;right:auto}#hits div:hover,#hits .active{outline:2px solid #1374ff;background:#167aff0d;z-index:1}#cue{width:3px;background:#116aff;z-index:2}#library button{display:flex;align-items:center;width:100%;gap:12px;margin:7px 0;text-align:left;cursor:grab;padding:8px}em{font:600 20px Arial;width:53px;height:36px;display:grid;place-items:center;color:black;background:white;border-radius:3px}label{display:block;margin:13px 0 5px;color:#535c69;font-size:12px}aside input,aside select{width:100%}input[type=color]{height:38px;padding:4px}#note{font-size:12px;color:#637184;margin:12px 0}#status{color:#1560c8}aside p{font-size:12px}.row button{flex:1}#top{margin-bottom:12px;font-size:12px;color:#596477}a{color:#155bb0}
-article{margin:auto}#top,#note{white-space:nowrap}#library button{margin:4px 0;padding:5px}em{height:29px}textarea{width:100%;font:inherit;resize:vertical;border:1px solid #ccd5de;padding:6px;border-radius:6px}.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:8px 0}.sw button{height:28px;padding:0;border:2px solid white;box-shadow:0 0 0 1px #ddd;font-size:11px}.sw button:hover{outline:2px solid #2464ef}#library{margin-top:10px}#stage{align-items:safe center}#library button:nth-child(2) em{background:#ffda00}#presets{font-size:12px}[hidden]{display:none!important}main.closed{grid-template-columns:0 1fr 238px}main.closed aside:first-child{visibility:hidden;padding:0}summary{font-weight:600;color:#26344a;font-size:14px}#left button{width:100%;text-align:left;margin:3px 0}#left .tpl{font-size:12px;border:0;background:#f4f6f9}#left .tpl:hover{background:#deebff}#left details{margin-bottom:12px}#home{position:fixed;inset:64px 0 0;overflow:auto;background:#f3f5f8;z-index:8;padding:38px 5vw}#hub{max-width:1100px;margin:auto}#cards{display:grid;grid-template-columns:250px 1fr;gap:20px;margin-top:24px}.panel{background:white;border:1px solid #dee3ea;border-radius:14px;padding:23px;min-width:0}#home h1{font-size:28px;margin:0 0 6px}#home h2{margin:0 0 16px;font-size:17px}#home input,#home select{width:100%}#home input[type=color]{width:55px}#lineList button{display:block;width:100%;text-align:left;margin:8px 0;border-left:7px solid var(--line)}#rows>div,.columns{display:grid;grid-template-columns:30px 34px 1fr 1.4fr 32px;gap:6px;align-items:center;margin:6px 0}#rows button{padding:8px 0}.columns{color:#727984;font-size:12px}#rows{overflow:visible}.generate{margin:12px 0 16px;padding:12px;background:#f4f7fc;border-radius:10px}.generate p{margin:8px 0 0}#cards{align-items:start}.generate select{flex:1}#home .sw{grid-template-columns:repeat(10,1fr)}#home .sw button{font-size:10px}#home .palette input{display:none}#home .palette select{width:48%}#home .palette label{margin-top:6px}#home .palette{margin:8px 0}body.hub main,body.hub .editor{display:none}#lineList{margin-bottom:18px}#hub small{font-size:12px}#left hr{margin:10px 0}#current{max-width:175px}#home button{white-space:nowrap}#tip{color:#2269b7}#home .error{color:#b32f2f}#home #palette{background:#f6f8fb;padding:10px;border-radius:9px}#home #palette input{display:block;width:135px}#home #palette [hidden]{display:none!important}#home #palette select{width:100%}#chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:5px;margin-top:8px}#chips button,#choose{display:flex;align-items:center;gap:8px}#choose:before,#chips button:before{content:'';background:var(--swatch);width:18px;height:18px;border-radius:5px}#facilities{display:grid;grid-template-columns:1fr 1fr;gap:4px}#facilities button{font-size:11px;text-align:center!important;cursor:grab;padding:7px 1px}#facilities img{width:34px;display:block;margin:0 auto 4px}
+*{box-sizing:border-box}
+body{margin:0;font:13px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#20252c;min-width:920px}
+header,.row,nav,footer{display:flex;align-items:center;gap:8px}
+header{padding:0 20px;height:64px;border-bottom:1px solid #ddd}
+b{font-size:16px}
+i{background:#ffda00;padding:5px 9px;font:bold 21px Arial;margin-right:4px}
+small,p,summary{color:#727984;line-height:1.7}
+button,input,select{background:white;font:inherit;border:1px solid #dfe2e7;border-radius:7px;color:inherit;padding:9px;min-width:0}
+button,select,summary{cursor:pointer}
+button:hover,.selected{background:#edf4ff;border-color:#77a8ff;color:#115dd5}
+.primary{background:#1262dd;color:white;border-color:transparent}
+.grow{flex:1}
+main{display:grid;grid-template-columns:210px 1fr 238px;height:calc(100vh - 64px)}
+aside{overflow:auto;padding:20px 16px}
+h3{font-size:14px;margin:0 0 12px}
+hr{border:none;border-top:1px solid #e7eaf0;margin:18px 0}
+section{display:flex;flex-direction:column;background:radial-gradient(#d3d8e0 .8px,transparent 1px) 0 0/16px 16px,#f3f5f8;min-width:0}
+nav,footer{padding:15px 18px}
+footer{font-size:12px;color:#68717d}
+#stage{overflow:auto;flex:1;display:flex;align-items:center;padding:24px}
+article{width:100%;flex:none}
+#sheet{position:relative;background:repeating-conic-gradient(#e3e6ea 0 25%,#f8f9fa 0 50%) 0 0/16px 16px;box-shadow:0 4px 20px #20355415;outline:1px solid #c6cdd8}
+canvas{display:block;width:100%}
+#hits,#grids,#cue,#hits div{position:absolute;inset:0}
+#grids,#cue{pointer-events:none}
+#hits div{cursor:grab;bottom:auto;right:auto}
+#hits div:hover,#hits .active{outline:2px solid #1374ff;background:#167aff0d;z-index:1}
+#cue{width:3px;background:#116aff;z-index:2}
+#library button{display:flex;align-items:center;width:100%;gap:12px;margin:7px 0;text-align:left;cursor:grab;padding:8px}
+em{font:600 20px Arial;width:53px;height:36px;display:grid;place-items:center;color:black;background:white;border-radius:3px}
+label{display:block;margin:13px 0 5px;color:#535c69;font-size:12px}
+aside input,aside select{width:100%}
+input[type=color]{height:38px;padding:4px}
+#note{font-size:12px;color:#637184;margin:12px 0}
+#status{color:#1560c8}
+aside p{font-size:12px}
+.row>button{flex:0 0 auto;width:auto;white-space:nowrap}
+#ops button{flex:1}
+#top{margin-bottom:12px;font-size:12px;color:#596477}
+a{color:#155bb0}
+article{margin:auto}
+#top,#note{white-space:nowrap}
+#library button{margin:4px 0;padding:5px}
+em{height:29px}
+textarea{width:100%;font:inherit;resize:vertical;border:1px solid #ccd5de;padding:6px;border-radius:6px}
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:8px 0}
+.sw button{height:28px;padding:0;border:2px solid white;box-shadow:0 0 0 1px #ddd;font-size:11px}
+.sw button:hover{outline:2px solid #2464ef}
+#library{margin-top:10px}
+#stage{align-items:safe center}
+#library button:nth-child(2) em{background:#ffda00}
+#presets{font-size:12px}
+[hidden]{display:none!important}
+main.closed{grid-template-columns:0 1fr 238px}
+main.closed aside:first-child{visibility:hidden;padding:0}
+summary{font-weight:600;color:#26344a;font-size:14px}
+#left button{width:100%;text-align:left;margin:3px 0}
+#left .tpl{font-size:12px;border:0;background:#f4f6f9}
+#left .tpl:hover{background:#deebff}
+#left details{margin-bottom:12px}
+#home{position:fixed;inset:64px 0 0;overflow:auto;background:#f3f5f8;z-index:8;padding:38px 5vw}
+#hub{max-width:1100px;margin:auto}
+#cards{display:grid;grid-template-columns:250px 1fr;gap:20px;margin-top:24px}
+.panel{background:white;border:1px solid #dee3ea;border-radius:14px;padding:23px;min-width:0}
+#home h1{font-size:28px;margin:0 0 6px}
+#home h2{margin:0 0 16px;font-size:17px}
+#home input,#home select{width:100%}
+#home input[type=color]{width:55px}
+#lineList button{display:block;width:100%;text-align:left;margin:8px 0;border-left:7px solid var(--line)}
+#rows>div,.columns{display:grid;grid-template-columns:30px 34px 1fr 1.4fr 32px;gap:6px;align-items:center;margin:6px 0}
+#rows button{padding:8px 0}
+.columns{color:#727984;font-size:12px}
+#rows{overflow:visible}
+.generate{margin:12px 0 16px;padding:12px;background:#f4f7fc;border-radius:10px}
+.generate p{margin:8px 0 0}
+#cards{align-items:start}
+.generate select{flex:1}
+#home .sw{grid-template-columns:repeat(10,1fr)}
+#home .sw button{font-size:10px}
+#home .palette input{display:none}
+#home .palette select{width:48%}
+#home .palette label{margin-top:6px}
+#home .palette{margin:8px 0}
+body.hub main,body.hub .editor{display:none}
+#lineList{margin-bottom:18px}
+#hub small{font-size:12px}
+#left hr{margin:10px 0}
+#current{max-width:175px}
+#home button{white-space:nowrap}
+#tip{color:#2269b7}
+#home .error{color:#b32f2f}
+#home #palette{background:#f6f8fb;padding:10px;border-radius:9px}
+#home #palette input{display:block;width:135px}
+#home #palette [hidden]{display:none!important}
+#home #palette select{width:100%}
+#chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:5px;margin-top:8px}
+#chips button,#choose{display:flex;align-items:center;gap:8px}
+#choose:before,#chips button:before{content:'';background:var(--swatch);width:18px;height:18px;border-radius:5px}
+#facilities{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+#facilities button{font-size:11px;text-align:center!important;cursor:grab;padding:7px 1px}
+#facilities img{width:34px;display:block;margin:0 auto 4px}
 #rows .handle{touch-action:none;cursor:grab;user-select:none;border:0;background:transparent;color:#788598;font:bold 22px/1 Arial;padding:6px 0}
 #rows .handle:hover{background:#e6efff;color:#1262dd}
-#rows .moving{opacity:.28}#rows .above{box-shadow:0 -3px #1262dd}#rows .below{box-shadow:0 3px #1262dd}
+#rows .moving{opacity:.28}
+#rows .above{box-shadow:0 -3px #1262dd}
+#rows .below{box-shadow:0 3px #1262dd}
 .rowGhost{position:fixed;z-index:50;pointer-events:none;display:flex;gap:16px;align-items:center;padding:0 14px;background:white;border:1px solid #639af9;box-shadow:0 6px 22px #10346724;border-radius:7px;cursor:grabbing;white-space:nowrap;overflow:hidden}
-.rowGhost strong{color:#1262dd}#note{white-space:normal}
+.rowGhost strong{color:#1262dd}
+#note{white-space:normal}
 
 #work{--lw:232px;--rw:258px;grid-template-columns:var(--lw) minmax(0,1fr) var(--rw);position:relative}
-#work.closed{grid-template-columns:0 minmax(0,1fr) var(--rw)}#work.closed #dragL{display:none}
+#work.closed{grid-template-columns:0 minmax(0,1fr) var(--rw)}
+#work.closed #dragL{display:none}
 .split{width:10px;position:absolute;top:0;bottom:0;z-index:6;cursor:col-resize;touch-action:none}
-.split:hover,.split:active{background:#146dee33}.split:after{content:'';position:absolute;top:46%;left:4px;width:2px;height:46px;background:#acb7c9;border-radius:4px}
-#dragL{left:calc(var(--lw) - 5px)}#dragR{right:calc(var(--rw) - 5px)}
-#left summary{border:1px solid #dfe2e7;padding:11px 10px;border-radius:7px;font-size:13px;line-height:1.2;margin-bottom:5px}#left summary:hover{background:#edf4ff}
-#left details{margin:7px 0}#left input,#left select{width:100%}#left #empty{color:#125cc9;background:#eef5ff}
-#lineList{max-height:37vh;overflow:auto}#lineList>div{display:flex;align-items:center}#lineList .handle{cursor:grab;touch-action:none;font-size:20px;border:0;color:#8692a4;padding:5px;width:30px}#lineList button{margin:3px 0}#lineList .moving{opacity:.35}#lineList .above{border-top:2px solid #1767ee}#lineList .below{border-bottom:2px solid #1767ee}
-#home .lineForm{display:flex;gap:9px;flex-wrap:wrap;align-items:center}#home .lineForm input,#home .lineForm select{width:120px}#home .lineForm #lineEn{width:180px}#named{display:flex;gap:8px;flex-wrap:wrap}
-#rows>div,.columns{grid-template-columns:27px 27px 1fr 1.35fr 67px 28px}#rows input{padding:8px 5px}
-#home .generate .row{flex-wrap:wrap}#home .generate select{min-width:135px}
-#work nav{flex-wrap:wrap}#work aside{min-width:0}#cards{grid-template-columns:255px minmax(0,1fr)}
-#fontSave{width:100%;margin:10px 0 4px}#fontMsg{display:block;color:#1662bc}#hexRead{font:13px ui-monospace,monospace;color:#344965}#exportDialog{border:0;border-radius:16px;width:450px;padding:25px;color:#182436;box-shadow:0 24px 85px #13244233}#exportDialog::backdrop{background:#12234155}#exportDialog input{width:100%}#exportDialog h2{margin:0}#exportDialog output{display:block;overflow-wrap:anywhere;background:#f2f5f9;border-radius:7px;padding:12px;margin:14px 0}#exportDialog footer{padding:6px 0 0;justify-content:flex-end}#batchDlg{width:min(620px,94vw);max-height:92vh;overflow:auto;border:0;border-radius:16px;padding:22px 26px;color:#1e293b;box-shadow:0 20px 80px #0e1c3833}#batchDlg::backdrop{background:#15274166}#batchDlg h2{font-size:19px;margin:0}#batchDlg fieldset{border:0;margin:14px 0 0;padding:0;min-width:0}#batchDlg h3{margin:14px 0 6px}#batchDlg .row label,#bStations label{display:flex;align-items:center;gap:5px;margin:0;cursor:pointer;padding:7px 4px;font-size:13px;color:#283549}#batchDlg input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:#1262dd;flex:none}#batchDlg .types label{border:1px solid #dae1ec;border-radius:7px;flex:1;padding:9px}#batchDlg .types label:has(:checked){background:#eff6ff;border-color:#7ab4fc}#bDirection{margin-bottom:10px}#bStations{display:grid;grid-template-columns:1fr 1fr;border:1px solid #e1e6f0;border-radius:8px;max-height:23vh;overflow:auto;padding:6px;margin-top:6px}#bStations label:hover{background:#f1f6fc}#bSuffix,#bProgress{width:100%}#bCount{margin:13px 0 3px;font-weight:650}#bStatus,#bExample{font-size:12px;overflow-wrap:anywhere}#bStatus{margin:7px 0 12px}#bProgress{margin-top:9px}#batchDlg button:disabled{opacity:.55;cursor:default}
+.split:hover,.split:active{background:#146dee33}
+.split:after{content:'';position:absolute;top:46%;left:4px;width:2px;height:46px;background:#acb7c9;border-radius:4px}
+#dragL{left:calc(var(--lw) - 5px)}
+#dragR{right:calc(var(--rw) - 5px)}
+#left summary{border:1px solid #dfe2e7;padding:11px 10px;border-radius:7px;font-size:13px;line-height:1.2;margin-bottom:5px}
+#left summary:hover{background:#edf4ff}
+#left details{margin:7px 0}
+#left input,#left select{width:100%}
+#left #empty{color:#125cc9;background:#eef5ff}
+#lineList{height:auto;max-height:none;overflow:visible}
+#lineList>div{display:flex;align-items:center}
+#lineList .handle{cursor:grab;touch-action:none;font-size:20px;border:0;color:#8692a4;padding:5px;width:30px}
+#lineList button{margin:3px 0}
+#lineList .moving{opacity:.35}
+#lineList .above{border-top:2px solid #1767ee}
+#lineList .below{border-bottom:2px solid #1767ee}
+#home .lineForm{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+#home .lineForm input,#home .lineForm select{width:120px}
+#home .lineForm #lineEn{width:180px}
+#named{display:flex;gap:8px;flex-wrap:wrap}
+#rows>div,.columns{grid-template-columns:27px 27px 1fr 1.35fr 67px 28px}
+#rows input{padding:8px 5px}
+#home .generate .row{flex-wrap:wrap}
+#home .generate select{min-width:135px}
+#work nav{flex-wrap:wrap}
+#work aside{min-width:0}
+#cards{grid-template-columns:255px minmax(0,1fr)}
+#fontSave{width:auto;margin:0}
+#fontMsg{display:block;color:#1662bc}
+#hexRead{font:13px ui-monospace,monospace;color:#344965}
+#exportDialog{border:0;border-radius:16px;width:450px;padding:25px;color:#182436;box-shadow:0 24px 85px #13244233}
+#exportDialog::backdrop{background:#12234155}
+#exportDialog input{width:100%}
+#exportDialog h2{margin:0}
+#exportDialog output{display:block;overflow-wrap:anywhere;background:#f2f5f9;border-radius:7px;padding:12px;margin:14px 0}
+#exportDialog footer{padding:6px 0 0;justify-content:flex-end}
+#batchDlg{width:min(620px,94vw);max-height:92vh;overflow:auto;border:0;border-radius:16px;padding:22px 26px;color:#1e293b;box-shadow:0 20px 80px #0e1c3833}
+#batchDlg::backdrop{background:#15274166}
+#batchDlg h2{font-size:19px;margin:0}
+#batchDlg fieldset{border:0;margin:14px 0 0;padding:0;min-width:0}
+#batchDlg h3{margin:14px 0 6px}
+#batchDlg .row label,#bStations label{display:flex;align-items:center;gap:5px;margin:0;cursor:pointer;padding:7px 4px;font-size:13px;color:#283549}
+#batchDlg input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:#1262dd;flex:none}
+#batchDlg .types label{border:1px solid #dae1ec;border-radius:7px;flex:1;padding:9px}
+#batchDlg .types label:has(:checked){background:#eff6ff;border-color:#7ab4fc}
+#bDirection{margin-bottom:10px}
+#bStations{display:grid;grid-template-columns:1fr 1fr;border:1px solid #e1e6f0;border-radius:8px;max-height:23vh;overflow:auto;padding:6px;margin-top:6px}
+#bStations label:hover{background:#f1f6fc}
+#bSuffix,#bProgress{width:100%}
+#bCount{margin:13px 0 3px;font-weight:650}
+#bStatus,#bExample{font-size:12px;overflow-wrap:anywhere}
+#bStatus{margin:7px 0 12px}
+#bProgress{margin-top:9px}
+#batchDlg button:disabled{opacity:.55;cursor:default}
 #appVersion,.releaseBadge{font:600 12px system-ui;color:#1558bb;background:#eaf2ff;border-radius:6px;padding:4px 8px;white-space:nowrap}
 #changes{margin-top:18px;background:#fff;border:1px solid #dce3eb;border-radius:12px;padding:14px 18px}
 #changes summary{font-size:14px;color:#1b304b;cursor:pointer}
@@ -37,7 +184,11 @@ html{color-scheme:light}
 #reverseStations:disabled{opacity:.45;cursor:default}
 header b{white-space:nowrap}
 #tip{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media(max-width:1120px){header{padding:0 12px;gap:5px}header button,header select{padding:7px 6px}#current{max-width:115px}#tip{max-width:100px}}
+@media(max-width:1120px){header{padding:0 12px;gap:5px}
+header button,header select{padding:7px 6px}
+#current{max-width:115px}
+#tip{max-width:100px}
+}
 html[data-theme=dark]{color-scheme:dark;--ui-bg:#11151b;--ui-surface:#1a2029;--ui-raised:#242d3a;--ui-input:#202833;--ui-border:#394555;--ui-text:#e8edf5;--ui-muted:#bac5d5;--ui-dim:#92a3b9;--ui-accent:#93c1ff;--ui-accent-bg:#223e64;--ui-separator:#303b4a;--gridline:#9bb9e444}
 html[data-theme=dark] body{background:var(--ui-bg);color:var(--ui-text)}
 html[data-theme=dark] header,html[data-theme=dark] aside{background:var(--ui-surface)}
@@ -82,29 +233,183 @@ html[data-theme=dark] #batchDlg .row label,html[data-theme=dark] #bStations labe
 html[data-theme=dark] #batchDlg .types label,html[data-theme=dark] #bStations{border-color:var(--ui-border)}
 html[data-theme=dark] #batchDlg .types label:has(:checked),html[data-theme=dark] #bStations label:hover{background:var(--ui-accent-bg);border-color:#6198e9}
 html[data-theme=dark] progress{accent-color:#75afff}
+#projects{--folderAccent:var(--ui-accent,#145ac0);--folderTint:var(--ui-accent-bg,#eaf2ff);--folderMuted:var(--ui-muted,#58677e)}
+.projectTitle,.folderHead,.folderActions{display:flex;align-items:center;gap:5px}
+.projectTitle{justify-content:space-between;margin-bottom:5px}
+.projectTitle h3{margin:0}
+#newFolder{width:auto;padding:5px 7px;font-size:12px;color:var(--folderAccent)}
+#folderTree{max-height:clamp(142px,28vh,340px);overflow:auto;overscroll-behavior:contain}
+#projects label{margin:8px 0 4px}
+#projects select{font-size:12px;padding:7px}
+#folderTree button{margin:0;border:0;background:transparent;display:flex;align-items:center;gap:6px;padding:7px 5px;font-size:12px;line-height:1.5;min-width:0}
+#folderTree button:hover,#folderTree button[aria-current=true]{background:var(--folderTint);color:var(--folderAccent)}
+#folderTree button:focus-visible{outline-offset:-2px}
+#folderTree button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+#folderTree small{font-size:10px;white-space:nowrap;color:var(--folderMuted)}
+#folderTree .folderToggle{font-weight:600;flex:1}
+.folderToggle:before{content:'▸';color:var(--folderMuted)}
+.folderToggle[aria-expanded=true]:before{content:'▾'}
+.folderToggle span:before{content:'';display:inline-block;width:14px;height:11px;background:var(--folderAccent);margin-right:6px;vertical-align:-1px;clip-path:polygon(0 0,40% 0,53% 20%,100% 20%,100% 100%,0 100%);border-radius:2px}
+#folderTree .editFolder{width:24px;justify-content:center}
+#folderTree .projectItem{cursor:grab;padding-left:17px}
+.projectItem:before{content:'⠿';font-size:14px;color:var(--folderMuted)}
+.projectItem.dragging{opacity:.45}
+.folderHead.dropHere{outline:2px solid var(--folderAccent);outline-offset:-2px;border-radius:7px;background:var(--folderTint)}
+#folderDlg{border:1px solid var(--ui-border,#dbe1eb);width:min(390px,92vw);border-radius:15px;padding:24px;color:var(--ui-text,#17263a);background:var(--ui-surface,#fff);box-shadow:0 16px 65px #0003}
+#folderDlg::backdrop{background:#0c152455}
+#folderDlg h2{font-size:17px;margin:0 0 18px}
+#folderDlg select,#folderDlg input{width:100%}
+#folderHint,#folderError{font-size:12px;line-height:1.6}
+#folderError,#folderDlg #deleteFolder{color:#bb2632}
+html[data-theme=dark] :is(#folderError,#folderDlg #deleteFolder){color:#ff939b}
+.folderActions{margin-top:18px;gap:8px}
+#library button canvas{flex:none;display:block;width:48px;height:32px;object-fit:contain;border-radius:3px;pointer-events:none}
+#library button{gap:8px;line-height:1.4}
+#fields select,#fields input{width:100%;min-width:0}
+#fields select+select{margin-top:6px}
+#left button.tpl{overflow-wrap:anywhere}
+#fields .subhead{margin-top:15px;padding-top:12px;border-top:1px solid var(--ui-border,#dfe4ea)}
+#left #empty{margin:0 0 14px;text-align:center;font-weight:600;padding:10px}
+#projects .treeTools{margin:6px 0;gap:4px}
+#projects .treeTools button{width:auto;font-size:12px;padding:4px 7px;margin:0}
+#projects .treeTools small{color:var(--folderMuted);font-size:11px}
+#folderTree{resize:vertical;max-height:52vh;height:26vh;min-height:112px;border:1px solid var(--ui-border,#dae2ed);border-radius:10px;padding:4px}
+#folderTree button{font-size:13px;text-align:left}
+#folderTree .folderHead{position:sticky;top:0;background:var(--ui-surface,#fff);border-radius:7px;z-index:1}
+#folderTree .folderHead.dropHere{background:var(--folderTint);outline:2px dashed var(--folderAccent);outline-offset:-2px}
+#folderTree small{padding:1px 6px;background:var(--folderTint);border-radius:10px;color:var(--folderAccent)}
+#folderTree .projectItem{padding-left:8px;border-radius:6px}
+#folderTree .projectRows{margin-left:12px;border-left:1px solid var(--ui-border,#dae2ed);padding-left:4px}
+#folderTree .projectItem[aria-current=true]{font-weight:600;box-shadow:inset 3px 0 var(--folderAccent)}
+#folderTree .projectItem span{white-space:normal;overflow-wrap:anywhere}
+#changes details details{margin:10px 0 0 8px}
+#hits .multi{outline:2px solid #1884ff;outline-offset:-2px;background:#278bff17}
+#clipTools{flex-wrap:wrap;margin:8px 0}
+#clipTools button{flex:1;font-size:12px;padding:6px}
+#manager{position:fixed;inset:64px 0 0;overflow:auto;background:var(--ui-bg,#f3f5f8);padding:24px 5vw;z-index:9}
+#desk{max-width:1150px;margin:auto}
+#columns{display:grid;grid-template-columns:1.35fr 1fr;gap:22px}
+#manager #projects,#inspector{padding:22px;border:1px solid var(--ui-border,#dde4ec);border-radius:16px;background:var(--ui-surface,#fff);min-width:0}
+#manager #folderTree{height:55vh;max-height:68vh;resize:vertical}
+#folderTree .projectItem,#manager input,#manager select{width:100%}
+#inspector button{margin:14px 6px 0 0}
+#inspector #removePage{color:#cd4848}
+#inspector p{color:var(--ui-muted,#62728a);line-height:1.6}
+#thumb{height:26vh;object-fit:contain;background:var(--folderTint,#e3e8ef);border-radius:8px}
+#left #library,#left #facilities{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,88px),1fr));gap:6px}
+#left #library button,#left #facilities button{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:12px;gap:5px;min-width:0;margin:0;padding:8px 2px;line-height:1.35;overflow-wrap:anywhere}
+#left #library button canvas{width:min(82%,78px);height:36px}
+#stage.tall #sheet{width:var(--tallWidth);margin:auto}
+#stage.tall #art{min-width:100%}
+#stage.tall #top,#stage.tall #note{white-space:normal}
+#work.tall #clipTools+small,#work.tall #library,#work.tall #facilities,#work.tall #ops,#work.tall #clipTools,#work.tall #arrange{display:none!important}
+#work.tall #left details:has(#library),#work.tall #left details:has(#facilities){display:none}
+#fields textarea{min-height:110px}
+#manager #folderTree{max-height:none;height:auto;min-height:0;overflow:visible;resize:none}
+#folderTree .folderHead{position:static}
+#inspector{position:sticky;top:12px;align-self:start}
+#home #blank,#manager #addCanvas,#home #resetAll{width:auto;flex:0 0 auto;padding:8px 12px;white-space:nowrap}
+#actual{white-space:pre-line;line-height:1.6}
+#fontDemo{font-size:19px;line-height:1.4;padding:12px 0}
+#rows>div,.columns{grid-template-columns:25px 24px minmax(65px,1fr) minmax(75px,1.35fr) 57px 43px 26px}
+#home #rows input[type=checkbox],#folderTree input[type=checkbox]{width:16px;justify-self:center;accent-color:#1376e5}
+#rows>div:has(input:checked) input:not([type=checkbox]){color:#858d99}
+.libraryHeading{grid-column:1/-1;font-size:12px;color:var(--ui-muted,#53657c);margin:8px 0 2px}
+#resetAll,#yesReset,#delMany{color:#c03438}
+#resetBox{max-width:430px;border:none;padding:22px;border-radius:14px;background:var(--ui-surface,#fff);color:var(--ui-text,#24334a)}
+#resetBox::backdrop{background:#10243b66}
+#overview{position:fixed;inset:64px 0 0;overflow:auto;z-index:9;background:var(--ui-bg,#f1f4f8);padding:16px 4vw 56px}
+.ovWrap{max-width:1200px;margin:auto}
+#overview select{max-width:240px}
+#ovInfo{position:sticky;bottom:0;background:var(--ui-surface,#fff)}
+.train{width:58%;height:32px;margin:18px auto 10px;border:2px solid #8593a3;border-radius:10px;background:repeating-linear-gradient(90deg,#94a3b6 0 22px,transparent 22px 30px,#94a3b6 30px 52px,transparent 52px 82px) center/auto 12px no-repeat}
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:22px;text-align:center}
+.title{color:var(--ui-accent,#135eaa);font-size:16px}
+.ovBand{padding:12px;margin-top:12px;background:var(--ui-surface,#fff);border-radius:14px}
+.ovBand h3{text-align:center;margin:0;font-size:13px;color:var(--ui-muted,#596879)}
+.routeCell{padding:15px 8px;background:linear-gradient(#8ea1bd,#8ea1bd) center/2px 100% no-repeat;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.routeCell:empty:after{content:'暂无导视';background:var(--ui-surface,#fff);color:var(--ui-muted,#8090a2);padding:6px}
+.signCard{flex:1 1 205px;min-width:0;max-width:480px;background:var(--ui-bg,#f3f6fa);border:1px solid var(--ui-border,#dce4ed);border-radius:10px;padding:10px}
+.signCard canvas{object-fit:contain;height:98px;cursor:pointer;margin-bottom:8px}
+.signCard.vertical canvas{height:180px}
+.signCard input{width:100%;margin-bottom:5px}
+.signCard select{width:48%;font-size:12px;padding:6px 2px}
+#overview .signCard select+select{margin-left:3%}
+#manager .projectItem:has(input:checked){box-shadow:inset 0 0 0 1px var(--folderAccent);background:var(--folderTint)}
+header{gap:5px}
+header #tip:empty{display:none}
+@media(max-width:1140px){header{gap:3px;padding:0 7px}
+header button,header select{font-size:12px;padding:6px 4px}
+header #tip{display:none}
+header #current{max-width:85px}
+}
+header button{white-space:nowrap;padding:7px 9px}
+header #current{min-width:55px}
+#fontPanel{margin-top:18px}
+#home .panel>.row>h2{margin:0}
+#home .panel>.row:first-child{margin-bottom:14px}
+#fontPanel .fontFields{display:grid;grid-template-columns:1fr 1fr 1.15fr;align-items:center;gap:20px}
+#fontPanel .fontFields label{display:block;margin:0 0 7px}
+#fontPanel #fontDemo{padding:9px 16px;background:var(--ui-bg,#f3f6fa);border-radius:9px}
+#fontPanel #actual{display:block;margin-top:12px;line-height:1.65}
+#fontPanel p{margin:8px 0 0}
+#home .generate .row,#overview .row,#manager .treeTools{flex-wrap:wrap}
+#home .row>button,#overview .row>button,#manager .row>button{width:auto;flex:none;padding:8px 12px}
+#home #lineList button:not(.handle){min-width:0;white-space:normal;overflow-wrap:anywhere}
+#manager .treeTools>button{padding:5px 8px}
+#home .generate select{width:auto;min-width:115px}
+#left #empty{width:auto;display:block;margin:0 auto 14px;padding:8px 14px}
 </style>
-<body class=hub><header><b>导视工坊</b><span id=appVersion></span><button id=homeBtn>线路首页</button><button id=back>返回画布</button><select class=editor id=current></select><div class=grow></div><span id=tip></span><button class=editor id=undo>↶ 撤销</button><button class=editor id=redo>↷ 重做</button><button id=openFile>打开</button><input hidden id=file type=file accept=".json"><button id=save>保存工程</button><button class=editor id=batchEditor>批量导出</button><button id=exportBtn class="editor primary">导出透明 PNG ↓</button><select id=appearance aria-label="外观模式" title="切换外观模式"><option value=system>跟随系统</option><option value=light>白昼模式</option><option value=dark>暗夜模式</option></select></header>
-<div id=home><div id=hub><h1>线路与车站</h1><small>按行车顺序维护中英文站名。选择本站，即可生成双语站名牌或 JR 式站序图。</small>
-<div id=changes aria-label="更新概要"></div><div id=cards><div class=panel><div class=row><h2 class=grow>线路</h2><button id=autoLines>按编号排序</button></div><div id=lineList></div><button id=newLine>＋ 新建线路</button> <button id=deleteLine style="color:#b93232">删除线路</button><hr><details open><summary>全局字体</summary><label>中文</label><select style="margin-bottom:8px" id=zh><option value="Source Han Sans SC">思源黑体 SC</option><option value="PingFang SC">苹方 SC</option></select><label>英文与数字</label><select id=en><option>Frutiger</option><option>Helvetica Neue</option><option>Arial</option></select><small id=actual></small><button class=primary id=fontSave>保存全局字体</button><small id=fontMsg role=status></small></details><p>保存后应用到所有画布和后续工程。</p><hr><p>本机自动保存。换设备或移动 HTML 前，请保存工程 JSON，内含所有线路和所有画布。</p><button id=blank>新建空白导视 →</button></div>
+<body class=hub><header><b>导视工坊</b><span id=appVersion></span><button id=homeBtn>首页</button><button id=manage>项目</button><button id=back>画布</button><button id=overviewBtn>总览</button><select class=editor id=current></select><div class=grow></div><span id=tip></span><button class=editor id=undo>↶ 撤销</button><button class=editor id=redo>↷ 重做</button><button id=openFile>打开</button><input hidden id=file type=file accept=".json"><button id=save>保存工程</button><button class=editor id=batchEditor>批量导出</button><button id=exportBtn class="editor primary">导出透明 PNG ↓</button><select id=appearance aria-label="外观模式" title="切换外观模式"><option value=system>跟随系统</option><option value=light>白昼模式</option><option value=dark>暗夜模式</option></select></header>
+<div id=home><div id=hub><div class=row><h1 class=grow>线路与车站</h1><button id=resetAll>清除所有</button><button class=primary id=blank>＋ 新建空白导视</button></div><small>按行车顺序维护中英文站名。选择本站，即可生成双语站名牌或 JR 式站序图。</small>
+<div id=cards><div class=panel><div class=row><h2 class=grow>线路</h2><button id=autoLines>按编号排序</button></div><div id=lineList></div><button id=newLine>＋ 新建线路</button> <button id=deleteLine style="color:#b93232">删除线路</button><hr><p>本机自动保存。换设备或移动 HTML 前，请保存工程 JSON，内含所有线路和所有画布。</p></div>
 <div class=panel><div class=row><h2 class=grow id=lineTitle>线路资料</h2><button id=commit>保存线路</button></div>
-<div class=generate><div class=row><strong>本站</strong><select id=stationPick></select><select id=genType><option value=12>站名牌A</option><option value=17>站名牌B</option><option value=18>站序图</option></select><button id=sign>生成导视</button><button id=batchHome class=primary>批量导出</button></div><p id=msg>生成后可在画布中切换车站。修改或命名后自动保留，未编辑的预览会被替换。</p></div>
-<div class=lineForm><select id=lineKind><option value=number>编号线路</option><option value=name>命名线路</option></select><span id=named hidden><input id=lineCn placeholder="大江户线" aria-label="线路中文名"><input id=lineEn placeholder="Oedo Line" aria-label="线路英文名"></span><strong id=numLabel>线路号</strong><input id=no maxlength=8 placeholder="2"><input id=abbr placeholder="缩写（可选）" maxlength=5 aria-label="线路缩写"><strong>线路色</strong><button id=choose></button><output id=hexRead></output><input hidden id=tint></div><div hidden id=palette><select id=cityPick></select><div id=chips></div><input id=hex hidden maxlength=7 placeholder="#0075BF"></div>
+<div class=generate><div class=row><strong>本站</strong><select id=stationPick></select><select id=genType><option value=12>站名牌A</option><option value=17>站名牌B</option><option value=18>站序图</option><option value=26>纵向站序图</option><option value=21>车站标牌A</option><option value=22>车站标牌B</option></select><button id=sign>生成导视</button><button id=batchHome class=primary>批量导出</button></div><p id=msg>生成后可在画布中切换车站。修改或命名后自动保留，未编辑的预览会被替换。</p></div>
+<div class=lineForm><select id=lineKind><option value=number>编号线路</option><option value=name>命名线路</option></select><span id=named hidden><input id=lineCn placeholder="大江户线" aria-label="线路中文名"><input id=lineEn placeholder="Oedo Line" aria-label="线路英文名"></span><strong id=numLabel>线路号</strong><input id=no maxlength=8 placeholder="输入编号"><input id=abbr placeholder="缩写（可选）" maxlength=5 aria-label="线路缩写"><strong>线路色</strong><button id=choose></button><output id=hexRead></output><input hidden id=tint></div><div hidden id=palette><select id=cityPick></select><div id=chips></div><input id=hex hidden maxlength=7 placeholder="#0075BF"></div>
 <hr><div class=row><b>站序</b><small class=grow>拖动左侧把手调整顺序</small><button id=reverseStations title="将当前线路所有车站从末站到首站反向排列">⇅ 反转站序</button><button id=pasteBtn>批量粘贴</button><button id=add>＋ 车站</button></div>
 <div hidden id=batch><textarea rows=5 id=bulk placeholder="每行一站，中文、英文、可选的累计分钟用 Tab 或逗号分隔"></textarea><button id=append>追加到站序</button></div>
-<div class=columns><span></span><span>序号</span><span>中文站名</span><span>English</span><span title="从首站起算的累计分钟数，选填">累计分</span></div><div id=rows></div>
-</div></div></div></div>
-<main id=work><aside id=left><h3>画布</h3><select id=pages aria-label="切换导视"></select><label>导视名称</label><input id=pageName maxlength=60 placeholder="输入导视名称"><button id=keepPage>保留当前预览</button><button id=empty>＋ 空白导视</button><button id=removePage>删除当前导视</button><hr><h3>模板</h3><details open><summary>乘车动线</summary><div id=inbound></div></details><details open><summary>降车动线</summary><div id=outbound></div></details><hr><details open><summary>组件库</summary><div id=library></div></details><details open><summary>设施图标</summary><div id=facilities></div></details></aside>
+<div class=columns><span></span><span>序号</span><span>中文站名</span><span>English</span><span title="从首站起算的累计分钟数，选填">累计分</span><span>未完工</span></div><div id=rows></div>
+</div></div><div id=fontPanel class=panel>
+<div class=row><h2 class=grow>全局字体</h2><button class=primary id=fontSave>保存全局字体</button></div>
+<div class=fontFields><div><label for=zh>中文</label><select id=zh><option value="Source Han Sans SC">思源黑体 SC</option><option value="PingFang SC">苹方 SC</option></select></div><div><label for=en>英文与数字</label><select id=en><option>Frutiger</option><option>Helvetica Neue</option><option>Arial</option></select></div><div id=fontDemo>车站东口<br>East Exit · B5 0123</div></div>
+<small id=actual></small><small id=fontMsg role=status></small>
+<p>保存后应用到所有画布和后续工程。</p></div>
+<div id=changes aria-label="更新概要"></div></div></div>
+<dialog id=folderDlg aria-labelledby=folderHeading><form id=folderForm>
+<h2 id=folderHeading>新建项目文件夹</h2>
+<label for=folderType>归类方式</label><select id=folderType><option value=line>按线路</option><option value=station>按车站</option><option value=custom>自定义</option></select>
+<div id=keyField><label for=folderKey id=folderKeyLabel>匹配线路</label><select id=folderKey></select></div>
+<label for=folderName>文件夹名称</label><input id=folderName maxlength=60 autocomplete=off>
+<p id=folderHint></p><div role=alert id=folderError></div>
+<div class=folderActions><button type=button id=deleteFolder>删除文件夹</button><span class=grow></span><button type=button id=cancelFolder>取消</button><button class=primary id=folderSubmit>保存</button></div>
+</form></dialog>
+<div id=overview hidden><div class=ovWrap>
+<div class=row><h1 class=grow>车站总览</h1><select id=ovStation aria-label="预览车站"></select><button id=ovZip class=primary>批量导出本站 PNG</button></div>
+<div class=row><p id=ovCount class=grow></p><select id=ovAdd aria-label="添加已有画布"></select><button id=ovAssign>关联本站</button></div>
+<div class=train aria-hidden=true></div>
+<div class="flow title"><strong>↑ 乘车动线</strong><strong>降车动线 ↓</strong></div>
+<div id=journey></div><p id=ovInfo role=status></p></div></div>
+<dialog id=resetBox><h2>确定要清除所有内容吗？</h2><p>将清除本浏览器中的线路、画布、文件夹和导视工坊偏好设置。此操作无法撤销。</p><p>保存当前工程会下载 JSON 备份，保留当前内容。</p><div class=row><button id=noReset>取消</button><button id=backup>保存当前工程</button><button id=yesReset>是，清除所有</button></div></dialog>
+<div id=manager hidden><div id=desk><div class=row><h1 class=grow>项目管理</h1><button id=addCanvas>＋ 新建空白导视</button></div>
+<div id=columns><div id=projects>
+<div class=projectTitle><h3>项目文件夹</h3><button id=newFolder aria-label="新建项目文件夹" title="新建项目文件夹">＋ 新建</button></div>
+<input id=searchPages type=search placeholder="搜索文件夹或画布" aria-label="搜索文件夹或画布">
+<div class="row treeTools"><small id=matchCount class=grow></small><button id=delMany disabled>删除所选</button><button id=foldAll>折叠</button><button id=locate>定位</button></div>
+<div id=folderTree aria-label="项目列表"></div>
+</div><div id=inspector><h2>画布详情</h2><canvas id=thumb></canvas><p id=meta></p><label for=pageFolder>移动当前画布至</label><select id=pageFolder></select>
+<label>导视名称</label><input id=pageName maxlength=60 placeholder="输入导视名称"><button id=keepPage>保留当前预览</button><button id=removePage>删除当前导视</button><button class=primary id=editCanvas>打开画布 →</button><p>选择画布即可重命名或更换文件夹。也可直接拖到左侧文件夹。</p></div></div></div></div>
+<main id=work><aside id=left><button id=empty>＋ 新建空白导视</button><label for=folderSelect>项目文件夹</label><select id=folderSelect></select><label for=pages>画布</label><select id=pages></select><hr><h3>模板</h3><details open><summary>乘车动线</summary><div id=inbound></div></details><details open><summary>降车动线</summary><div id=outbound></div></details><details open><summary>墙面指引</summary><div id=walls></div></details><hr><details open><summary>组件库</summary><div id=library></div></details><details open><summary>设施图标</summary><div id=facilities></div></details></aside>
 <section><nav><button id=collapse title="开合左栏">☰</button><button id=minus>−</button><button id=fit>100% · 适应</button><button id=plus>＋</button><span class=grow></span><input type=checkbox id=grid checked>方块网格</nav>
 <div id=stage><article id=art><div id=top class=row><strong id=size></strong><span class=grow></span>紧凑吸附开启</div><div id=sheet><canvas id=cv></canvas><div id=grids></div><div id=hits></div><div id=cue hidden></div></div><div id=note></div></article></div>
 <footer><span id=status>点击牌面组件编辑内容</span><span class=grow></span>拖动换序　·　⌘ D 复制</footer></section>
-<aside><h3>组件属性</h3><hr><div id=fields></div><div class=row id=ops><button id=prev>←</button><button id=next>→</button><button id=copy>复制</button><button id=remove>删除</button></div><hr><h3>画布设置</h3><label>宽度（格）× 1 格高</label><select id=widths></select><label>牌面高度</label><select id=heightSel></select><label>输出精度</label><select id=res><option value=128>128 px / 格 · 地图画</option><option value=256>256 px / 格</option><option value=512>512 px / 格 · 高清</option></select><p id=out></p><hr><details><summary>排版依据与说明</summary><p>按原图 GK导视.png 的 1650 × 100 比例重建。以牌高为 100，画布按整格导出，组件按内容吸附。箭头 64，色条宽 30、高 80，出口通高。MC 留白独立计算。非官方施工规范。东京、港铁为屏幕参考色，重庆取自 RMG Palette #1588，含规划线路。</p><a href="https://www.gk-design.co.jp/sekkei/jr-east-sign.html" target=_blank>GK 新宿站案例 ↗</a><p>旧版自由工程请用同目录的自由排版.html 打开。</p></details></aside><div class=split id=dragL title="拖动调整左栏"></div><div class=split id=dragR title="拖动调整右栏"></div></main><dialog id=batchDlg aria-labelledby=batchTitle>
+<aside><h3>组件属性</h3><div id=clipTools class=row><button id=copy>复制</button><button id=paste>粘贴</button></div><small>Shift 连选 · Ctrl / ⌘ 多选<br>Ctrl / ⌘ + C、V 跨画布复制粘贴</small><hr><div id=fields></div><div class=row id=ops><button id=prev>←</button><button id=next>→</button><button id=duplicate>副本</button><button id=remove>删除</button></div><hr><h3>画布设置</h3><div id=arrange><label for=packing>组件整体对齐</label><select id=packing><option value=center>居中</option><option value=left>左侧顶格</option><option value=right>右侧顶格</option><option value=edges>两端顶格</option></select><label>宽度（格）× 1 格高</label><select id=widths></select><label>牌面高度</label><select id=heightSel></select></div><label>输出精度</label><select id=res><option value=128>128 px / 格 · 地图画</option><option value=256>256 px / 格</option><option value=512>512 px / 格 · 高清</option></select><p id=out></p><hr><details><summary>排版依据与说明</summary><p>按原图 GK导视.png 的 1650 × 100 比例重建。以牌高为 100，画布按整格导出，组件按内容吸附。箭头 64，色条宽 30、高 80，出口通高。MC 留白独立计算。非官方施工规范。东京、港铁为屏幕参考色，重庆取自 RMG Palette #1588，含规划线路。</p><a href="https://www.gk-design.co.jp/sekkei/jr-east-sign.html" target=_blank>GK 新宿站案例 ↗</a><p>旧版自由工程请用同目录的自由排版.html 打开。</p></details></aside><div class=split id=dragL title="拖动调整左栏"></div><div class=split id=dragR title="拖动调整右栏"></div></main><dialog id=batchDlg aria-labelledby=batchTitle>
 <div class=row><h2 id=batchTitle class=grow>批量导出 PNG</h2><button id=bClose>关闭</button></div>
 <fieldset id=bForm>
 <div class=row><select id=bLine class=grow aria-label="线路"></select><select id=bRes aria-label="输出精度"><option value=128>128 px / 格</option><option value=256>256 px / 格</option><option value=512>512 px / 格</option></select></div>
 <h3>导出类型</h3>
 <div class="row types"><label><input type=checkbox checked id=bA>站名牌A　3×1</label><label><input type=checkbox checked id=bB>站名牌B　1×1</label><label><input type=checkbox checked id=bMap>站序图　5×1 起</label></div>
 <div id=bDirection><h3>运行顺序与箭头方向</h3>
-<div class=row><label><input type=checkbox id=b0 checked>顺行 →</label><label><input type=checkbox id=b1>顺行 ←</label><label><input type=checkbox id=b2>逆行 →</label><label><input type=checkbox id=b3 checked>逆行 ←</label></div><small>站名牌B 每站只生成一张。站序图使用自动首末站和站台号 1、2。</small></div>
+<div class=row><label><input type=checkbox id=b0 checked>顺行 →</label><label><input type=checkbox id=b1>顺行 ←</label><label><input type=checkbox id=b2>逆行 →</label><label><input type=checkbox id=b3 checked>逆行 ←</label></div><small>站名牌B 每站只生成一张。站序图保留线路名、站序、运行方向及换乘信息。</small></div>
 <div class=row><strong class=grow>选择车站</strong><button id=bAll>全选</button><button id=bOne>仅本站</button><button id=bNone>清空</button></div>
 <div id=bStations></div>
 <label for=bSuffix>文件名备注（可选）</label><input id=bSuffix maxlength=24 placeholder="如 站厅一期">
@@ -114,7 +419,7 @@ html[data-theme=dark] progress{accent-color:#75afff}
 <p id=bStatus role=status></p>
 <div class=row><button id=bStop hidden>停止导出</button><span class=grow></span><button id=bZip>下载 ZIP</button><button class=primary id=bFolder>选择文件夹并导出</button></div>
 </dialog>
-<dialog id=exportDialog aria-labelledby=exportTitle><form id=exportForm><h2 id=exportTitle>导出透明 PNG</h2><p>需要重命名或添加备注吗？留空即可按默认名称导出。</p><label for=pngName>文件名（可选）</label><input id=pngName maxlength=78 autocomplete=off><label for=pngNote>备注（可选，附在文件名末尾）</label><input id=pngNote maxlength=36 placeholder="例如 北站厅、第二版" autocomplete=off><output id=pngPreview></output><footer><button id=cancelExport type=button>取消</button><button class=primary id=doExport type=submit>直接导出</button></footer></form></dialog>
+<dialog id=exportDialog aria-labelledby=exportTitle><form id=exportForm><h2 id=exportTitle>导出透明 PNG</h2><p>需要重命名或添加备注吗？留空即可按默认名称导出。</p><label for=pngName>文件名（可选）</label><input id=pngName maxlength=78 autocomplete=off><label for=pngNote>备注（可改或清空，位于尺寸前）</label><input id=pngNote maxlength=36 placeholder="例如 北站厅、第二版" autocomplete=off><output id=pngPreview></output><footer><button id=cancelExport type=button>取消</button><button class=primary id=doExport type=submit>直接导出</button></footer></form></dialog>
 <!-- Signmaker icons https://github.com/hcrk9/signmaker
 MIT License
 
@@ -157,6 +462,41 @@ const releases=[
  '右上角新增白昼模式、暗夜模式和跟随系统三种外观选项；自动记住选择，主题仅影响编辑器界面，不改变导出的导视图片。',
  '新增反转站序按钮，一键将首末站和全部中间站反向排列，保留当前本站；累计分钟可换算时自动以新首站为零。',
  '移除内置示例线路及原有示例站名，新用户从空白线路库开始；保留现有浏览器保存数据与 JSON 工程兼容性。'
+ ]},
+ {version:'V1.1.0',local:true,date:'2026-12-16',headline:'项目文件夹与画布自动归类（本地草稿）',items:[
+ '在画布左上角新建线路、车站或自定义文件夹。自动归类优先匹配本站，再匹配线路。',
+ '拖动画布至文件夹标题即可手动固定位置，也可以选择「恢复自动归类」。文件夹随工程一起保存。',
+ '导入旧版站台画布时保留原本站序号，避免按线路当前站误归类。',
+ '更新概要与历史记录移至线路首页底部。'
+ ]},
+ {version:'V1.0.3',date:'2026-12-16',headline:'站厅、站台与车站标牌',items:[
+ '画布左上角支持项目文件夹，手动归类优先于车站和线路。更新记录移至首页底部。',
+ '调整乘车、降车动线及模板命名，新增多线路站厅指引、站厅站台指引 A 和车站标牌 A。车站标牌按中文站名匹配换乘线路。',
+ '统一深灰底、白色图标和线路色带。优化站台方向间距、常规体进出站口和组件缩略图。',
+ '新增线路与目的地预设、手动方向、组件贴边、底色及线路色留白。站序图移除顶部两侧方向和站台号。',
+ '新画布按模板复用空缺编号，现有名称保持不变。'
+ ]},
+ {version:'V1.0.4',date:'2026-12-16',headline:'项目整理、跨画布复制与车站标牌 B',items:[
+ '按旧名称和线路资料首次归类，支持搜索、折叠和拖动调整。新建空白导视置顶。',
+ 'Shift 连选，Ctrl 或 ⌘ 点选多个组件。复制后可切换画布粘贴。',
+ '新增三格宽、70% 高的车站标牌 B，支持拆分圆形线路图标、站名与出口，缩小出口号码。',
+ '调整站台出站与换乘模板，统一线路与方向的双语字号和基线。合并历史更新，简化首页与画布导航。'
+ ]},
+ {version:'V1.0.4',date:'2026-12-16',headline:'项目管理、墙面指引与纵向站序图',items:[
+ '项目管理独立成页。画布按文件夹切换，组件库与设施图标随侧栏宽度排列。',
+ '新增墙面指引出口 A、出口 B 和线路 A，支持多组方向与双语内容。',
+ '横向站序图从三格起自动加宽，新增同风格的纵向站序图。',
+ '导出自动识别出入口编号或名称，备注位于文件尺寸之前。'
+ ]},
+ {version:'V1.0.5',date:'2026-12-16',headline:'车站动线总览与整站导出',items:[
+ '新增总览，按站查看乘车和降车动线，可重命名、归类、调整位置、打包导出已有画布。',
+ '项目列表完整展开，支持双击打开和多选删除。首页增加备份与重置。',
+ '墙面牌默认三格高，窄牌居中半格，线路下方显示各自方向。纵向站序图采用实心三角箭头。',
+ '站序支持未完工状态，运行方向默认取已开通端点。新增 JR 线路参考色、组件分组与字体回退说明。'
+ ]},
+ {version:'V1.0.5',date:'2026-12-16',headline:'车站总览、整站导出与首页布局优化',items:[
+ '线路列表完整展开，拖动排序时随首页滚动。全局字体独立显示在线路区和更新概要之间。',
+ '首页、项目与总览的操作按钮按文字宽度排列。'
  ]}
 ]
 function showChanges(){
@@ -164,16 +504,20 @@ function showChanges(){
  document.title='导视工坊 '+latest.version
  $('appVersion').textContent=latest.version
  $('changes').replaceChildren()
- for(const release of [...releases].reverse()){
+ const history=document.createElement('details'),heading=document.createElement('summary')
+ heading.textContent='历史更新';history.append(heading)
+ for(const release of [...releases].reverse().filter(r=>!r.local)){
+  if(releases.findLast(r=>!r.local&&r.version===release.version)!==release)continue
   let block=document.createElement('details'),summary=document.createElement('summary'),list=document.createElement('ul')
   block.open=release===latest
-  summary.textContent=block.open?'更新概要':'历史更新'
+  summary.textContent=block.open?'更新概要':''
   for(const [tag,cls,value] of [['span','releaseBadge',release.version],['time','',release.date],['span','headline',release.headline]]){
    let part=document.createElement(tag);part.className=cls;part.textContent=value;summary.append(part)
   }
-  for(const item of release.items){let li=document.createElement('li');li.textContent=item;list.append(li)}
-  block.append(summary,list);$('changes').append(block)
+  for(const item of releases.filter(r=>!r.local&&r.version===release.version).reverse().flatMap(r=>r.items)){let li=document.createElement('li');li.textContent=item;list.append(li)}
+  block.append(summary,list);(block.open?$('changes'):history).append(block)
  }
+ $('changes').append(history)
 }
 showChanges()
 const themeMedia=window.matchMedia?.('(prefers-color-scheme: dark)')
@@ -192,33 +536,56 @@ $('appearance').onchange=()=>{
 if(themeMedia?.addEventListener)themeMedia.addEventListener('change',()=>{if(themeMode==='system')applyTheme()})
 else if(themeMedia?.addListener)themeMedia.addListener(()=>{if(themeMode==='system')applyTheme()})
 applyTheme()
-const names=['普通箭头','线路标识','目的地方向','出口','出口','双语文字','分隔线','留白','出口箭头','进出站口','站台方向','站名牌','站序图','改札口','设施图标','掉头箭头'],symbols=['↗','▍2','方向','东口','改札','Aa','│','↔','↑','入','7','站','●—','改札','','↶']
-const A=(dir=0)=>({t:0,dir}),L=(num='2',side='auto')=>({t:1,num,side}),T=(cn='目的地 方向',en='For Destination',t=2)=>({t,cn,en})
+const names=['普通箭头','线路标识','目的地方向','出口','出口','双语文字','分隔线','留白','出口箭头','进出站口','站台方向','站名牌','站序图','改札','设施图标','掉头箭头','站厅线路组','车站标牌A','圆形线路图标','站名图标','出口图标','墙面指引']
+const linkTypes=[1,2,9,10,11,12,16,17]
+const localTypes=[9,10,11,12,17]
+const board=()=>({t:17,num:'2',bg:'white',exitMode:'number',exitCode:'B5',exitText:'东口',exitEn:'East Exit'})
+const lineGroup=(track='1·2')=>({t:16,num:'2',track})
+const A=(dir=0)=>({t:0,dir}),L=(num='2',side='left')=>({t:1,num,side}),T=(cn='目的地 方向',en='For Destination',t=2)=>({t,cn,en,align:'left',...(t===2?{end:'last',num:'2'}:{})})
 const fresh=()=>[A(),L(),T(),T('东口','East Exit',3),T('东改札','East Gates',4),T('站厅','Concourse',5),{t:6},{t:7}]
 const gate=(inside=false,lanes='1')=>({t:9,num:'2',inside,lanes,cn:'东口',en:inside?'East Exit':'East Entrance'})
 const platform=(side='left',num='2',track='1',cn='目的地 方向',en='For Destination')=>({t:10,num,side,track,cn,en,dark:false})
 const station=()=>({t:11,num:'2',cn:'',en:'',before:'',after:'',code:''})
 const route=()=>({t:12,scheme:'A',num:'2',stops:'',current:'1',reverse:false})
-function raw(t){return [...fresh(),{...A(),yellow:true},gate(),platform(),station(),route()][t]}
+const partNames=['circle','name','exit']
+function raw(t){if(t>=18&&t<=20)return {...board(),part:partNames[t-18],compact:true,...(t===20?{num:''}:{})};if(t===16)return lineGroup();if(t===17)return board();return [...fresh(),{...A(),yellow:true},gate(),platform(),station(),route()][t]}
 const palette={'重庆轨道交通':[["环线","#F2A900"],["1号线","#E4002B"],["2号线","#007A33"],["3号线","#003DA5"],["4号线","#DC8633"],["5号线","#00A3E0"],["6号线","#F67599"],["7号线","#008C95"],["8号线","#7A9A01"],["9号线","#862041"],["10号线","#5F249F"],["11号线","#D986BA"],["12号线","#D2D755"],["13号线","#B89D18"],["14号线","#B94700"],["15号线","#0057B7"],["16号线","#B04A5A"],["17号线","#9F5CC0"],["18号线","#2CD5C4"]],'东京 Metro':[['银座线','#FF9500'],['丸之内线','#F62E36'],['日比谷线','#B5B5AC'],['东西线','#009BBF'],['千代田线','#00BB85'],['有乐町线','#C1A470'],['半藏门线','#8F76D6'],['南北线','#00AC9B'],['副都心线','#9C5E31']],'香港地铁':[['观塘线','#00AF41'],['荃湾线','#E2231A'],['港岛线','#0072CE'],['东涌线','#F38B00'],['机场快线','#007078'],['将军澳线','#A35EB5'],['东铁线','#5EB6E4'],['屯马线','#9A3B26'],['迪士尼线','#E777CB'],['南港岛线','#BAC429']]}
 palette['都营地铁']=[['浅草线','#E85298'],['三田线','#0079C2'],['新宿线','#6CBB5A'],['大江户线','#B6007A']]
+// JR East network reference https://www.jreast.co.jp/TC/info/map_a4ol.pdf
+palette['JR 东日本 · 参考色']=[['山手线','#9ACD32'],['京滨东北线','#00B2E5'],['中央线快速','#F15A22'],['中央・总武各站停车','#FFD400'],['中央本线','#0079C2'],['东海道线','#F68B1E'],['横须贺线','#0067C0'],['总武快速线','#0067C0'],['埼京线','#00AC9A'],['湘南新宿线','#E21F26'],['常磐快速线','#00B261'],['常磐各站停车','#9E9E9F'],['京叶线','#C9242F'],['武藏野线','#F15A22'],['南武线','#FFD400'],['横滨线','#85C023'],['宇都宫线','#F68B1E'],['高崎线','#F68B1E']]
 let city='重庆轨道交通'
 const stops=o=>o.stops.split(/[,，、；;\n]/).map(v=>v.trim()).filter(Boolean).slice(0,100)
-const ticketGate=()=>({t:13,cn:'东改札',en:'East Gate',bg:'yellow'})
+const ticketGate=()=>({t:13,cn:'改札',en:'Gates',bg:'yellow',align:'left'})
 function preset(n){
+if(n===26)return [{...route(),vertical:true,rows:3}]
+if(n>=23&&n<=25)return [wall(['exit','wide','line'][n-23])]
 let l=L(),p=platform(),q=platform('right','2','2','目的地 方向','For Destination'),e=T('东口','East Exit',3),y={...A(4),yellow:true}
-return [[],[],[A(6),l,T(),A(2)],[],[gate()],[gate(false,'3')],[gate(true,'3')],[gate(true)],[A(6),T('西口','West Exit',3),l,T(),e,A(2)],[p,A(),q],[p,q],[{...p,dark:true}],[station()],[route()],[y,e,T('西口','West Exit',3),l,T(),A(4)],[{...A(6),yellow:true},{...T('歌舞伎町方向','For Kabukicho',3),align:'left',stretch:true},{...T('新宿三丁目方向','For Shinjuku-sanchome',3),align:'right',stretch:true},{...A(2),yellow:true}],[{...A(),yellow:true},ticketGate()],[{...station(),square:true}],[{...route(),scheme:'A'}],[{...route(),scheme:'B'}]][n]}
+return [[],[],[A(6),lineGroup(),{t:7,bg:'white',span:'10',stretch:true},{...lineGroup('3·4'),alternate:true},A()],[],[gate()],[gate(false,'3')],[gate(true,'3')],[gate(true)],[A(6),T('西口','West Exit',3),l,T(),e,A(2)],[p,A(),d.network.length>1?{...q,alternate:true}:q],[p,q],[{...p,dark:true,end:'last'}],[station()],[route()],[y,e,T('西口','West Exit',3),{t:7,bg:'white',span:'10',stretch:true},{...T(),align:'right'},l,A(4)],[{...A(6),yellow:true},{...T('歌舞伎町方向','For Kabukicho',3),align:'left',stretch:true,wayfinding:true,end:'custom',num:'2'},{...T('新宿三丁目方向','For Shinjuku-sanchome',3),align:'right',stretch:true,wayfinding:true,end:'custom',num:'2'},{...A(2),yellow:true}],[{...A(),yellow:true},ticketGate()],[{...station(),square:true}],[{...route(),scheme:'A'}],[{...route(),scheme:'B'}],[{...p,dark:true,hall:true,end:'last'}],[board()],[{...board(),compact:true}]][n]}
 let d={version:4,h:70,r:128,w:0,a:[],colors:{},network:[],active:''},sel=-1,historyList=[],future=[],drag=null,layout=[],zoom=1,lines=0
 const key='tangren.sign.v4',find=n=>d.network.find(v=>v.num===n),active=()=>find(d.active)||d.network[0]
 const titleCN=l=>l?.cn||((l?.num||'')+'号线'),titleEN=l=>l?.en||('Line '+(l?.num||'')),short=l=>l?.abbr||l?.num||''
 function autoOrder(){if(!d.manual)d.network.sort((a,b)=>Number(!!a.cn)-Number(!!b.cn)||a.num.localeCompare(b.num,'en',{numeric:true}))}
+const unfinished=row=>row?.[3]==='pending'
+function running(line){return (line?.list||[]).filter(row=>!unfinished(row))}
+function endStop(line,end){
+ const open=running(line)
+ return end==='none'?null:end==='first'?open[0]:end?.startsWith('s:')?open.find(a=>a[0]===end.slice(2))||open.at(-1):open.at(-1)
+}
+function directions(line){
+ const a=running(line)
+ return [['first','首站 · '+(a[0]?.[0]||'暂无开通站')],['last','末站 · '+(a.at(-1)?.[0]||'暂无开通站')],...a.map(([n,en])=>['s:'+n,n+' / '+en]),['none','不显示']]
+}
 function platformText(o,line){
-let end=o.end==='first'?0:line.list.length-1,dest=line.list[end]
-o.cn=dest&&end!==o.at?dest[0]+' 方向':'';o.en=o.cn?'For '+dest[1]:''
+ if(o.end==='custom')return
+ if(o.end?.startsWith('s:')&&!line.list.some(a=>a[0]===o.end.slice(2)))o.end='last'
+ const dest=endStop(line,o.end)
+ o.cn=dest?dest[0]+' 方向':'';o.en=dest?'For '+dest[1]:''
 }
 function sync(o,line,at=line?.at||0){
-if(!line){o.num='';if(o.t===10){o.cn='';o.en=''}if(o.t===11||o.t===12)Object.assign(o,{cn:'请在首页新建线路',en:'',code:'',before:'',after:'',stops:'',english:[]});return}
+if(!line){o.num='';if(o.t===17){o.cn='本站';o.en='Station'}if(o.t===11||o.t===12)Object.assign(o,{cn:'请在首页新建线路',en:'',code:'',before:'',after:'',stops:'',english:[]});return}
 delete o.detached;delete o.frozen;o.num=line.num;o.lineCN=titleCN(line);o.lineEN=titleEN(line);o.abbr=short(line);o.named=!!line.cn
+if(o.t===2||o.wayfinding){o.end=o.end||'custom';platformText(o,line);return}
+if(o.t===17){o.at=Math.max(0,Math.min(at,line.list.length-1));const st=line.list[o.at];o.cn=st?.[0]||'本站';o.en=st?.[1]||'Station';o.code=String(o.at+1).padStart(2,'0');return}
 if(o.t===10){o.end=o.end||(o.side==='left'?'first':'last');o.at=Math.max(0,Math.min(at,line.list.length-1));o.station=line.list[o.at]?.[0]||'';platformText(o,line);return}
 if(o.t===9){o.at=Math.min(at,Math.max(0,line.list.length-1));o.station=line.list[o.at]?.[0]||'';o.stationEn=line.list[o.at]?.[1]||'';return}
 if(!line.list.length){if([11,12].includes(o.t))Object.assign(o,{cn:'待添加车站',en:'',stops:'',before:'',after:'',be:'',ae:'',code:'',english:[]});return}
@@ -228,6 +595,7 @@ if(o.t===11&&o.at!==at){o.reading=o.prevRead=o.nextRead=''}
 if(o.t===11||o.t===12)Object.assign(o,{at,cn:list[at][0],en:list[at][1],code:String(at+1).padStart(2,'0'),before:list[at-1]?.[0]||'',after:list[at+1]?.[0]||'',be:list[at-1]?.[1]||'',ae:list[at+1]?.[1]||'',stops:list.map(v=>v[0]).join(','),english:list.map(v=>v[1]),current:String(at+1)})
 }
 const artData=[["洗手间", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF81MF8yMzQpIj4KPHBhdGggZD0iTTM2MCAwQzM4Mi4wOTEgMCA0MDAgMTcuOTA4NiA0MDAgNDBWMzYwQzQwMCAzODIuMDkxIDM4Mi4wOTEgNDAwIDM2MCA0MDBINDBDMTcuOTA4NiA0MDAgMCAzODIuMDkxIDAgMzYwVjQwQzAgMTcuOTA4NiAxNy45MDg2IDAgNDAgMEgzNjBaTTY0IDg2QzU4LjY5NiA4NiA1My42MDk0IDg4LjEwNzQgNDkuODU4NCA5MS44NTg0QzQ2LjEwNzQgOTUuNjA5NCA0NCAxMDAuNjk2IDQ0IDEwNlYyMTUuOTZDNDQgMjIxLjQ3OSA0OC40ODEgMjI1Ljk2IDU0IDIyNS45NkM1OS41MTkgMjI1Ljk2IDY0IDIyMS40NzkgNjQgMjE1Ljk2VjEyNEM2NCAxMjEuNzkyIDY1Ljc5MiAxMjAgNjggMTIwQzcwLjIwOCAxMjAgNzIgMTIxLjc5MiA3MiAxMjRWMzU2QzcyIDM2My43MjcgNzguMjczIDM3MCA4NiAzNzBDOTMuNzI3IDM3MCAxMDAgMzYzLjcyNyAxMDAgMzU2VjIyMEMxMDAgMjE3Ljc5MiAxMDEuNzkyIDIxNiAxMDQgMjE2QzEwNi4yMDggMjE2IDEwOCAyMTcuNzkyIDEwOCAyMjBWMzU2QzEwOCAzNjMuNzI3IDExNC4yNzMgMzcwIDEyMiAzNzBDMTI5LjcyNyAzNzAgMTM2IDM2My43MjcgMTM2IDM1NlYxMjRDMTM2IDEyMS43OTIgMTM3Ljc5MiAxMjAgMTQwIDEyMEMxNDIuMjA4IDEyMCAxNDQgMTIxLjc5MiAxNDQgMTI0VjIxNS45NkMxNDQgMjIxLjQ3OSAxNDguNDgxIDIyNS45NiAxNTQgMjI1Ljk2QzE1OS41MTkgMjI1Ljk2IDE2NCAyMjEuNDc5IDE2NCAyMTUuOTZWMTA2QzE2NCAxMDAuNjk2IDE2MS44OTMgOTUuNjA5NCAxNTguMTQyIDkxLjg1ODRDMTU0LjM5MSA4OC4xMDc0IDE0OS4zMDQgODYgMTQ0IDg2SDY0Wk0yMDAgMzBDMTk2LjY4NiAzMCAxOTQgMzIuNjg2MyAxOTQgMzZWMzY0QzE5NCAzNjcuMzE0IDE5Ni42ODYgMzcwIDIwMCAzNzBDMjAzLjMxNCAzNzAgMjA2IDM2Ny4zMTQgMjA2IDM2NFYzNkMyMDYgMzIuNjg2MyAyMDMuMzE0IDMwIDIwMCAzMFpNMjcyIDg2QzI1NC4zMjcgODYgMjQwIDEwMC4zMjcgMjQwIDExOFYxNTkuNDk2TDIyMy4wMzQgMjEwLjg2NEMyMjEuMzA0IDIxNi4xMDUgMjI0LjE1MyAyMjEuNzY1IDIyOS4zOTQgMjIzLjQ5NkMyMzQuNjM0IDIyNS4yMjYgMjQwLjI5NSAyMjIuMzc3IDI0Mi4wMjUgMjE3LjEzNkwyNTguOTkxIDE2NS43NjhDMjU5LjY1OSAxNjMuNzQ0IDI2MCAxNjEuNjI3IDI2MCAxNTkuNDk2VjEyNEMyNjAgMTIxLjc5MiAyNjEuNzkyIDEyMCAyNjQgMTIwQzI2Ni4yMDggMTIwIDI2OCAxMjEuNzkyIDI2OCAxMjRWMTU5LjQ5NkMyNjggMTYyLjQ3OSAyNjcuNTIzIDE2NS40NDQgMjY2LjU4NyAxNjguMjc3TDIzMiAyNzNIMjY0VjM1N0MyNjQgMzY0LjE3NSAyNjkuODI1IDM3MCAyNzcgMzcwQzI4NC4xNzUgMzcwIDI5MCAzNjQuMTc1IDI5MCAzNTdWMjczSDI5OFYzNTdDMjk4IDM2NC4xNzUgMzAzLjgyNSAzNzAgMzExIDM3MEMzMTguMTc1IDM3MCAzMjQgMzY0LjE3NSAzMjQgMzU3VjI3M0gzNTZMMzIxLjQxMyAxNjguMjc3QzMyMC40NzcgMTY1LjQ0NCAzMjAgMTYyLjQ3OSAzMjAgMTU5LjQ5NlYxMjRDMzIwIDEyMS43OTIgMzIxLjc5MiAxMjAgMzI0IDEyMEMzMjYuMjA4IDEyMCAzMjggMTIxLjc5MiAzMjggMTI0VjE1OS40OTZDMzI4IDE2MS42MjcgMzI4LjM0MSAxNjMuNzQ0IDMyOS4wMDkgMTY1Ljc2OEwzNDUuOTc1IDIxNy4xMzZDMzQ3LjcwNSAyMjIuMzc3IDM1My4zNjYgMjI1LjIyNiAzNTguNjA2IDIyMy40OTZDMzYzLjg0NyAyMjEuNzY1IDM2Ni42OTYgMjE2LjEwNSAzNjQuOTY2IDIxMC44NjRMMzQ4IDE1OS40OTZWMTE4QzM0OCAxMDAuMzI3IDMzMy42NzMgODYgMzE2IDg2SDI3MlpNMTA0IDMwQzkwLjc0NTIgMzAgODAgNDAuNzQ1MiA4MCA1NEM4MCA2Ny4yNTQ4IDkwLjc0NTIgNzggMTA0IDc4QzExNy4yNTUgNzggMTI4IDY3LjI1NDggMTI4IDU0QzEyOCA0MC43NDUyIDExNy4yNTUgMzAgMTA0IDMwWk0yOTQgMzBDMjgwLjc0NSAzMCAyNzAgNDAuNzQ1MiAyNzAgNTRDMjcwIDY3LjI1NDggMjgwLjc0NSA3OCAyOTQgNzhDMzA3LjI1NSA3OCAzMTggNjcuMjU0OCAzMTggNTRDMzE4IDQwLjc0NTIgMzA3LjI1NSAzMCAyOTQgMzBaIiBmaWxsPSJibGFjayIvPgo8L2c+CjxkZWZzPgo8Y2xpcFBhdGggaWQ9ImNsaXAwXzUwXzIzNCI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ3aGl0ZSIvPgo8L2NsaXBQYXRoPgo8L2RlZnM+Cjwvc3ZnPgo="], ["无障碍", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF81MF8yMjkpIj4KPHBhdGggZD0iTTM2MCAwQzM4Mi4wOTEgMCA0MDAgMTcuOTA4NiA0MDAgNDBWMzYwQzQwMCAzODIuMDkxIDM4Mi4wOTEgNDAwIDM2MCA0MDBINDBDMTcuOTA4NiA0MDAgMCAzODIuMDkxIDAgMzYwVjQwQzAgMTcuOTA4NiAxNy45MDg2IDAgNDAgMEgzNjBaTTEzNS41MDggMTczLjQ2Qzk3LjQyMDkgMTg3LjU5IDcwLjI1IDIyNC4yNzIgNzAuMjUgMjY3LjI1QzcwLjI1IDMyMi40NDIgMTE1LjA1OCAzNjcuMjUgMTcwLjI1IDM2Ny4yNUMyMjEuMzgxIDM2Ny4yNSAyNjMuNiAzMjguNzkzIDI2OS41MzYgMjc5LjI1SDI0OS4zNTRDMjQzLjU1NyAzMTcuNzE5IDIxMC4zMjUgMzQ3LjI1IDE3MC4yNSAzNDcuMjVDMTI2LjA5NyAzNDcuMjUgOTAuMjUgMzExLjQwMyA5MC4yNSAyNjcuMjVDOTAuMjUgMjM0LjAyNCAxMTAuNTQ5IDIwNS41MDIgMTM5LjQxMiAxOTMuNDE5TDEzNS41MDggMTczLjQ2Wk0xNzAuMjUgMTAyLjI1QzE1My42OTMgMTAyLjI1IDE0MC4yNSAxMTUuNjkzIDE0MC4yNSAxMzIuMjVDMTQwLjI1IDEzNC4yMzQgMTQwLjQ0MyAxMzYuMTczIDE0MC44MTEgMTM4LjA0OUwxNDAuODA4IDEzOC4wNUwxNjEuMzQxIDI0My4wMUMxNjQuMDk1IDI1Ny4wOTEgMTc2LjQzNSAyNjcuMjUgMTkwLjc4MyAyNjcuMjVIMjc3LjQxOEwzMDkuNjIxIDM0MS4xNjhDMzEyLjMzIDM0Ny42ODQgMzE4Ljc1OSAzNTIuMjcgMzI2LjI1IDM1Mi4yN0MzMzYuMTg0IDM1Mi4yNyAzNDQuMjUgMzQ0LjIwNCAzNDQuMjUgMzM0LjI3QzM0NC4yNSAzMzEuNjEzIDM0My42NzMgMzI5LjA5IDM0Mi42MzggMzI2LjgxOUwzMDEuNzkyIDIzMy4wNjFDMjk4LjkzMSAyMjYuNDk1IDI5Mi40NTEgMjIyLjI1IDI4NS4yOSAyMjIuMjVIMjE4LjQxN0wyMTIuNjQ2IDE5Mi43NUgyNTkuNzVDMjY2LjkyNSAxOTIuNzUgMjcyLjc1IDE4Ni45MjUgMjcyLjc1IDE3OS43NUMyNzIuNzUgMTcyLjU3NSAyNjYuOTI1IDE2Ni43NSAyNTkuNzUgMTY2Ljc1SDIwNy41NkwxOTkuODQ1IDEyNy4zMTFDMTk3LjQ4NiAxMTMuMSAxODUuMTI1IDEwMi4yNSAxNzAuMjUgMTAyLjI1Wk0xNzAgMzVDMTU0LjUzNiAzNSAxNDIgNDcuNTM2IDE0MiA2M0MxNDIgNzguNDY0IDE1NC41MzYgOTEgMTcwIDkxQzE4NS40NjQgOTEgMTk4IDc4LjQ2NCAxOTggNjNDMTk4IDQ3LjUzNiAxODUuNDY0IDM1IDE3MCAzNVoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfNTBfMjI5Ij4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg=="], ["无障碍厕所", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF81MF8yMjIpIj4KPHBhdGggZD0iTTM2MCAwQzM4Mi4wOTEgMCA0MDAgMTcuOTA4NiA0MDAgNDBWMzYwQzQwMCAzODIuMDkxIDM4Mi4wOTEgNDAwIDM2MCA0MDBINDBDMTcuOTA4NiA0MDAgMCAzODIuMDkxIDAgMzYwVjQwQzAgMTcuOTA4NiAxNy45MDg2IDAgNDAgMEgzNjBaTTMxNC43IDIzOC41NzhDMzM1LjY5MSAyNDcuMzY1IDM1MC40NTUgMjY4LjEwOSAzNTAuNDU1IDI5Mi4yNzNDMzUwLjQ1NSAzMjQuMzg0IDMyNC4zODQgMzUwLjQ1NSAyOTIuMjczIDM1MC40NTVDMjYzLjEyNyAzNTAuNDU1IDIzOC45NTggMzI4Ljk3OCAyMzQuNzQyIDMwMUgyMjAuMDY1QzIyNC4zODIgMzM3LjAzMSAyNTUuMDg3IDM2NSAyOTIuMjczIDM2NUMzMzIuNDEyIDM2NSAzNjUgMzMyLjQxMiAzNjUgMjkyLjI3M0MzNjUgMjYxLjAxNiAzNDUuMjM5IDIzNC4zMzggMzE3LjU0IDIyNC4wNjJMMzE0LjcgMjM4LjU3OFpNMjkyLjI3MyAxNzIuMjczQzI4MS40NTQgMTcyLjI3MyAyNzIuNDY1IDE4MC4xNjMgMjcwLjc0OSAxOTAuNDk5TDI2NS4xMzggMjE5LjE4MkgyMjcuMTgyQzIyMS45NjQgMjE5LjE4MiAyMTcuNzI3IDIyMy40MTggMjE3LjcyNyAyMjguNjM2QzIxNy43MjcgMjMzLjg1NCAyMjEuOTY0IDIzOC4wOTEgMjI3LjE4MiAyMzguMDkxSDI2MS40MzlMMjU3LjI0MiAyNTkuNTQ1SDIwOC42MDhDMjAzLjM5OSAyNTkuNTQ1IDE5OC42ODYgMjYyLjYzMyAxOTYuNjA2IDI2Ny40MDhMMTY2LjkgMzM1LjU5NkMxNjYuMTQ3IDMzNy4yNDcgMTY1LjcyNyAzMzkuMDgyIDE2NS43MjcgMzQxLjAxNUMxNjUuNzI3IDM0OC4yNCAxNzEuNTkzIDM1NC4xMDUgMTc4LjgxOCAzNTQuMTA1QzE4NC4yNjYgMzU0LjEwNSAxODguOTQyIDM1MC43NyAxOTAuOTEyIDM0Ni4wMzJMMjE0LjMzMiAyOTIuMjczSDI3Ny4zNEMyODcuNzc1IDI5Mi4yNzMgMjk2Ljc0OSAyODQuODg0IDI5OC43NTIgMjc0LjY0M0wzMTMuNjg1IDE5OC4zMDlMMzEzLjY4MyAxOTguMzA4QzMxMy45NTEgMTk2Ljk0NCAzMTQuMDkxIDE5NS41MzQgMzE0LjA5MSAxOTQuMDkxQzMxNC4wOTEgMTgyLjA0OSAzMDQuMzE1IDE3Mi4yNzQgMjkyLjI3MyAxNzIuMjczWk0xMTcuNSAzMEMxMTUuMjkxIDMwIDExMy41IDMxLjc5MDkgMTEzLjUgMzRWMjIxQzExMy41IDIyMy4yMDkgMTE1LjI5MSAyMjUgMTE3LjUgMjI1QzExOS43MDkgMjI1IDEyMS41IDIyMy4yMDkgMTIxLjUgMjIxVjM0QzEyMS41IDMxLjc5MDkgMTE5LjcwOSAzMCAxMTcuNSAzMFpNNDUuODgxOCA2NS40NzA3QzQyLjk5NTkgNjUuNDcwNyA0MC4yMjc1IDY2LjYxNzIgMzguMTg2NSA2OC42NTgyQzM2LjE0NjggNzAuNjk5MSAzNS4wMDAxIDczLjQ2NjkgMzUgNzYuMzUyNVYxMzYuMTg0QzM1IDEzOS4xODcgMzcuNDM4NCAxNDEuNjI1IDQwLjQ0MTQgMTQxLjYyNUM0My40NDQyIDE0MS42MjUgNDUuODgxOCAxMzkuMTg2IDQ1Ljg4MTggMTM2LjE4NFY4Ni4xNDc1QzQ1Ljg4MTggODQuOTQ2NiA0Ni44NTc4IDgzLjk3MDkgNDguMDU4NiA4My45NzA3QzQ5LjI1OTYgODMuOTcwNyA1MC4yMzU0IDg0Ljk0NjUgNTAuMjM1NCA4Ni4xNDc1VjIxMi4zODJDNTAuMjM1NCAyMTYuNTg3IDUzLjY0ODggMjIwIDU3Ljg1MjUgMjIwQzYyLjA1NjUgMjIwIDY1LjQ3MDcgMjE2LjU4NyA2NS40NzA3IDIxMi4zODJWMTM4LjM4MkM2NS40NzA4IDEzNy4xODEgNjYuNDQ2NSAxMzYuMjA2IDY3LjY0NzUgMTM2LjIwNkM2OC44NDgyIDEzNi4yMDYgNjkuODI0MSAxMzcuMTgxIDY5LjgyNDIgMTM4LjM4MlYyMTIuMzgyQzY5LjgyNDIgMjE2LjU4NyA3My4yMzc0IDIyMCA3Ny40NDE0IDIyMEM4MS42NDUyIDIyMCA4NS4wNTg2IDIxNi41ODcgODUuMDU4NiAyMTIuMzgyVjg2LjE0NzVDODUuMDU4NiA4NC45NDY1IDg2LjAzNDQgODMuOTcwNyA4Ny4yMzU0IDgzLjk3MDdDODguNDM3MiA4My45NzA5IDg5LjQxMjEgODQuOTQ2NiA4OS40MTIxIDg2LjE0NzVWMTM2LjE4NEM4OS40MTIxIDEzOS4xODYgOTEuODQ5OCAxNDEuNjI1IDk0Ljg1MjUgMTQxLjYyNUM5Ny44NTU1IDE0MS42MjUgMTAwLjI5NCAxMzkuMTg3IDEwMC4yOTQgMTM2LjE4NFY3Ni4zNTI1QzEwMC4yOTQgNzMuNDY2OCA5OS4xNDgxIDcwLjY5OTEgOTcuMTA3NCA2OC42NTgyQzk1LjA2NjQgNjYuNjE3MiA5Mi4yOTgxIDY1LjQ3MDcgODkuNDEyMSA2NS40NzA3SDQ1Ljg4MThaTTE1Ni42NCA2NS40NzA3QzE0Ny4wMjQgNjUuNDcwOSAxMzkuMjI4IDczLjI2NiAxMzkuMjI4IDgyLjg4MThWMTA1LjQ2MUwxMjkuOTk3IDEzMy40MTFDMTI5LjA1NSAxMzYuMjYzIDEzMC42MDYgMTM5LjM0MyAxMzMuNDU3IDE0MC4yODRDMTM2LjMwOSAxNDEuMjI2IDEzOS4zODkgMTM5LjY3NiAxNDAuMzMxIDEzNi44MjRMMTQ5LjU2MiAxMDguODc0QzE0OS45MjUgMTA3Ljc3MyAxNTAuMTExIDEwNi42MjEgMTUwLjExMSAxMDUuNDYxVjg2LjE0NzVDMTUwLjExMSA4NC45NDY1IDE1MS4wODYgODMuOTcwNyAxNTIuMjg3IDgzLjk3MDdDMTUzLjQ4OSA4My45NzA4IDE1NC40NjQgODQuOTQ2NSAxNTQuNDY0IDg2LjE0NzVWMTA1LjQ2MUMxNTQuNDY0IDEwNy4wODQgMTU0LjIwNCAxMDguNjk3IDE1My42OTUgMTEwLjIzOUwxMzQuODc2IDE2Ny4yMjFIMTUyLjI4N1YyMTIuOTI2QzE1Mi4yODcgMjE2LjgzIDE1NS40NTcgMjIwIDE1OS4zNjEgMjIwQzE2My4yNjUgMjIwIDE2Ni40MzQgMjE2LjgzIDE2Ni40MzQgMjEyLjkyNlYxNjcuMjIxSDE3MC43ODdWMjEyLjkyNkMxNzAuNzg3IDIxNi44MyAxNzMuOTU3IDIyMCAxNzcuODYxIDIyMEMxODEuNzY1IDIyMCAxODQuOTM0IDIxNi44MyAxODQuOTM0IDIxMi45MjZWMTY3LjIyMUgyMDIuMzQ2TDE4My41MjYgMTEwLjIzOUMxODMuMDE3IDEwOC42OTcgMTgyLjc1OCAxMDcuMDg0IDE4Mi43NTggMTA1LjQ2MVY4Ni4xNDc1QzE4Mi43NTggODQuOTQ2NiAxODMuNzMzIDgzLjk3MDkgMTg0LjkzNCA4My45NzA3QzE4Ni4xMzYgODMuOTcwNyAxODcuMTExIDg0Ljk0NjUgMTg3LjExMSA4Ni4xNDc1VjEwNS40NjFDMTg3LjExMSAxMDYuNjIxIDE4Ny4yOTYgMTA3Ljc3MyAxODcuNjYgMTA4Ljg3NEwxOTYuODkxIDEzNi44MjRDMTk3LjgzMyAxMzkuNjc2IDIwMC45MTMgMTQxLjIyNiAyMDMuNzY0IDE0MC4yODRDMjA2LjYxNiAxMzkuMzQzIDIwOC4xNjYgMTM2LjI2MyAyMDcuMjI0IDEzMy40MTFMMTk3Ljk5MyAxMDUuNDYxVjgyLjg4MThDMTk3Ljk5MyA3My4yNjU5IDE5MC4xOTggNjUuNDcwNyAxODAuNTgxIDY1LjQ3MDdIMTU2LjY0Wk0yOTAuODE4IDEyNUMyNzkuNTc5IDEyNSAyNzAuNDU1IDEzNC4xMjUgMjcwLjQ1NSAxNDUuMzY0QzI3MC40NTUgMTU2LjYwMyAyNzkuNTc5IDE2NS43MjcgMjkwLjgxOCAxNjUuNzI3QzMwMi4wNTcgMTY1LjcyNiAzMTEuMTgyIDE1Ni42MDMgMzExLjE4MiAxNDUuMzY0QzMxMS4xODIgMTM0LjEyNSAzMDIuMDU3IDEyNSAyOTAuODE4IDEyNVpNNjcuNjQ3NSAzNUM2MC40NDA2IDM1IDU0LjU4ODEgNDAuODUwOCA1NC41ODc5IDQ4LjA1ODZDNTQuNTg3OSA1NS4yNjU2IDYwLjQ0MDUgNjEuMTE4MiA2Ny42NDc1IDYxLjExODJDNzQuODU0MyA2MS4xMTc5IDgwLjcwNjEgNTUuMjY1NCA4MC43MDYxIDQ4LjA1ODZDODAuNzA1OCA0MC44NTA5IDc0Ljg1NDEgMzUuMDAwMiA2Ny42NDc1IDM1Wk0xNjguNjExIDM1QzE2MS40MDMgMzUgMTU1LjU1MiA0MC44NTA4IDE1NS41NTIgNDguMDU4NkMxNTUuNTUyIDU1LjI2NTYgMTYxLjQwMyA2MS4xMTgyIDE2OC42MTEgNjEuMTE4MkMxNzUuODE4IDYxLjExOCAxODEuNjcgNTUuMjY1NSAxODEuNjcgNDguMDU4NkMxODEuNjcgNDAuODUwOSAxNzUuODE4IDM1LjAwMDIgMTY4LjYxMSAzNVoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfNTBfMjIyIj4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg=="], ["电梯", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF81MF8yMDcpIj4KPHBhdGggZD0iTTM2MCAwQzM4Mi4wOTEgMCA0MDAgMTcuOTA4NiA0MDAgNDBWMzYwQzQwMCAzODIuMDkxIDM4Mi4wOTEgNDAwIDM2MCA0MDBINDBDMTcuOTA4NiA0MDAgMCAzODIuMDkxIDAgMzYwVjQwQzAgMTcuOTA4NiAxNy45MDg2IDAgNDAgMEgzNjBaTTMyMCAzNjZIMzU1VjM2SDMyMFYzNjZaTTQ1IDM2NUg4MFYzNUg0NVYzNjVaTTE5MyAzMTVWMzM3LjgwMUwxNzggMzIzVjM0MkwyMDAgMzY1TDIyMiAzNDNWMzIzTDIwNyAzMzhWMzE1SDE5M1pNMTE4LjUgMTAyLjVDMTA5LjY2OSAxMDIuNSAxMDIuNSAxMDkuNjY5IDEwMi41IDExOC41VjI4MS41QzEwMi41IDI5MC4zMzEgMTA5LjY2OSAyOTcuNSAxMTguNSAyOTcuNUgyODEuNUMyOTAuMzMxIDI5Ny41IDI5Ny41IDI5MC4zMzEgMjk3LjUgMjgxLjVWMTE4LjVDMjk3LjUgMTA5LjY2OSAyOTAuMzMxIDEwMi41IDI4MS41IDEwMi41SDExOC41Wk0yNzcuNSAxMTcuNUMyODAuMjYgMTE3LjUgMjgyLjUgMTE5Ljc0IDI4Mi41IDEyMi41VjI3Ny41QzI4Mi41IDI4MC4yNiAyODAuMjYgMjgyLjUgMjc3LjUgMjgyLjVIMTIyLjVDMTE5Ljc0IDI4Mi41IDExNy41IDI4MC4yNiAxMTcuNSAyNzcuNVYxMjIuNUMxMTcuNSAxMTkuNzQgMTE5Ljc0IDExNy41IDEyMi41IDExNy41SDI3Ny41Wk0xNjIuNjg1IDE5MC4yODZDMTQ2LjUyNyAxOTYuMjgxIDEzNSAyMTEuODQzIDEzNSAyMzAuMDc2QzEzNSAyNTMuNDkgMTU0LjAxIDI3Mi41IDE3Ny40MjQgMjcyLjVDMTk5LjExNiAyNzIuNSAyMTcuMDI3IDI1Ni4xODUgMjE5LjU0NiAyMzUuMTY3SDIxMC45ODRDMjA4LjUyNCAyNTEuNDg3IDE5NC40MjYgMjY0LjAxNSAxNzcuNDI0IDI2NC4wMTVDMTU4LjY5MyAyNjQuMDE1IDE0My40ODUgMjQ4LjgwNyAxNDMuNDg1IDIzMC4wNzZDMTQzLjQ4NSAyMTUuOTggMTUyLjA5NyAyMDMuODc5IDE2NC4zNDIgMTk4Ljc1NEwxNjIuNjg1IDE5MC4yODZaTTE3Ny40MjQgMTYwLjA3NkMxNzAuNCAxNjAuMDc2IDE2NC42OTcgMTY1Ljc3OSAxNjQuNjk3IDE3Mi44MDNDMTY0LjY5NyAxNzMuNjQ1IDE2NC43NzkgMTc0LjQ2NyAxNjQuOTM1IDE3NS4yNjNMMTczLjY0NSAyMTkuNzkyQzE3NC44MTMgMjI1Ljc2NiAxODAuMDQ4IDIzMC4wNzYgMTg2LjEzNSAyMzAuMDc2SDIyMi44OUwyMzYuNTUxIDI2MS40MzVDMjM3LjcwMSAyNjQuMTk5IDI0MC40MjggMjY2LjE0NSAyNDMuNjA2IDI2Ni4xNDVDMjQ3LjgyMSAyNjYuMTQ0IDI1MS4yNDIgMjYyLjcyMyAyNTEuMjQyIDI1OC41MDhDMjUxLjI0MiAyNTcuMzgxIDI1MC45OTggMjU2LjMxMSAyNTAuNTU5IDI1NS4zNDhMMjMzLjIzIDIxNS41NzFDMjMyLjAxNyAyMTIuNzg2IDIyOS4yNjcgMjEwLjk4NiAyMjYuMjI5IDIxMC45ODVIMTk3Ljg1OUwxOTUuNDEgMTk4LjQ3SDIxNS4zOTRDMjE4LjQzOCAxOTguNDcgMjIwLjkwOSAxOTUuOTk4IDIyMC45MDkgMTkyLjk1NUMyMjAuOTA5IDE4OS45MTEgMjE4LjQzOCAxODcuNDM5IDIxNS4zOTQgMTg3LjQzOUgxOTMuMjUzTDE4OS45NzkgMTcwLjcwN0MxODguOTc5IDE2NC42NzkgMTgzLjczNSAxNjAuMDc2IDE3Ny40MjQgMTYwLjA3NlpNMjUyIDE3Ny45NkMyNDcuNTgyIDE3Ny45NiAyNDQgMTgxLjU0MiAyNDQgMTg1Ljk2QzI0NCAxOTAuMzc4IDI0Ny41ODIgMTkzLjk2IDI1MiAxOTMuOTZDMjU2LjQxOCAxOTMuOTYgMjYwIDE5MC4zNzggMjYwIDE4NS45NkMyNjAgMTgxLjU0MiAyNTYuNDE4IDE3Ny45NiAyNTIgMTc3Ljk2Wk0yNTIgMTU2LjQ4QzI0Ny41ODIgMTU2LjQ4IDI0NCAxNjAuMDYyIDI0NCAxNjQuNDhDMjQ0IDE2OC44OTkgMjQ3LjU4MiAxNzIuNDggMjUyIDE3Mi40OEMyNTYuNDE4IDE3Mi40OCAyNjAgMTY4Ljg5OSAyNjAgMTY0LjQ4QzI2MCAxNjAuMDYyIDI1Ni40MTggMTU2LjQ4IDI1MiAxNTYuNDhaTTE3OC4yNzMgMTMyLjVDMTcxLjcxMyAxMzIuNSAxNjYuMzk0IDEzNy44MTggMTY2LjM5NCAxNDQuMzc5QzE2Ni4zOTQgMTUwLjkzOSAxNzEuNzEzIDE1Ni4yNTggMTc4LjI3MyAxNTYuMjU4QzE4NC44MzQgMTU2LjI1OCAxOTAuMTUyIDE1MC45MzkgMTkwLjE1MiAxNDQuMzc5QzE5MC4xNTIgMTM3LjgxOSAxODQuODM0IDEzMi41IDE3OC4yNzMgMTMyLjVaTTI1MiAxMzVDMjQ3LjU4MiAxMzUgMjQ0IDEzOC41ODIgMjQ0IDE0M0MyNDQgMTQ3LjQxOCAyNDcuNTgyIDE1MSAyNTIgMTUxQzI1Ni40MTggMTUxIDI2MCAxNDcuNDE4IDI2MCAxNDNDMjYwIDEzOC41ODIgMjU2LjQxOCAxMzUgMjUyIDEzNVpNMTc4IDYyVjgyTDE5MyA2N1Y5MEgyMDdWNjcuMTk5MkwyMjIgODJWNjNMMjAwIDQwTDE3OCA2MloiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfNTBfMjA3Ij4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg=="], ["升降平台", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF81MF8yNDkpIj4KPHBhdGggZD0iTTM2MCAwQzM4Mi4wOTEgMCA0MDAgMTcuOTA4NiA0MDAgNDBWMzYwQzQwMCAzODIuMDkxIDM4Mi4wOTEgNDAwIDM2MCA0MDBINDBDMTcuOTA4NiA0MDAgMCAzODIuMDkxIDAgMzYwVjQwQzAgMTcuOTA4NiAxNy45MDg2IDAgNDAgMEgzNjBaTTMxNSAyNzVIMjcwVjMwMi41SDIyNVYzMzBIMTgwVjM2MEgzNjVWMjQ3LjVIMzE1VjI3NVpNNDUuNDA0MyAyNzYuNzMzTDM1LjIwNTEgMzEyLjA2N0w3MS40MDQzIDMyMS43NjdMOTAuODkwNiAzMTAuNTE3TDY2LjMwMTggMzAzLjkyOEwxMDguNzM3IDI3OS40MjhMMTAwLjczNyAyNjUuNTcyTDU4LjMwMTggMjkwLjA3Mkw2NC44OTA2IDI2NS40ODNMNDUuNDA0MyAyNzYuNzMzWk0xMTUgMjM1QzEwOS40NzcgMjM1IDEwNSAyMzkuNDc3IDEwNSAyNDVDMTA1IDI1MC41MjMgMTA5LjQ3NyAyNTUgMTE1IDI1NUgyODVDMjkwLjUyMyAyNTUgMjk1IDI1MC41MjMgMjk1IDI0NUMyOTUgMjM5LjQ3NyAyOTAuNTIzIDIzNSAyODUgMjM1SDExNVpNMTU3LjU3MyAxMTMuNDI0QzEzNS42NDQgMTIxLjU2IDEyMCAxNDIuNjc5IDEyMCAxNjcuNDI0QzEyMCAxOTkuMjAxIDE0NS43OTkgMjI1IDE3Ny41NzYgMjI1QzIwNy4wMTUgMjI1IDIzMS4zMjMgMjAyLjg1OCAyMzQuNzQgMTc0LjMzM0gyMjMuMTIxQzIxOS43ODMgMTk2LjQ4MiAyMDAuNjQ5IDIxMy40ODUgMTc3LjU3NiAyMTMuNDg1QzE1Mi4xNTQgMjEzLjQ4NSAxMzEuNTE1IDE5Mi44NDYgMTMxLjUxNSAxNjcuNDI0QzEzMS41MTUgMTQ4LjI5NCAxNDMuMjAzIDEzMS44NzIgMTU5LjgyMSAxMjQuOTE2TDE1Ny41NzMgMTEzLjQyNFpNMTc3LjU3NiA3Mi40MjM4QzE2OC4wNDMgNzIuNDIzOCAxNjAuMzAzIDgwLjE2NDMgMTYwLjMwMyA4OS42OTczQzE2MC4zMDMgOTAuODM5MiAxNjAuNDE0IDkxLjk1NTIgMTYwLjYyNiA5My4wMzYxSDE2MC42MjRMMTcyLjQ0NiAxNTMuNDY4QzE3NC4wMzIgMTYxLjU3NSAxODEuMTM3IDE2Ny40MjQgMTg5LjM5NyAxNjcuNDI0SDIzOS4yNzlMMjU3LjgyIDIwOS45ODNDMjU5LjM4IDIxMy43MzUgMjYzLjA4MSAyMTYuMzc1IDI2Ny4zOTQgMjE2LjM3NUMyNzMuMTE0IDIxNi4zNzUgMjc3Ljc1OCAyMTEuNzMxIDI3Ny43NTggMjA2LjAxMkMyNzcuNzU4IDIwNC40ODIgMjc3LjQyNSAyMDMuMDI5IDI3Ni44MjkgMjAxLjcyMkwyNTMuMzEyIDE0Ny43NEMyNTEuNjY1IDE0My45NTkgMjQ3LjkzNCAxNDEuNTE1IDI0My44MTEgMTQxLjUxNUgyMDUuMzA4TDIwMS45ODYgMTI0LjUzSDIyOS4xMDVDMjMzLjIzNiAxMjQuNTMgMjM2LjU5MSAxMjEuMTc2IDIzNi41OTEgMTE3LjA0NUMyMzYuNTkxIDExMi45MTQgMjMzLjIzNiAxMDkuNTYxIDIyOS4xMDUgMTA5LjU2MUgxOTkuMDU3TDE5NC42MTUgODYuODUyNUMxOTMuMjU3IDc4LjY3MDggMTg2LjE0IDcyLjQyNCAxNzcuNTc2IDcyLjQyMzhaTTMwOS4xMDkgMTI0LjQ4M0wzMzMuNjk4IDEzMS4wNzJMMjkxLjI2MyAxNTUuNTcyTDI5OS4yNjMgMTY5LjQyOEwzNDEuNjk4IDE0NC45MjhMMzM1LjEwOSAxNjkuNTE3TDM1NC41OTUgMTU4LjI2N0wzNjQuNzk1IDEyMi45MzNMMzI4LjU5NSAxMTMuMjMzTDMwOS4xMDkgMTI0LjQ4M1pNMTc4LjcyNyAzNUMxNjkuODIzIDM1LjAwMDIgMTYyLjYwNSA0Mi4yMTc4IDE2Mi42MDUgNTEuMTIxMUMxNjIuNjA2IDYwLjAyNDMgMTY5LjgyMyA2Ny4yNDIgMTc4LjcyNyA2Ny4yNDIyQzE4Ny42MyA2Ny4yNDIyIDE5NC44NDggNjAuMDI0NCAxOTQuODQ4IDUxLjEyMTFDMTk0Ljg0OCA0Mi4yMTc3IDE4Ny42MyAzNSAxNzguNzI3IDM1WiIgZmlsbD0iYmxhY2siLz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF81MF8yNDkiPgo8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K"], ["无障碍通道", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF81MF8yMDApIj4KPHBhdGggZD0iTTM2MCAwQzM4Mi4wOTEgMCA0MDAgMTcuOTA4NiA0MDAgNDBWMzYwQzQwMCAzODIuMDkxIDM4Mi4wOTEgNDAwIDM2MCA0MDBINDBDMTcuOTA4NiA0MDAgMCAzODIuMDkxIDAgMzYwVjQwQzAgMTcuOTA4NiAxNy45MDg2IDAgNDAgMEgzNjBaTTMwIDM1NUgzNzBWMzM1SDMwVjM1NVpNMTQ3LjkyMSAxNTQuODExQzExNC45NjQgMTY3LjAzOCA5MS40NTIzIDE5OC43NzkgOTEuNDUyMSAyMzUuOTY5QzkxLjQ1MjEgMjgzLjcyNyAxMzAuMjI1IDMyMi41IDE3Ny45ODMgMzIyLjVDMjIyLjIyOCAzMjIuNSAyNTguNzYgMjg5LjIyMiAyNjMuODk3IDI0Ni4zNTNIMjQ2LjQzM0MyNDEuNDE3IDI3OS42MzkgMjEyLjY2MSAzMDUuMTk0IDE3Ny45ODMgMzA1LjE5NEMxMzkuNzc3IDMwNS4xOTQgMTA4Ljc1OCAyNzQuMTc1IDEwOC43NTggMjM1Ljk2OUMxMDguNzU4IDIwNy4yMTggMTI2LjMyMyAxODIuNTM3IDE1MS4yOTkgMTcyLjA4MkwxNDcuOTIxIDE1NC44MTFaTTE3Ny45ODMgOTMuMTkyNEMxNjMuNjU2IDkzLjE5MjQgMTUyLjAyNCAxMDQuODI1IDE1Mi4wMjQgMTE5LjE1MkMxNTIuMDI0IDEyMC44NjggMTUyLjE5MSAxMjIuNTQ2IDE1Mi41MSAxMjQuMTdIMTUyLjUwN0wxNzAuMjc0IDIxNC45OTRDMTcyLjY1NyAyMjcuMTc4IDE4My4zMzUgMjM1Ljk2OSAxOTUuNzUxIDIzNS45NjlIMjcwLjcxN0wyOTguNTgzIDI5OS45MzFDMzAwLjkyNyAzMDUuNTY5IDMwNi40OSAzMDkuNTM4IDMxMi45NzIgMzA5LjUzOEMzMjEuNTY4IDMwOS41MzggMzI4LjU0OCAzMDIuNTU4IDMyOC41NDggMjkzLjk2MkMzMjguNTQ4IDI5MS42NjMgMzI4LjA0OCAyODkuNDggMzI3LjE1MyAyODcuNTE1TDI5MS44MDggMjA2LjM4NUMyODkuMzMzIDIwMC43MDMgMjgzLjcyNSAxOTcuMDMgMjc3LjUyOSAxOTcuMDNIMjE5LjY2M0wyMTQuNjY5IDE3MS41MDNIMjU1LjQyOUMyNjEuNjM4IDE3MS41MDMgMjY2LjY3OCAxNjYuNDYzIDI2Ni42NzggMTYwLjI1NEMyNjYuNjc4IDE1NC4wNDUgMjYxLjYzOCAxNDkuMDA1IDI1NS40MjkgMTQ5LjAwNUgyMTAuMjY4TDIwMy41OTIgMTE0Ljg3OEMyMDEuNTUxIDEwMi41ODEgMTkwLjg1NSA5My4xOTI2IDE3Ny45ODMgOTMuMTkyNFpNMTc3Ljc2NyAzNUMxNjQuMzg2IDM1LjAwMDIgMTUzLjUzOCA0NS44NDc2IDE1My41MzggNTkuMjI4NUMxNTMuNTM4IDcyLjYwOTcgMTY0LjM4NSA4My40NTc4IDE3Ny43NjcgODMuNDU4QzE5MS4xNDggODMuNDU4IDIwMS45OTYgNzIuNjA5OCAyMDEuOTk2IDU5LjIyODVDMjAxLjk5NiA0NS44NDc0IDE5MS4xNDggMzUgMTc3Ljc2NyAzNVoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfNTBfMjAwIj4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg=="], ["坡道", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF81MF8yNDIpIj4KPHBhdGggZD0iTTM2MCAwQzM4Mi4wOTEgMCA0MDAgMTcuOTA4NiA0MDAgNDBWMzYwQzQwMCAzODIuMDkxIDM4Mi4wOTEgNDAwIDM2MCA0MDBINDBDMTcuOTA4NiA0MDAgMCAzODIuMDkxIDAgMzYwVjQwQzAgMTcuOTA4NiAxNy45MDg2IDAgNDAgMEgzNjBaTTI1IDM1NUgzNjVWMjgwTDI1IDM1NVpNMTE3LjczNyAxNDUuNjE5Qzg2LjgwNjMgMTU3LjA5NCA2NC43MzkzIDE4Ni44ODUgNjQuNzM5MyAyMjEuNzg4QzY0LjczOTMgMjY2LjYxIDEwMS4xMjkgMzAzIDE0NS45NTIgMzAzQzE4Ny40NzYgMzAzIDIyMS43NjMgMjcxLjc2OCAyMjYuNTg0IDIzMS41MzNIMjEwLjE5NEMyMDUuNDg2IDI2Mi43NzUgMTc4LjQ5NyAyODYuNzU4IDE0NS45NTIgMjg2Ljc1OEMxMTAuMDk0IDI4Ni43NTggODAuOTgyNSAyNTcuNjQ2IDgwLjk4MjQgMjIxLjc4OEM4MC45ODI0IDE5NC44MDQgOTcuNDY3MiAxNzEuNjQxIDEyMC45MDggMTYxLjgyOEwxMTcuNzM3IDE0NS42MTlaTTE0NS45NTIgODcuNzg4MUMxMzIuNTA1IDg3Ljc4ODEgMTIxLjU4OCA5OC43MDUzIDEyMS41ODggMTEyLjE1MkMxMjEuNTg4IDExMy43NjIgMTIxLjc0NSAxMTUuMzM3IDEyMi4wNDQgMTE2Ljg2MUgxMjIuMDQxTDEzOC43MTYgMjAyLjEwMkMxNDAuOTUzIDIxMy41MzcgMTUwLjk3NCAyMjEuNzg4IDE2Mi42MjcgMjIxLjc4OEgyMzIuOTg1TDI1OS4xMzggMjgxLjgxOUMyNjEuMzM4IDI4Ny4xMSAyNjYuNTU5IDI5MC44MzQgMjcyLjY0MiAyOTAuODM0QzI4MC43MSAyOTAuODM0IDI4Ny4yNjEgMjg0LjI4NCAyODcuMjYxIDI3Ni4yMTZDMjg3LjI2MSAyNzQuMDU5IDI4Ni43OTIgMjcyLjAxIDI4NS45NTEgMjcwLjE2NUwyNTIuNzc5IDE5NC4wMjJDMjUwLjQ1NiAxODguNjkgMjQ1LjE5NCAxODUuMjQyIDIzOS4zNzggMTg1LjI0MkgxODUuMDY5TDE4MC4zODIgMTYxLjI4NUgyMTguNjM2QzIyNC40NjMgMTYxLjI4NSAyMjkuMTk0IDE1Ni41NTQgMjI5LjE5NCAxNTAuNzI3QzIyOS4xOTQgMTQ0LjkgMjI0LjQ2MyAxNDAuMTcgMjE4LjYzNiAxNDAuMTdIMTc2LjI1MkwxNjkuOTg2IDEwOC4xNEMxNjguMDcxIDk2LjU5ODggMTU4LjAzMiA4Ny43ODgyIDE0NS45NTIgODcuNzg4MVpNMTQ3LjU3NiAzNUMxMzUuMDE4IDM1IDEyNC44MzcgNDUuMTgwOSAxMjQuODM3IDU3LjczOTNDMTI0LjgzNyA3MC4yOTc1IDEzNS4wMTggODAuNDc3NSAxNDcuNTc2IDgwLjQ3NzVDMTYwLjEzNCA4MC40Nzc0IDE3MC4zMTUgNzAuMjk3NSAxNzAuMzE1IDU3LjczOTNDMTcwLjMxNSA0NS4xODA5IDE2MC4xMzQgMzUuMDAwMSAxNDcuNTc2IDM1WiIgZmlsbD0iYmxhY2siLz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF81MF8yNDIiPgo8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K"], ["楼梯", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF81MF8xOTIpIj4KPHBhdGggZD0iTTM2MCAwQzM4Mi4wOTEgMCA0MDAgMTcuOTA4NiA0MDAgNDBWMzYwQzQwMCAzODIuMDkxIDM4Mi4wOTEgNDAwIDM2MCA0MDBINDBDMTcuOTA4NiA0MDAgMCAzODIuMDkxIDAgMzYwVjQwQzAgMTcuOTA4NiAxNy45MDg2IDAgNDAgMEgzNjBaTTMwNSAyMDIuNUMzMDMuMDExIDIwMi41IDMwMS4xMDMgMjAzLjI5IDI5OS42OTcgMjA0LjY5N0MyOTguMjkgMjA2LjEwMyAyOTcuNSAyMDguMDExIDI5Ny41IDIxMFYyMzFDMjk3LjUgMjMxIDI2Ni4wMyAyMzEgMjUxLjI1IDIzMUMyNDkuMjYxIDIzMSAyNDcuMzUzIDIzMS43OSAyNDUuOTQ3IDIzMy4xOTdDMjQ0LjU0IDIzNC42MDMgMjQzLjc1IDIzNi41MTEgMjQzLjc1IDIzOC41VjI1OS41QzI0My43NSAyNTkuNSAyMTIuMjggMjU5LjUgMTk3LjUgMjU5LjVDMTk1LjUxMSAyNTkuNSAxOTMuNjAzIDI2MC4yOSAxOTIuMTk3IDI2MS42OTdDMTkwLjc5IDI2My4xMDMgMTkwIDI2NS4wMTEgMTkwIDI2N1YyODhDMTkwIDI4OCAxNTguNTMgMjg4IDE0My43NSAyODhDMTQxLjc2MSAyODggMTM5Ljg1MyAyODguNzkgMTM4LjQ0NyAyOTAuMTk3QzEzNy4wNCAyOTEuNjAzIDEzNi4yNSAyOTMuNTExIDEzNi4yNSAyOTUuNVYzMTYuNUMxMzYuMjUgMzE2LjUgMTA0Ljc4IDMxNi41IDkwIDMxNi41Qzg4LjAxMSAzMTYuNSA4Ni4xMDMzIDMxNy4yOSA4NC42OTczIDMxOC42OTdDODMuMjkwMyAzMjAuMTAzIDgyLjUgMzIyLjAxMSA4Mi41IDMyNFYzNDVIMzBWMzY1SDk1Qzk2Ljk4OSAzNjUgOTguODk2NyAzNjQuMjEgMTAwLjMwMyAzNjIuODAzQzEwMS43MSAzNjEuMzk3IDEwMi41IDM1OS40ODkgMTAyLjUgMzU3LjVWMzM2LjVIMTQ4Ljc1QzE1MC43MzkgMzM2LjUgMTUyLjY0NyAzMzUuNzEgMTU0LjA1MyAzMzQuMzAzQzE1NS40NiAzMzIuODk3IDE1Ni4yNSAzMzAuOTg5IDE1Ni4yNSAzMjlWMzA4SDIwMi41QzIwNC40ODkgMzA4IDIwNi4zOTcgMzA3LjIxIDIwNy44MDMgMzA1LjgwM0MyMDkuMjEgMzA0LjM5NyAyMTAgMzAyLjQ4OSAyMTAgMzAwLjVWMjc5LjVIMjU2LjI1QzI1OC4yMzkgMjc5LjUgMjYwLjE0NyAyNzguNzEgMjYxLjU1MyAyNzcuMzAzQzI2Mi45NiAyNzUuODk3IDI2My43NSAyNzMuOTg5IDI2My43NSAyNzJWMjUxSDMxMEMzMTEuOTg5IDI1MSAzMTMuODk3IDI1MC4yMSAzMTUuMzAzIDI0OC44MDNDMzE2LjcxIDI0Ny4zOTcgMzE3LjUgMjQ1LjQ4OSAzMTcuNSAyNDMuNVYyMjIuNUgzNzBWMjAyLjVIMzA1Wk0xMzAgMTI4QzExOS42NTIgMTI4IDExMS4yNSAxMzYuNDAyIDExMS4yNSAxNDYuNzVWMTUzLjkzM0w4Ni40MzE2IDE4OC4wOTJDODMuOTk4NyAxOTEuNDQgODQuNzQyOCAxOTYuMTM1IDg4LjA5MTggMTk4LjU2OEM5MS40Mzk4IDIwMS4wMDEgOTYuMTM1NCAyMDAuMjU3IDk4LjU2ODQgMTk2LjkwOEwxMTEuMjUgMTc5LjQ1M1YzMDEuMjVIMTExLjI3MUMxMTEuNTk0IDMwNi4xMzMgMTE1LjY2MSAzMTAgMTIwLjYyNSAzMTBDMTI1LjU4OSAzMTAgMTI5LjY1NyAzMDYuMTMzIDEyOS45NzkgMzAxLjI1SDEzMFYyNTIuOTc2TDE1Ni45OSAyNzIuNTg1QzE2MS4xNzYgMjc1LjYyNiAxNjcuMDQzIDI3NC42OTcgMTcwLjA4NSAyNzAuNTFDMTczLjEyNiAyNjYuMzI0IDE3Mi4xOTcgMjYwLjQ1NyAxNjguMDEgMjU3LjQxNUwxMzEuNzAyIDIzMS4wMzZDMTMwLjgxNiAyMzAuMzkyIDEzMC4yMjIgMjI5LjQyMyAxMzAuMDUxIDIyOC4zNDFDMTMwLjAxNyAyMjguMTMgMTMwLjAwMSAyMjcuOTE4IDEzMCAyMjcuNzA3VjIyNy42ODNDMTMwLjAwMyAyMjYuODIxIDEzMC4yNzUgMjI1Ljk3MyAxMzAuNzg5IDIyNS4yNjhMMTQ1LjE2OSAyMDUuNDc1QzE0Ny40OTYgMjAyLjI3MSAxNDguNzUgMTk4LjQxMyAxNDguNzUgMTk0LjQ1NFYxNDYuNzVDMTQ4Ljc1IDEzNi40MDIgMTQwLjM0OCAxMjggMTMwIDEyOFpNMjMxLjI1IDcwQzIyMC45MDIgNzAgMjEyLjUgNzguNDAyIDIxMi41IDg4Ljc1VjE0Ny41SDIxMi41MDFDMjEyLjUwNCAxNTAuMzk4IDIxMy44NDYgMTUzLjI1NSAyMTYuMzY1IDE1NS4wODVDMjE2LjM3OCAxNTUuMDk0IDIxNi4zOTEgMTU1LjEwNCAyMTYuNDA0IDE1NS4xMTNMMjE5LjM3NSAxNTcuMjcyVjI0My4xMjVDMjE5LjM3NSAyNDguMjk5IDIyMy41NzYgMjUyLjUgMjI4Ljc1IDI1Mi41QzIzMy45MjQgMjUyLjUgMjM4LjEyNSAyNDguMjk5IDIzOC4xMjUgMjQzLjEyNVYxNjEuMjcxTDI2MS44NzUgMTc4LjUyN1YyMTMuMTI1QzI2MS44NzUgMjE4LjI5OSAyNjYuMDc2IDIyMi41IDI3MS4yNSAyMjIuNUMyNzYuNDI0IDIyMi41IDI4MC42MjUgMjE4LjI5OSAyODAuNjI1IDIxMy4xMjVWMTc4LjUyN0MyODAuNjI1IDE3Mi41MjYgMjc3Ljc1MiAxNjYuODg2IDI3Mi44OTYgMTYzLjM1OEwyNTAgMTQ2LjcyM1YxMjIuMjRMMjY1LjU5MiAxMzMuNTY4QzI2OC45NCAxMzYuMDAxIDI3My42MzUgMTM1LjI1NyAyNzYuMDY4IDEzMS45MDhDMjc4LjUwMSAxMjguNTYgMjc3Ljc1NyAxMjMuODY1IDI3NC40MDggMTIxLjQzMkwyNTAgMTAzLjY5OVY4OC43NUMyNTAgNzguNDAyIDI0MS41OTggNzAgMjMxLjI1IDcwWk0xMjguMTI1IDg4QzExOC40NiA4OCAxMTAuNjI1IDk1LjgzNSAxMTAuNjI1IDEwNS41QzExMC42MjUgMTE1LjE2NSAxMTguNDYgMTIzIDEyOC4xMjUgMTIzQzEzNy43OSAxMjMgMTQ1LjYyNSAxMTUuMTY1IDE0NS42MjUgMTA1LjVDMTQ1LjYyNSA5NS44MzUgMTM3Ljc5IDg4IDEyOC4xMjUgODhaTTIyOS41IDMwQzIxOS44MzUgMzAgMjEyIDM3LjgzNSAyMTIgNDcuNUMyMTIgNTcuMTY1IDIxOS44MzUgNjUgMjI5LjUgNjVDMjM5LjE2NSA2NSAyNDcgNTcuMTY1IDI0NyA0Ny41QzI0NyAzNy44MzUgMjM5LjE2NSAzMCAyMjkuNSAzMFoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfNTBfMTkyIj4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg=="], ["母婴室", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF81MF8xODMpIj4KPHBhdGggZD0iTTM2MCAwQzM4Mi4wOTEgMCA0MDAgMTcuOTA4NiA0MDAgNDBWMzYwQzQwMCAzODIuMDkxIDM4Mi4wOTEgNDAwIDM2MCA0MDBINDBDMTcuOTA4NiA0MDAgMCAzODIuMDkxIDAgMzYwVjQwQzAgMTcuOTA4NiAxNy45MDg2IDAgNDAgMEgzNjBaTTE5Ny42NTIgMjk3LjM0OEMxODkuODQ2IDMwNS4xNTQgMTg5Ljg0NiAzMTcuODI3IDE5Ny42NTIgMzI1LjYzM0wyMzIuMjYgMzYwLjI0QzIzOC42MDEgMzY2LjU4MiAyNDguODk5IDM2Ni41ODIgMjU1LjI0IDM2MC4yNEMyNjEuNTgyIDM1My44OTkgMjYxLjU4MiAzNDMuNjAxIDI1NS4yNCAzMzcuMjZMMjM0Ljc3NSAzMTYuNzk0TDI1OC4yODQgMjkzLjI4NEwyMzAgMjY1TDE5Ny42NTIgMjk3LjM0OFpNMjg2LjcxNiAyOTMuMjg0TDMxMC4yMjYgMzE2Ljc5NEwyODkuNzYgMzM3LjI2QzI4My40MTggMzQzLjYwMSAyODMuNDE4IDM1My44OTkgMjg5Ljc2IDM2MC4yNEMyOTYuMTAxIDM2Ni41ODIgMzA2LjM5OSAzNjYuNTgyIDMxMi43NCAzNjAuMjRMMzQ3LjM0OCAzMjUuNjMzQzM1NS4xNTQgMzE3LjgyNyAzNTUuMTU0IDMwNS4xNTQgMzQ3LjM0OCAyOTcuMzQ4TDMxNSAyNjVMMjg2LjcxNiAyOTMuMjg0Wk0zMDYuOTI2IDE4NS4yNkMyODcuMTI4IDE2OC4yNDcgMjU3Ljg3MiAxNjguMjQ3IDIzOC4wNzQgMTg1LjI2TDE4MS4wOTQgMjM0LjIyOEMxNzMuNzY5IDI0MC41MjMgMTcyLjkzNCAyNTEuNTgxIDE3OS4yMjkgMjU4LjkwNkMxODUuNTI0IDI2Ni4yMzEgMTk2LjU4MSAyNjcuMDY3IDIwMy45MDYgMjYwLjc3MkwyMzAgMjM4LjM0OFYyNTIuNUgzMTVWMjM4LjM0OEwzNDEuMDk0IDI2MC43NzJDMzQ4LjQxOSAyNjcuMDY3IDM1OS40NzcgMjY2LjIzMSAzNjUuNzcyIDI1OC45MDZDMzcyLjA2NyAyNTEuNTgxIDM3MS4yMzEgMjQwLjUyMyAzNjMuOTA2IDIzNC4yMjhMMzA2LjkyNiAxODUuMjZaTTYwIDEwNUM0OC45NTQzIDEwNSA0MCAxMTMuOTU0IDQwIDEyNVYyMzNDNDAgMjQ0LjA0NiA0OC45NTQzIDI1MyA2MCAyNTNIMTIwQzEzMS4wNDYgMjUzIDE0MCAyNDQuMDQ2IDE0MCAyMzNWMTI1QzE0MCAxMTMuOTU0IDEzMS4wNDYgMTA1IDEyMCAxMDVINjBaTTEyMCAxMTcuNUMxMjQuMTQyIDExNy41IDEyNy41IDEyMC44NTggMTI3LjUgMTI1VjIzM0MxMjcuNSAyMzcuMTQyIDEyNC4xNDIgMjQwLjUgMTIwIDI0MC41SDYwQzU1Ljg1NzkgMjQwLjUgNTIuNSAyMzcuMTQyIDUyLjUgMjMzVjIxNy4yNUg4NVYyMDcuMjVINTIuNVYxODRIODVWMTc0SDUyLjVWMTUwLjc1SDg1VjE0MC43NUg1Mi41VjEyNUM1Mi41IDEyMC44NTggNTUuODU3OSAxMTcuNSA2MCAxMTcuNUgxMjBaTTI3Mi41IDkyLjVDMjUxLjc4OSA5Mi41IDIzNSAxMDkuMjg5IDIzNSAxMzBDMjM1IDE1MC43MTEgMjUxLjc4OSAxNjcuNSAyNzIuNSAxNjcuNUMyOTMuMjExIDE2Ny41IDMxMCAxNTAuNzExIDMxMCAxMzBDMzEwIDEwOS4yODkgMjkzLjIxMSA5Mi41IDI3Mi41IDkyLjVaTTkwIDMwQzgxLjAzMSAzMCA3My43NSAzNy4yODEgNzMuNzUgNDYuMjVDNzMuNzUgNTUuMjE5IDc3LjUgNTYuOTgxIDc3LjUgNjIuNUM3Ny41IDY4LjAxOSA3My4wMTkgNzIuNSA2Ny41IDcyLjVINTVDNDguMTAxIDcyLjUgNDIuNSA3OC4xMDEgNDIuNSA4NUM0Mi41IDkxLjg5OSA0OC4xMDEgOTcuNSA1NSA5Ny41SDEyNUMxMzEuODk5IDk3LjUgMTM3LjUgOTEuODk5IDEzNy41IDg1QzEzNy41IDc4LjEwMSAxMzEuODk5IDcyLjUgMTI1IDcyLjVIMTEyLjVDMTA2Ljk4MSA3Mi41IDEwMi41IDY4LjAxOSAxMDIuNSA2Mi41QzEwMi41IDU2Ljk4MSAxMDYuMjUgNTUuMjE5IDEwNi4yNSA0Ni4yNUMxMDYuMjUgMzcuMjgxIDk4Ljk2OSAzMCA5MCAzMFoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfNTBfMTgzIj4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg=="], ["售票", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF81MF8xNjApIj4KPHBhdGggZD0iTTM2MCAwQzM4Mi4wOTEgMCA0MDAgMTcuOTA4NiA0MDAgNDBWMzYwQzQwMCAzODIuMDkxIDM4Mi4wOTEgNDAwIDM2MCA0MDBINDBDMTcuOTA4NiA0MDAgMCAzODIuMDkxIDAgMzYwVjQwQzAgMTcuOTA4NiAxNy45MDg2IDAgNDAgMEgzNjBaTTI4OC4wNDkgNDAuODA2NkMyODUuNzMzIDM5LjMwMyAyODIuNjM3IDM5Ljk2MDggMjgxLjEzMyA0Mi4yNzY0TDI0NC4xODMgOTkuMTczOEwyMTAuMDY4IDkyLjU0M0MyMDcuMzU4IDkyLjAxNjIgMjA0LjczMyA5My43ODY5IDIwNC4yMDYgOTYuNDk3MUwxOTEuMTA1IDE2My44OTJMMTA0LjY0NCAxNTEuNzRDMTAxLjM1MiAxNTEuMjc3IDk4LjA0NTIgMTUyLjQ4MSA5NS44MjEzIDE1NC45NTFMMzUgMjIyLjQ5OVYzNjQuOTk5QzczLjQ3OTkgMzU4LjIxNCAxMDQuNzQxIDMzNC40NTggMTIyLjQzOCAzMDIuNzg4QzEyNy4wNTMgMjk0LjUzOSAxMzMuOTExIDI4Ny43NjcgMTQyLjIxNyAyODMuMjU3TDE3Ni45NzMgMjY0LjM4NUwxODQuMTcxIDI2NS43ODRMMTgxLjU3MiAyNzkuMTZDMTc5LjcyOSAyODguNjQxIDE4NS45MyAyOTcuODM2IDE5NS40MTEgMjk5LjY3OEMyMDIuOTg0IDMwMS4xNTEgMjEwLjM3NSAyOTcuNDg5IDIxMy45ODEgMjkxLjEyNEMyMTYuMTMzIDI5NC4xODYgMjE5LjQyNyAyOTYuNDU0IDIyMy4zODggMjk3LjIyNEMyMzEuNTE0IDI5OC44MDQgMjM5LjM5NSAyOTMuNDg4IDI0MC45NzQgMjg1LjM2MUwyNDIuNTcyIDI3Ny4xMzdMMjY5LjkzMSAyODIuNDU1QzI3Mi42NDEgMjgyLjk4MiAyNzUuMjY2IDI4MS4yMTIgMjc1Ljc5MyAyNzguNTAxTDI4NS41NjIgMjI4LjI0MkwzNjkuMTkzIDk5LjQ2MzlDMzcwLjY5NyA5Ny4xNDggMzcwLjAzOCA5NC4wNTA4IDM2Ny43MjMgOTIuNTQ2OUwyODguMDQ5IDQwLjgwNjZaTTIzOC4zMDkgMTA4LjIyTDI0OC44OTYgMTEwLjI3N0wyOTYuNTA3IDExOS41MzJMMjc2LjExNyAyMjQuNDI4TDI3My4xNDYgMjM5LjcxTDI2Ni45MzEgMjcxLjY4NUwxOTAuNzg4IDI1Ni44ODRMMjIyLjU4MyAyMzkuNjIxQzIzNC4xMDIgMjMzLjM2NiAyMzguMzc2IDIxOC45MzYgMjMyLjEyMiAyMDcuNDE2QzIyNS44NjcgMTk1Ljg5OCAyMTEuNDM3IDE5MS42MjMgMTk5LjkxNyAxOTcuODc3TDE5NC4wNjkgMjAxLjA1MkwxOTYuMjQ3IDE4OS44NTNMMjAwLjkyNSAxNjUuNzg1TDIxMy4wNjggMTAzLjMxM0wyMzguMzA5IDEwOC4yMlpNMTMwLjA5MyAyMTguNzIxQzEzOS4xNzQgMjEzLjc5IDE1OS45NDEgMjE5LjUzNSAxNjAgMjE5LjU1MkwxMjAuNzczIDI0MC44NUMxMTYuODIzIDIzMy41NzUgMTIwLjk5OSAyMjMuNjU5IDEzMC4wOTMgMjE4LjcyMVpNMzU4LjA4MyA5OC4yMUwyOTAuNjU0IDIwMi4wNEwzMDcuMjc2IDExNi41MzJDMzA3LjgwMyAxMTMuODIyIDMwNi4wMzMgMTExLjE5NyAzMDMuMzIyIDExMC42N0wyNTQuNzcgMTAxLjIzMUwyODYuNzk2IDUxLjkxNkwzNTguMDgzIDk4LjIxWk0yNzUuOTg5IDEzMy4zNzJDMjcyLjYwMSAxMzIuNzE0IDI2OS4zMiAxMzQuOTI2IDI2OC42NjEgMTM4LjMxNEMyNjguMDAzIDE0MS43MDMgMjcwLjIxNSAxNDQuOTgzIDI3My42MDQgMTQ1LjY0MkMyNzYuOTkyIDE0Ni4zIDI4MC4yNzMgMTQ0LjA4OCAyODAuOTMyIDE0MC42OTlDMjgxLjU5IDEzNy4zMTEgMjc5LjM3NyAxMzQuMDMxIDI3NS45ODkgMTMzLjM3MlpNMjUxLjQ0OCAxMjguNjAyQzI0OC4wNiAxMjcuOTQzIDI0NC43NzkgMTMwLjE1NiAyNDQuMTIgMTMzLjU0NEMyNDMuNDYyIDEzNi45MzIgMjQ1LjY3NCAxNDAuMjEzIDI0OS4wNjIgMTQwLjg3MkMyNTIuNDUxIDE0MS41MzEgMjU1LjczMiAxMzkuMzE3IDI1Ni4zOTEgMTM1LjkyOUMyNTcuMDQ5IDEzMi41NDEgMjU0LjgzNiAxMjkuMjYgMjUxLjQ0OCAxMjguNjAyWk0yMjYuOTA3IDEyMy44MzFDMjIzLjUxOSAxMjMuMTczIDIyMC4yMzkgMTI1LjM4NiAyMTkuNTggMTI4Ljc3M0MyMTguOTIxIDEzMi4xNjIgMjIxLjEzNCAxMzUuNDQzIDIyNC41MjIgMTM2LjEwMkMyMjcuOTExIDEzNi43NiAyMzEuMTkxIDEzNC41NDcgMjMxLjg1IDEzMS4xNTlDMjMyLjUwOCAxMjcuNzcxIDIzMC4yOTUgMTI0LjQ5IDIyNi45MDcgMTIzLjgzMVpNMzMzLjg3NSAxMDMuMzU1QzMzMC45OCAxMDEuNDc2IDMyNy4xMDkgMTAyLjI5OSAzMjUuMjI5IDEwNS4xOTNDMzIzLjM1IDEwOC4wODggMzI0LjE3MyAxMTEuOTU5IDMyNy4wNjcgMTEzLjgzOUMzMjkuOTYyIDExNS43MTkgMzMzLjgzMyAxMTQuODk3IDMzNS43MTMgMTEyLjAwMkMzMzcuNTkzIDEwOS4xMDcgMzM2Ljc3IDEwNS4yMzUgMzMzLjg3NSAxMDMuMzU1Wk0zMTIuOTA4IDg5Ljc0MDJDMzEwLjAxMyA4Ny44NjA2IDMwNi4xNDMgODguNjgzNiAzMDQuMjYzIDkxLjU3ODFDMzAyLjM4MyA5NC40NzI5IDMwMy4yMDYgOTguMzQzNyAzMDYuMTAxIDEwMC4yMjRDMzA4Ljk5NSAxMDIuMTAzIDMxMi44NjYgMTAxLjI4IDMxNC43NDYgOTguMzg1N0MzMTYuNjI2IDk1LjQ5MDkgMzE1LjgwMyA5MS42MjAxIDMxMi45MDggODkuNzQwMlpNMjkxLjk0MSA3Ni4xMjRDMjg5LjA0NyA3NC4yNDQ1IDI4NS4xNzYgNzUuMDY3NCAyODMuMjk2IDc3Ljk2MTlDMjgxLjQxNiA4MC44NTY3IDI4Mi4yMzkgODQuNzI3NCAyODUuMTM0IDg2LjYwNzRDMjg4LjAyOSA4OC40ODczIDI5MS44OTkgODcuNjY0NCAyOTMuNzc5IDg0Ljc2OTVDMjk1LjY1OSA4MS44NzQ3IDI5NC44MzYgNzguMDAzOSAyOTEuOTQxIDc2LjEyNFoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfNTBfMTYwIj4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg=="], ["候车室", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF81MF8xNDYpIj4KPHBhdGggZD0iTTM2MCAwQzM4Mi4wOTEgMCA0MDAgMTcuOTA4NiA0MDAgNDBWMzYwQzQwMCAzODIuMDkxIDM4Mi4wOTEgNDAwIDM2MCA0MDBINDBDMTcuOTA4NiA0MDAgMCAzODIuMDkxIDAgMzYwVjQwQzAgMTcuOTA4NiAxNy45MDg2IDAgNDAgMEgzNjBaTTIwMi41IDE0MEMxODcuMzIyIDE0MCAxNzUgMTUyLjMyMiAxNzUgMTY3LjVWMTcxLjQ4TDE2Mi45OTggMjAxLjExQzE2Mi40NDQgMjAyLjQ3OCAxNjEuMzEzIDIwMy41MzIgMTU5LjkwOSAyMDMuOTg4TDExMi43ODIgMjE5LjMwMUMxMDYuODc2IDIyMS4yMTkgMTAzLjY0IDIyNy41NzEgMTA1LjU1OSAyMzMuNDc2QzEwNy40NzcgMjM5LjM4MiAxMTMuODI5IDI0Mi42MTggMTE5LjczNCAyNDAuNjk5TDE3NSAyMjIuNzQzVjI0Mi41SDEyMi44MDNDMTE4LjE2MiAyNDIuNSAxMTMuNzExIDI0NC4zNDQgMTEwLjQyOSAyNDcuNjI2TDU5LjAyNzMgMjk5LjAyN0M1My42NjEzIDMwNC4zOTMgNTMuNjYxMyAzMTMuMTA3IDU5LjAyNzMgMzE4LjQ3M0M2NC4zOTMzIDMyMy44MzkgNzMuMTA2NyAzMjMuODM5IDc4LjQ3MjcgMzE4LjQ3M0wxMTAgMjg2Ljk0NVYzNDEuMjVDMTEwIDM0OC44MzkgMTE2LjE2MSAzNTUgMTIzLjc1IDM1NUMxMzEuMzM5IDM1NSAxMzcuNSAzNDguODM5IDEzNy41IDM0MS4yNVYyNzcuNUgyMDIuNUMyMTcuNjc4IDI3Ny41IDIzMCAyNjUuMTc4IDIzMCAyNTBWMTY3LjVDMjMwIDE1Mi4zMjIgMjE3LjY3OCAxNDAgMjAyLjUgMTQwWk0yNzIuNSAxNDBDMjU3LjMyMiAxNDAgMjQ1IDE1Mi4zMjIgMjQ1IDE2Ny41VjI1MEMyNDUgMjY1LjE3OCAyNTcuMzIyIDI3Ny41IDI3Mi41IDI3Ny41SDMzNy41VjM0MS4yNUMzMzcuNSAzNDguODM5IDM0My42NjEgMzU1IDM1MS4yNSAzNTVDMzU4LjgzOSAzNTUgMzY1IDM0OC44MzkgMzY1IDM0MS4yNVYyNjBDMzY1IDI1MC4zNDEgMzU3LjE1OSAyNDIuNSAzNDcuNSAyNDIuNUgzMDBWMTY3LjVDMzAwIDE1Mi4zMjIgMjg3LjY3OCAxNDAgMjcyLjUgMTQwWk05MCAzNUM1OS42MjQzIDM1IDM1IDU5LjYyNDMgMzUgOTBDMzUgMTIwLjM3NiA1OS42MjQzIDE0NSA5MCAxNDVDMTIwLjM3NiAxNDUgMTQ1IDEyMC4zNzYgMTQ1IDkwQzE0NSA1OS42MjQzIDEyMC4zNzYgMzUgOTAgMzVaTTkwIDQ1QzExNC44NTMgNDUgMTM1IDY1LjE0NzIgMTM1IDkwQzEzNSAxMTQuODUzIDExNC44NTMgMTM1IDkwIDEzNUM2NS4xNDcyIDEzNSA0NSAxMTQuODUzIDQ1IDkwQzQ1IDY1LjE0NzIgNjUuMTQ3MiA0NSA5MCA0NVpNMjAyLjUgODBDMTg4LjAwMyA4MCAxNzYuMjUgOTEuNzUyNSAxNzYuMjUgMTA2LjI1QzE3Ni4yNSAxMjAuNzQ3IDE4OC4wMDMgMTMyLjUgMjAyLjUgMTMyLjVDMjE2Ljk5NyAxMzIuNSAyMjguNzUgMTIwLjc0NyAyMjguNzUgMTA2LjI1QzIyOC43NSA5MS43NTI1IDIxNi45OTcgODAgMjAyLjUgODBaTTI3My43NSA4MEMyNTkuMjUzIDgwIDI0Ny41IDkxLjc1MjUgMjQ3LjUgMTA2LjI1QzI0Ny41IDEyMC43NDcgMjU5LjI1MyAxMzIuNSAyNzMuNzUgMTMyLjVDMjg4LjI0NyAxMzIuNSAzMDAgMTIwLjc0NyAzMDAgMTA2LjI1QzMwMCA5MS43NTI1IDI4OC4yNDcgODAgMjczLjc1IDgwWk04Ny41IDg3LjIxNjhMNjcuNSA3NS42Njk5TDYyLjUgODQuMzMwMUw5MCAxMDAuMjA3QzkxLjU0NyAxMDEuMSA5My40NTMgMTAxLjEgOTUgMTAwLjIwN0M5Ni41NDcgOTkuMzEzOSA5Ny41IDk3LjY2MzMgOTcuNSA5NS44NzdWNTEuMjVIODcuNVY4Ny4yMTY4WiIgZmlsbD0iYmxhY2siLz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF81MF8xNDYiPgo8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K"], ["列车", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAxIiBoZWlnaHQ9IjQwMSIgdmlld0JveD0iMCAwIDQwMSA0MDEiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0zNjAuNSAwLjVDMzgyLjU5MSAwLjUgNDAwLjUgMTguNDA4NiA0MDAuNSA0MC41VjM2MC41QzQwMC41IDM4Mi41OTEgMzgyLjU5MSA0MDAuNSAzNjAuNSA0MDAuNUg0MC41QzE4LjQwODYgNDAwLjUgMC41IDM4Mi41OTEgMC41IDM2MC41VjQwLjVDMC41IDE4LjQwODYgMTguNDA4NiAwLjUgNDAuNSAwLjVIMzYwLjVaTTEwNy41NzggMzIwLjYxNUMxMDYuODY4IDMyMC42MTUgMTA2LjE5MyAzMjAuOTIyIDEwNS43MjYgMzIxLjQ1Nkw3NS41NzIzIDM1NS45MThDNzQuMTc5OSAzNTcuNTEgNzUuMzEgMzYwIDc3LjQyNDggMzYwSDExMi4zMjVDMTEzLjI1NyAzNjAgMTE0LjEwOSAzNTkuNDczIDExNC41MjYgMzU4LjY0TDEzMS43NTcgMzI0LjE3OEMxMzIuNTc1IDMyMi41NDEgMTMxLjM4NSAzMjAuNjE1IDEyOS41NTYgMzIwLjYxNUgxMDcuNTc4Wk0yNjUuNTIxIDMyMC42MTVDMjYzLjY5MiAzMjAuNjE1IDI2Mi41MDEgMzIyLjU0MSAyNjMuMzE5IDMyNC4xNzhMMjgwLjU1MSAzNTguNjRDMjgwLjk2OCAzNTkuNDczIDI4MS44MiAzNjAgMjgyLjc1MiAzNjBIMzE3LjY1MkMzMTkuNzY3IDM2MCAzMjAuODk3IDM1Ny41MSAzMTkuNTA1IDM1NS45MThMMjg5LjM1MSAzMjEuNDU2QzI4OC44ODMgMzIwLjkyMiAyODguMjA4IDMyMC42MTUgMjg3LjQ5OCAzMjAuNjE1SDI2NS41MjFaTTIwMCA0MEMxNTEuODA5IDQwIDExOC40NiA1MC40MjkxIDk5LjExMTMgNjAuMzQ5NkM4Ni44Njk2IDY2LjYyNjMgNzkuNDAwMyA3OC43NTQ2IDc2LjMzOTggOTIuMTY3QzY3LjM2OTggMTMxLjQ3OCA2Mi4xNTQzIDE4OS4wMTMgNjIuMTU0MyAyMjcuMDc3QzYyLjE1NDMgMjY1LjIzMiA3Mi42MzU0IDI5Mi4wOTEgODAuMzUzNSAzMDUuMDA0QzgyLjYyNjIgMzA4LjgwNiA4Ni44NzY5IDMxMC43NyA5MS4zMDY2IDMxMC43N0gzMDguNjkzQzMxMy4xMjMgMzEwLjc3IDMxNy4zNzQgMzA4LjgwNiAzMTkuNjQ2IDMwNS4wMDRDMzI3LjM2NSAyOTIuMDkxIDMzNy44NDYgMjY1LjIzMiAzMzcuODQ2IDIyNy4wNzdDMzM3Ljg0NiAxODkuMDE0IDMzMi42MyAxMzEuNDc4IDMyMy42NiA5Mi4xNjdDMzIwLjYgNzguNzU0NiAzMTMuMTMgNjYuNjI2MyAzMDAuODg5IDYwLjM0OTZDMjgxLjU0IDUwLjQyOTEgMjQ4LjE5MSA0MCAyMDAgNDBaTTEzNy4yMyAyNDEuODQ2QzE0Ni4wNjcgMjQxLjg0NiAxNTMuMjMgMjQ5LjAwOSAxNTMuMjMgMjU3Ljg0NkMxNTMuMjMgMjY2LjY4MiAxNDYuMDY3IDI3My44NDYgMTM3LjIzIDI3My44NDZDMTI4LjM5NCAyNzMuODQ2IDEyMS4yMyAyNjYuNjgyIDEyMS4yMyAyNTcuODQ2QzEyMS4yMzEgMjQ5LjAwOSAxMjguMzk0IDI0MS44NDYgMTM3LjIzIDI0MS44NDZaTTI2Ny40MzkgMjQxLjg0NkMyNzYuMjc2IDI0MS44NDYgMjgzLjQzOSAyNDkuMDA5IDI4My40MzkgMjU3Ljg0NkMyODMuNDM5IDI2Ni42ODIgMjc2LjI3NiAyNzMuODQ2IDI2Ny40MzkgMjczLjg0NkMyNTguNjAzIDI3My44NDUgMjUxLjQzOSAyNjYuNjgyIDI1MS40MzkgMjU3Ljg0NkMyNTEuNDQgMjQ5LjAwOSAyNTguNjAzIDI0MS44NDYgMjY3LjQzOSAyNDEuODQ2Wk0yNjguNzg2IDY5LjUzODFDMjg3LjIxIDY5LjUzODEgMzAyLjg1OCA4My4xMjMyIDMwNS4yMzkgMTAxLjM5M0MzMTEuNTMgMTQzLjc2NyAzMTQuMjgxIDE3My41NDMgMzE1LjY5MiAyMTcuMjNIODQuMzA3NkM4NS43MTk0IDE3My41NDMgODguNDY5NyAxNDMuNzY3IDk0Ljc2MDcgMTAxLjM5M0M5Ny4yOTcyIDg0LjMwNzggMTEyLjc5IDY5LjUzODEgMTMxLjIxNCA2OS41MzgxSDI2OC43ODZaTTEzMi4yNjEgOTQuMTU0M0MxMjguNjA1IDk0LjE1NDQgMTI1LjUgOTYuODI4NSAxMjQuOTU4IDEwMC40NDNMMTEyLjQwNCAxODQuMTM2QzExMS43MzUgMTg4LjYgMTE1LjE5MiAxOTIuNjE1IDExOS43MDcgMTkyLjYxNUgxNjcuNzQ4QzE3MS44MjYgMTkyLjYxNSAxNzUuMTMyIDE4OS4zMDkgMTc1LjEzMiAxODUuMjNWMTAxLjUzOEMxNzUuMTMyIDk3LjQ2IDE3MS44MjYgOTQuMTU0NiAxNjcuNzQ4IDk0LjE1NDNIMTMyLjI2MVpNMjM2LjY3MSA5NC4xNTQzQzIzMi41OTMgOTQuMTU0MyAyMjkuMjg2IDk3LjQ1OTggMjI5LjI4NiAxMDEuNTM4VjE4NS4yM0MyMjkuMjg2IDE4OS4zMDkgMjMyLjU5MiAxOTIuNjE1IDIzNi42NzEgMTkyLjYxNUgyODQuNzExQzI4OS4yMjYgMTkyLjYxNSAyOTIuNjgzIDE4OC42IDI5Mi4wMTQgMTg0LjEzNkwyNzkuNDYgMTAwLjQ0M0MyNzguOTE4IDk2LjgyODQgMjc1LjgxMyA5NC4xNTQzIDI3Mi4xNTcgOTQuMTU0M0gyMzYuNjcxWiIgZmlsbD0iYmxhY2siLz4KPC9zdmc+Cg=="], ["地铁", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAxIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMSA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0zNjAuNDU1IDBDMzgyLjU0NiAwLjAwMDI2Mzg4NiA0MDAuNDU1IDE3LjkwODggNDAwLjQ1NSA0MFYzNjBDNDAwLjQ1NSAzODIuMDkxIDM4Mi41NDYgNDAwIDM2MC40NTUgNDAwSDQwLjQ1NTFDMTguMzYzNyA0MDAgMC40NTQxMDIgMzgyLjA5MSAwLjQ1NDEwMiAzNjBWNDBDMC40NTQxMDIgMTcuOTA4NiAxOC4zNjM3IDAgNDAuNDU1MSAwSDM2MC40NTVaTTIwMS4yNTUgMzIuNjE5MUM4Ny4yNzE4IDMyLjYxOTIgNjIuNjM0IDEwNC43NyA1OC4wOTg2IDExNi41MDVDNTQuMTU4NSAxMjYuNyA1MC4yNTg4IDE0NS4wMTYgNTAuMjU4OCAxNTkuNjI1VjM2Ny4zODFMODUuNTM4MSAzMjYuNjE0VjE1OS42MjVDODUuNTM4MSAxNDcuNDg3IDg4Ljc0OCAxMzUuMDA0IDk0LjU1MzcgMTI0LjM0NUM5OS43NjA0IDExNC43ODUgMTIxLjUwNCA3Mi42MDE2IDIwMC45ODUgNzIuNjAxNkMyODAuNDY3IDcyLjYwMTYgMzAxLjM1NSAxMTUuMDUyIDMwNS40NDYgMTI0LjM0NUMzMTAuMzM3IDEzNS40NTQgMzE0LjQ2MiAxNDcuNDg3IDMxNC40NjIgMTU5LjYyNVYzMjMuNzM5TDM0OS43NDEgMzY3LjM4MVYxNTkuNjI1QzM0OS43NDEgMTQ1LjAxNiAzNDYuNjc4IDEyNC42NzIgMzQxLjkwMSAxMTYuNTA1QzMzNS4yNDYgMTA1LjEyMyAzMTUuMjM4IDMyLjYxOTEgMjAxLjI1NSAzMi42MTkxWk0xNDQuNjMzIDEwNy4wOThDMTM0LjEwNiAxMDcuMDk4IDEyNi4zMDUgMTEyLjQyOCAxMjYuMzA1IDEyMi40NjdWMjY0LjY3OUMxMjYuMzA1IDI3NC43MTggMTM1LjM3NyAyODQuMjc4IDE0NS45MDQgMjg0LjI3OFYzMDQuNjYyTDEwNy40ODkgMzU3LjE4OUgxMzEuMDA5TDE2Ny4wNzIgMzA0LjY2MkgyMzIuOTI4TDI2OC45OTEgMzU3LjE4OUgyOTIuNTExTDI1NC4wOTUgMzA0LjY2MlYyODQuMjc4QzI2NC42MjIgMjg0LjI3OCAyNzMuNjk0IDI3NC43MTggMjczLjY5NCAyNjQuNjc5VjEyMi40NjdDMjczLjY5NCAxMTIuNDI4IDI2Ni42NTcgMTA3LjA5OCAyNTYuMTMgMTA3LjA5OEgxNDQuNjMzWk0xNjAuMDE3IDIzNi40NTVDMTY4LjMwOSAyMzYuNDU1IDE3NS4wMzEgMjQzLjgzNiAxNzUuMDMxIDI1MS43NDNDMTc1LjAzMSAyNTkuNjUxIDE2OC4zMDggMjY3LjAzMSAxNjAuMDE3IDI2Ny4wMzFDMTUxLjcyNCAyNjcuMDMxIDE0NS4wMDIgMjU5LjY1MSAxNDUuMDAyIDI1MS43NDNDMTQ1LjAwMiAyNDMuODM1IDE1MS43MjQgMjM2LjQ1NSAxNjAuMDE3IDIzNi40NTVaTTIzOC4zMjcgMjM2LjQ1NUMyNDYuNjE5IDIzNi40NTUgMjUzLjM0MiAyNDMuODM1IDI1My4zNDIgMjUxLjc0M0MyNTMuMzQyIDI1OS42NTEgMjQ2LjYxOSAyNjcuMDMxIDIzOC4zMjcgMjY3LjAzMUMyMzAuMDM1IDI2Ny4wMzEgMjIzLjMxMyAyNTkuNjUxIDIyMy4zMTMgMjUxLjc0M0MyMjMuMzE0IDI0My44MzYgMjMwLjAzNSAyMzYuNDU1IDIzOC4zMjcgMjM2LjQ1NVpNMjU0LjA5NSAyMDEuOTZIMTQ1LjkwNFYxNDQuNzI5SDI1NC4wOTVWMjAxLjk2Wk0yMjAuMzg0IDExOC4wNzNDMjI1LjA0NCAxMTguMDczIDIyNy40MzkgMTIxLjk4MyAyMjcuNDM5IDEyNi40MjdDMjI3LjQzOSAxMzAuODcxIDIyNS4wNDQgMTM1LjMyMSAyMjAuMzg0IDEzNS4zMjFIMTc5LjYxNkMxNzQuOTU2IDEzNS4zMjEgMTcxLjc3NyAxMzAuODcxIDE3MS43NzYgMTI2LjQyN0MxNzEuNzc2IDEyMS45ODMgMTc0Ljk1NiAxMTguMDczIDE3OS42MTYgMTE4LjA3M0gyMjAuMzg0WiIgZmlsbD0iYmxhY2siLz4KPC9zdmc+Cg=="], ["单轨", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAxIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMSA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0zNjAuMDkyIDBDMzgyLjE4MyAwLjAwMDEzMTk0NCA0MDAuMDkyIDE3LjkwODcgNDAwLjA5MiA0MFYzNjBDNDAwLjA5MiAzODIuMDkxIDM4Mi4xODMgNDAwIDM2MC4wOTIgNDAwSDQwLjA5MThDMTguMDAwNCA0MDAgMC4wOTE3OTY5IDM4Mi4wOTEgMC4wOTE3OTY5IDM2MFY0MEMwLjA5MTc5NjkgMTcuOTA4NiAxOC4wMDA0IDAgNDAuMDkxOCAwSDM2MC4wOTJaTTE3MS40MjkgMjU3LjE0M1YzNzEuNDI5SDIyOC41NzFWMjU3LjE0M0gxNzEuNDI5Wk0xODAuOTUyIDI4LjU3MTNDMTU1LjU1NSAyOC41NzEzIDEwOS41MjQgMzUuNzE0OCA4NS43MTQ4IDY2LjY2N1YyMzguMDk2TDEyMy44MSAzMTQuMjg2SDE2MS45MDVWMjQ3LjYxOUgyMzguMDk2VjMxNC4yODZIMjc2LjE5TDMxNC4yODYgMjM4LjA5NlY2Ni42NjdDMjkwLjQ3NyAzNS43MTQ3IDI0NC40NDUgMjguNTcxMyAyMTkuMDQ4IDI4LjU3MTNIMTgwLjk1MlpNMTM4LjA5NiAxNzEuNDI5TDEzOC4zNDEgMTcxLjQzNUMxNDAuODU3IDE3MS41NjIgMTQyLjg1NyAxNzMuNjQzIDE0Mi44NTcgMTc2LjE5VjE4NS43MTVDMTQyLjg1NyAxODguMzQ0IDE0MC43MjUgMTkwLjQ3NiAxMzguMDk2IDE5MC40NzdIMTA5LjUyM0MxMDYuODk0IDE5MC40NzYgMTA0Ljc2MiAxODguMzQ0IDEwNC43NjIgMTg1LjcxNVYxNzYuMTlDMTA0Ljc2MiAxNzMuNTYxIDEwNi44OTQgMTcxLjQyOSAxMDkuNTIzIDE3MS40MjlIMTM4LjA5NlpNMjkwLjQ3NyAxNzEuNDI5TDI5MC43MjIgMTcxLjQzNUMyOTMuMjM4IDE3MS41NjIgMjk1LjIzOCAxNzMuNjQzIDI5NS4yMzggMTc2LjE5VjE4NS43MTVDMjk1LjIzOCAxODguMzQ0IDI5My4xMDYgMTkwLjQ3NiAyOTAuNDc3IDE5MC40NzdIMjYxLjkwNUMyNTkuMjc1IDE5MC40NzcgMjU3LjE0MyAxODguMzQ1IDI1Ny4xNDMgMTg1LjcxNVYxNzYuMTlDMjU3LjE0MyAxNzMuNTYxIDI1OS4yNzUgMTcxLjQyOSAyNjEuOTA1IDE3MS40MjlIMjkwLjQ3N1pNMjg1LjcxNCA3Ni4xOTA0QzI5MC45NzQgNzYuMTkwNCAyOTUuMjM4IDgwLjQ1NSAyOTUuMjM4IDg1LjcxNDhWMTQyLjg1N0MyOTUuMjM4IDE0OC4xMTcgMjkwLjk3NCAxNTIuMzgxIDI4NS43MTQgMTUyLjM4MUgxMTQuMjg2TDExMy43OTYgMTUyLjM2OUMxMDguNzY0IDE1Mi4xMTQgMTA0Ljc2MiAxNDcuOTUzIDEwNC43NjIgMTQyLjg1N1Y4NS43MTQ4QzEwNC43NjIgODAuNDU1IDEwOS4wMjYgNzYuMTkwNCAxMTQuMjg2IDc2LjE5MDRIMjg1LjcxNFoiIGZpbGw9ImJsYWNrIi8+Cjwvc3ZnPgo="], ["禁止进入", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTMwIDBDNDYuNTY4NSAwIDYwIDEzLjQzMTUgNjAgMzBDNjAgNDYuNTY4NSA0Ni41Njg1IDYwIDMwIDYwQzEzLjQzMTUgNjAgMCA0Ni41Njg1IDAgMzBDMCAxMy40MzE1IDEzLjQzMTUgMCAzMCAwWk03LjI2NDY1IDMzLjVDOC45NTA0MiA0NC41NDE0IDE4LjQ4NzQgNTMgMzAgNTNDNDEuNTEyNiA1MyA1MS4wNDk2IDQ0LjU0MTQgNTIuNzM1NCAzMy41SDcuMjY0NjVaTTMwIDdDMTguNDg3NCA3IDguOTUwNDIgMTUuNDU4NiA3LjI2NDY1IDI2LjVINTIuNzM1NEM1MS4wNDk2IDE1LjQ1ODYgNDEuNTEyNiA3IDMwIDdaIiBmaWxsPSIjQkMwMDAwIi8+Cjwvc3ZnPgo="], ["办理手续", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF85OF8xMTUpIj4KPHBhdGggZD0iTTM2MCAwQzM4Mi4wOTEgMCA0MDAgMTcuOTA4NiA0MDAgNDBWMzYwQzQwMCAzODIuMDkxIDM4Mi4wOTEgNDAwIDM2MCA0MDBINDBDMTcuOTA4NiA0MDAgMCAzODIuMDkxIDAgMzYwVjQwQzAgMTcuOTA4NiAxNy45MDg2IDAgNDAgMEgzNjBaTTI5OC41NzEgNTMuNTg5OEMyODIuNzE2IDUzLjU4OTkgMjY5Ljg2MyA2Ni40NDI4IDI2OS44NjMgODIuMjk3OVYxOTEuMzYxSDMzOS43MkMzNDUuMDA1IDE5MS4zNjEgMzQ5LjI4OSAxOTUuNjQ2IDM0OS4yODkgMjAwLjkzMUMzNDkuMjg5IDIwNi4yMTUgMzQ1LjAwNSAyMTAuNTAxIDMzOS43MiAyMTAuNTAxSDMyMS41MzhMMzEwLjM3NyAyMjEuNjc4QzMwOC45NDEgMjIzLjExNiAzMDYuOTkyIDIyMy45MjQgMzA0Ljk2IDIyMy45MjRIMjY5Ljg2M1YzMTguNjM1QzI2OS44NjQgMzM0LjQ5IDI4Mi43MTYgMzQ3LjM0MyAyOTguNTcxIDM0Ny4zNDNIMzY3LjQ3MVY1My41ODk4SDI5OC41NzFaTTM0LjQ1MDIgMTc4LjY2MUwxMDMuOTY2IDI0NS41MDNDMTIzLjIxOCAyNjQuMDE1IDE0OC44ODkgMjc0LjM1NCAxNzUuNTk4IDI3NC4zNTRIMTg2LjYyOUMxOTIuNjkyIDI3NC4zNTQgMTk4LjUwOCAyNzEuOTU3IDIwMi44MTEgMjY3LjY4NkwyNDUuOTQ2IDIyNC44NTRIMjAzLjgzNUwxOTMuODEyIDIzMy42OTRDMTkxLjAxNiAyMzYuMTYgMTg3LjQxOCAyMzcuNTIxIDE4My42OSAyMzcuNTIyTDE3OC41NDkgMjM3LjUyNUMxNzUuNjUxIDIzNy41MjcgMTcyLjc1NiAyMzcuMDIzIDE3MC4xNDIgMjM1Ljc3M0MxNTYuMDQgMjI5LjAzNiAxNDYuNDE4IDIxOC4wMzYgMTQ2LjQxOCAyMDkuMjc2QzE0Ni40MTggMjAyLjQwNyAxNDguMDcxIDE5OC4wNyAxNTEuNzY3IDE5Mi4yMTVDMTUyLjU3MSAxOTAuOTQxIDE1NC4wNzIgMTkwLjI5NyAxNTUuNTU4IDE5MC41NDlDMTY3LjQ3NCAxOTIuNTczIDE3OS43NTcgMTk0LjkyMSAxOTAuNTgzIDE5Ni45NTdMMTcwLjczOCAyMTYuODAzQzE3MC40ODUgMjE3LjA1NyAxNzAuMzQyIDIxNy40MDEgMTcwLjM0MiAyMTcuNzZDMTcwLjM0MiAyMTguNTA3IDE3MC45NDggMjE5LjExMiAxNzEuNjk1IDIxOS4xMTJIMzAzLjY4NUMzMDQuNyAyMTkuMTEyIDMwNS42NzMgMjE4LjcwOSAzMDYuMzkxIDIxNy45OTFMMzI3LjI3OSAxOTcuMTA0SDMxMS45NjlMMjk5LjUyOCAyMDkuNTQzSDE5My4zMDlMMjAzLjUxIDE5OS4zNDFDMjEyLjA3MyAyMDAuODY2IDIxOC43MjQgMjAxLjg4OCAyMjIuMDE3IDIwMS44ODhIMjIzLjkzQzIzNS40MTMgMjAxLjg4OCAyNDYuODk2IDE5My4yNzUgMjQ2Ljg5NiAxODguNDlWMTg3LjUzM0MyNDYuODk2IDE4MS42OTkgMjM5Ljc4MiAxNzcuNDcyIDIyOS4wNzIgMTczLjc3OEwyMzIuNTQzIDE3MC4zMDlIMjY2Ljk5MlYxNTkuNzgySDIyOS4zNDRDMjI4LjMyOSAxNTkuNzgyIDIyNy4zNTUgMTYwLjE4NiAyMjYuNjM3IDE2MC45MDNMMjE3LjMxMiAxNzAuMjI3QzIwMS45MDUgMTY2LjAzNiAxODIuOTM3IDE2Mi4xMDIgMTY2LjY3MiAxNTYuNTE2QzE2My4zNiAxNTUuMzc4IDE2MC4xOTMgMTUzLjg2OSAxNTcuMjEzIDE1Mi4wM0MxNDQuNDg3IDE0NC4xNzggMTMyLjg2NCAxMzUuMDA1IDExOS4xNzcgMTI0LjY3MUMxMTEuNDI5IDExOC44MjIgMTAxLjk1NCAxMTUuNzY0IDkyLjI0NzEgMTE1Ljc2NEg4MC4zODk2TDM0LjQ1MDIgNzUuMzExNVYxNzguNjYxWiIgZmlsbD0iYmxhY2siLz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF85OF8xMTUiPgo8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K"]]
+const whiteIcons=new WeakMap()
 const iconImgs=artData.map(([label,url],index)=>{
 let img=new Image();img.onload=()=>{if(d.a.some(o=>o.t===14&&+o.icon===index))draw()};img.src=url
 let b=button($('facilities'),label,()=>change(()=>{sel=sel<0?d.a.length:sel+1;d.a.splice(sel,0,{t:14,icon:index})}))
@@ -235,57 +603,355 @@ b.prepend(img);b.draggable=true;img.draggable=false;b.ondragstart=e=>begin(e,{t:
 return img
 })
 function defaults(o){
-if(o.t===11||o.t===12){d.w=o.t===11?(o.square?1:3):5;d.h=100}
+if(o.t===17&&!o.part){d.w=3;d.h=o.compact?70:100}
+else if(o.t===11||o.t===12){d.w=o.t===11?(o.square?1:3):3;d.h=100}
 else if(o.t===9&&+o.lanes===1){d.w=5;d.h=70}
 }
 function make(t){if(t>=100)return {t:14,icon:t-100};if(t===13)return ticketGate();let o=raw(t);if(!d.a.length)defaults(o);if(o.num)sync(o,active());return o}
-const templates=['','','站厅指引','空白导视','闸外入口','进站闸机','出站闸机','闸内出口','东西出口','楼梯双向站台','站台左右方向','站台单向','站名牌A','JR 站序图','下楼换乘','双向出口指引','改札口','站名牌B','站序图','站序图 B']
-function capture(){return clone({a:d.a,w:d.w,h:d.h,r:d.r,label:d.label,kind:d.kind,uid:d.uid})}
+const templates=['','','站厅_线路指引A','空白导视','入口_闸外','改札_闸外','改札_闸内','出口_闸内','站厅_出站与换乘','站厅_站台指引B','站台_站台指引双向','站台_站台指引单向','站名牌A','JR 站序图','站台_出站与换乘','出口_站外指引','改札','站名牌B','站序图','站序图 B','站厅_站台指引A','车站标牌A','车站标牌B','出口A','出口B','线路A型','纵向站序图']
+function nextLabel(kind){
+ const prefix=templates[kind]+' ',labels=new Set(d.saved.map(p=>p.label))
+ let n=1;while(labels.has(prefix+n))n++
+ return prefix+n
+}
+// Store placement separately from the live canvas so page switches never inherit another page's pin.
+function initFolders(){
+ if(!Array.isArray(d.folders))d.folders=[]
+ d.folders=d.folders.filter(f=>f&&typeof f.id==='string'&&/^f\d+$/.test(f.id)&&typeof f.name==='string'&&['line','station','custom'].includes(f.type))
+ if(!d.folderPins||typeof d.folderPins!=='object'||Array.isArray(d.folderPins))d.folderPins={}
+ d.folderSerial=Math.max(Number(d.folderSerial)||0,...d.folders.map(f=>Number(f.id.slice(1))))
+}
+function pageContext(p){
+ const linked=p.a.filter(o=>!o.detached&&(linkTypes.includes(o.t)||o.wayfinding)&&o.num&&find(o.num))
+ const stations=new Set(),lines=new Set()
+ for(const item of p.a)if(item.t===21&&item.mode==='line')for(const g of item.groups)for(const k of g.routes)if(find(k))lines.add(k)
+ for(const o of linked){
+  lines.add(o.num)
+  const station=[11,12,17].includes(o.t)?o.cn:[9,10].includes(o.t)?o.station:''
+  if(station&&find(o.num).list.some(row=>row[0]===station))stations.add(station)
+ }
+ return {station:stations.size===1?[...stations][0]:'',line:lines.size===1?[...lines][0]:''}
+}
+function placement(p){
+ const pin=d.folderPins[p.uid]
+ if(pin===''||d.folders.some(f=>f.id===pin))return {id:pin,manual:true}
+ const ctx=pageContext(p)
+ for(const type of ['station','line']){
+  const match=ctx[type]&&d.folders.find(f=>f.type===type&&f.key===ctx[type])
+  if(match)return {id:match.id,manual:false}
+ }
+ return {id:'',manual:false}
+}
+let folderDrag=null,editingFolder=null,treePage=null,treeFolder=null
+const folded=new Set()
+function folderChange(fn){
+ record();fn();pageList();persist()
+ $('undo').disabled=false;$('redo').disabled=true
+}
+function moveCanvas(uid,target){
+ if(![d,...d.saved].some(p=>p.uid===uid))return
+ if(target!=='auto'&&target!==''&&!d.folders.some(f=>f.id===target))return
+ folderChange(()=>{
+  if(target==='auto')delete d.folderPins[uid]
+  else {d.folderPins[uid]=target;if(uid===d.uid)d.keep=true}
+  folded.delete(placement(uid===d.uid?d:d.saved.find(p=>p.uid===uid)).id)
+ })
+}
+let lastClick=null
+function drawFolders(pages){refreshChecks()
+ const tree=$('folderTree'),pick=$('pageFolder'),scroll=tree.scrollTop
+ folderDrag=null
+ const groups=new Map([...d.folders.map(f=>[f.id,[]]),['',[]]])
+ for(const p of pages){
+  const entry=placement(p)
+  groups.get(entry.id).push({p,manual:entry.manual})
+ }
+ const current=placement(d)
+ const reveal=treePage!==d.uid||treeFolder!==current.id
+ if(reveal)folded.delete(current.id)
+ treePage=d.uid;treeFolder=current.id
+ tree.replaceChildren();pick.replaceChildren()
+ const query=$('searchPages').value.trim().toLowerCase();let hits=0
+ options(pick,[...d.folders.map(f=>[f.id,f.name]),['','未归类']])
+ pick.value=current.id
+ let selected
+ for(const f of [...d.folders,{id:'',name:'未归类'}]){
+  const items=groups.get(f.id).filter(({p})=>!query||[f.name,p.label].some(x=>String(x).toLowerCase().includes(query)))
+  hits+=items.length
+  if(query&&!items.length&&!f.name.toLowerCase().includes(query))continue
+  const group=document.createElement('div'),head=document.createElement('div'),body=document.createElement('div')
+  group.className='projectGroup';head.className='folderHead';body.className='projectRows'
+  tree.append(group);group.append(head,body)
+  const toggle=button(head,'',()=>{
+   if(folded.has(f.id))folded.delete(f.id);else folded.add(f.id)
+   display()
+  })
+  toggle.className='folderToggle'
+  const title=document.createElement('span'),count=document.createElement('small')
+  title.textContent=f.name;count.textContent=items.length;toggle.append(title,count)
+  toggle.title=f.name+' · '+(f.type==='line'?'线路 '+f.key:f.type==='station'?'车站 '+f.key:f.id?'自定义':'拖到这里可固定为未归类')
+  function display(){body.hidden=!query&&folded.has(f.id);toggle.setAttribute('aria-expanded',String(!body.hidden))}
+  display()
+  if(f.id){
+   const add=button(head,'＋',()=>{if(d.a.length||d.kind!=null)d.keep=true;load(3);moveCanvas(d.uid,f.id);ui()})
+   add.title='在「'+f.name+'」新建空白导视';add.setAttribute('aria-label',add.title)
+   const edit=button(head,'⋯',()=>folderDialog(f))
+   edit.className='editFolder';edit.title='编辑文件夹 '+f.name;edit.setAttribute('aria-label',edit.title)
+  }
+  group.ondragover=e=>{
+   if(folderDrag===null)return
+   e.preventDefault();e.dataTransfer.dropEffect='move';head.classList.add('dropHere')
+   const view=$('manager');if(e.clientY<110)view.scrollTop-=16;if(e.clientY>innerHeight-50)view.scrollTop+=16
+  }
+  group.ondragleave=e=>{if(!group.contains(e.relatedTarget))head.classList.remove('dropHere')}
+  group.ondrop=e=>{
+   if(folderDrag===null)return
+   e.preventDefault();const uid=folderDrag;folderDrag=null;moveCanvas(uid,f.id)
+  }
+  for(const {p,manual} of items){
+   const row=button(body,'',e=>{
+    if(e?.ctrlKey||e?.metaKey||e?.shiftKey){check.checked=!check.checked;check.onchange();return}
+    if(e?.detail===2||lastClick?.id===p.uid&&Date.now()-lastClick.time<450){lastClick=null;if(p.uid!==d.uid)choosePage(p.uid);editor();return}
+    lastClick={id:p.uid,time:Date.now()};if(p.uid!==d.uid)choosePage(p.uid)
+   })
+   const check=document.createElement('input');check.type='checkbox';check.checked=checks.has(p.uid);check.setAttribute('aria-label','选择 '+p.label)
+   check.onclick=e=>e.stopPropagation();check.ondblclick=e=>e.stopPropagation()
+   check.onchange=()=>{if(check.checked)checks.add(p.uid);else checks.delete(p.uid);refreshChecks()}
+   row.append(check)
+   row.ondblclick=()=>{if(managing){if(d.uid!==p.uid)choosePage(p.uid);editor()}}
+   row.className='projectItem';row.draggable=true
+   const name=document.createElement('span');name.textContent=(p.keep===false?'预览 · ':'')+p.label
+   row.append(name)
+
+   row.title=p.label+' · 拖至文件夹标题即可移动'
+   if(p.uid===d.uid){selected=row;row.setAttribute('aria-current','true')}
+   row.ondragstart=e=>{folderDrag=p.uid;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('application/x-signmaker-canvas',String(p.uid));row.classList.add('dragging')}
+   row.ondragend=()=>{folderDrag=null;row.classList.remove('dragging');tree.querySelectorAll('.dropHere').forEach(el=>el.classList.remove('dropHere'))}
+  }
+ }
+ if(query&&!tree.children.length){const msg=document.createElement('p');msg.textContent='没有匹配项，清除搜索或点击定位。';tree.append(msg)}
+ $('matchCount').textContent=query?hits+' 个结果':d.folders.length+' 个文件夹 · '+pages.length+' 张'
+ $('foldAll').textContent=folded.size?'展开':'折叠'
+ tree.scrollTop=scroll
+ if(reveal&&selected&&managing){
+  const box=$('manager').getBoundingClientRect(),r=selected.getBoundingClientRect()
+  if(r.bottom>box.bottom)$('manager').scrollTop+=r.bottom-box.bottom
+  else if(r.top<box.top+38)$('manager').scrollTop-=box.top+38-r.top
+ }
+}
+function folderChoices(type){
+ if(type==='line')return d.network.map(l=>[l.num,titleCN(l)])
+ if(type==='station')return [...new Set(d.network.flatMap(l=>l.list.map(r=>r[0])).filter(Boolean))].map(n=>[n,n])
+ return []
+}
+function showFolderKeys(){
+ const type=$('folderType').value,pick=$('folderKey'),pairs=folderChoices(type)
+ const same=editingFolder?.type===type,preferred=same?editingFolder.key:pageContext(d)[type]
+ if(same&&preferred&&!pairs.some(([key])=>key===preferred))pairs.push([preferred,preferred+'（已移除）'])
+ pick.replaceChildren();options(pick,pairs)
+ if(pairs.some(([key])=>key===preferred))pick.value=preferred
+ $('keyField').hidden=type==='custom'
+ $('folderKeyLabel').textContent=type==='line'?'匹配线路':'匹配车站（同名站合并）'
+ $('folderHint').textContent=type==='custom'?'仅通过拖动或手动选择归类。':pairs.length?'仅整理尚未归类的画布，已移动的画布保持原位。':'请先在首页保存线路和车站，或选择自定义文件夹。'
+ $('folderSubmit').disabled=type!=='custom'&&!pairs.length
+ $('folderError').textContent=''
+ suggestFolderName()
+}
+function suggestFolderName(){
+ const pick=$('folderKey')
+ $('folderName').placeholder=$('folderType').value==='custom'?'填写文件夹名称':pick.selectedOptions[0]?.text||'文件夹名称'
+}
+function folderDialog(f=null){
+ editingFolder=f
+ $('folderHeading').textContent=f?'编辑项目文件夹':'新建项目文件夹'
+ $('deleteFolder').hidden=!f
+ $('folderType').value=f?.type||(!d.network.length?'custom':pageContext(d).station?'station':'line')
+ $('folderName').value=f?.name||''
+ showFolderKeys();$('folderDlg').showModal()
+}
+$('newFolder').onclick=()=>folderDialog()
+$('pageFolder').onchange=e=>moveCanvas(d.uid,e.target.value)
+$('folderType').onchange=showFolderKeys
+$('folderKey').onchange=suggestFolderName
+$('cancelFolder').onclick=()=>$('folderDlg').close()
+$('folderForm').onsubmit=e=>{
+ e.preventDefault()
+ const type=$('folderType').value,key=type==='custom'?'':$('folderKey').value
+ const name=$('folderName').value.trim()||(type==='custom'?'':$('folderKey').selectedOptions[0]?.text)
+ const others=d.folders.filter(f=>f!==editingFolder)
+ const error=message=>{$('folderError').textContent=message}
+ if(!name||(!key&&type!=='custom'))return error('请选择匹配项并填写文件夹名称。')
+ if(others.some(f=>f.name===name)||name==='未归类')return error('该名称已使用，请换一个名称。')
+ if(type!=='custom'&&others.some(f=>f.type===type&&f.key===key))return error('该匹配项已有文件夹，请编辑已有文件夹。')
+ folderChange(()=>{
+  const item=editingFolder||{id:'f'+ ++d.folderSerial}
+  Object.assign(item,{type,key,name})
+  if(!editingFolder)d.folders.push(item)
+  folded.delete(item.id)
+ })
+ $('folderDlg').close()
+}
+$('deleteFolder').onclick=()=>{
+ if(!editingFolder||!confirm('删除此文件夹？画布将保留在未归类中。'))return
+ folderChange(()=>{
+  d.folders=d.folders.filter(f=>f.id!==editingFolder.id)
+  for(const [uid,id] of Object.entries(d.folderPins))if(id===editingFolder.id)d.folderPins[uid]=''
+ })
+ $('folderDlg').close()
+}
+function capture(){return clone({a:d.a,w:d.w,h:d.h,r:d.r,label:d.label,kind:d.kind,uid:d.uid,packing:d.packing||'center'})}
+// Match old batch filenames and station / line labels once. Persist the result by canvas ID.
+function organize(){
+ const pending=[...d.saved,d].filter(p=>!Object.hasOwn(d.folderPins,p.uid))
+ if(!pending.length)return
+ const stations=[...new Set(d.network.flatMap(l=>l.list.map(row=>row[0])))].filter(Boolean).sort((a,b)=>b.length-a.length)
+ const routes=d.network.slice().sort((a,b)=>titleCN(b).length-titleCN(a).length)
+ for(const p of pending){
+  const label=String(p.label||'').normalize('NFKC'),ctx=pageContext(p)
+  const words=label.split(/[\s_·/|,，、:：()【】\[\]—-]+/).filter(Boolean)
+  const generic=templates.some(t=>t&&label.startsWith(t+' '))||/^(导视|画布) *[0-9]+$/.test(label)
+  const station=!generic&&stations.find(n=>words.includes(n)||words.includes(n+'站')||n.length>1&&label.startsWith(n+'站'))
+  const route=!generic&&routes.find(l=>words.includes(titleCN(l))||words.includes(titleEN(l))||words.includes(l.num+'号线')||words.includes('L'+l.num)||label.startsWith(titleCN(l)))
+  const st=station||(!route&&ctx.station),line=route?.num||ctx.line
+  if(!station&&!route){
+   const existing=placement(p).id
+   if(existing){d.folderPins[p.uid]=existing;continue}
+  }
+  const type=st?'station':'line',key=st||line
+  if(!key){
+   const legacy=label.match(/^([0-9]+号线|[^_ /]{2,16}站)(?=[_ /·-])/)
+   if(!legacy)continue
+   const name=legacy[1]
+   let f=d.folders.find(f=>f.name===name)
+   if(!f){f={id:'f'+ ++d.folderSerial,name,type:'custom',key:''};d.folders.push(f)}
+   d.folderPins[p.uid]=f.id;continue
+  }
+  const name=st||titleCN(find(line))
+  let folder=d.folders.find(f=>f.type===type&&f.key===key)||d.folders.find(f=>f.name===name)
+  if(!folder){
+   folder={id:'f'+ ++d.folderSerial,type,key,name};d.folders.push(folder)
+  }
+  d.folderPins[p.uid]=folder.id
+ }
+}
+$('searchPages').oninput=()=>pageList()
+$('locate').onclick=()=>{$('searchPages').value='';treePage=null;pageList();$('folderTree').querySelector?.('[aria-current=true]')?.scrollIntoView({block:'center'})}
+$('foldAll').onclick=()=>{
+ $('searchPages').value=''
+ if(folded.size)folded.clear()
+ else for(const id of ['',...d.folders.map(f=>f.id)])folded.add(id)
+ pageList()
+}
+
 function initPages(){
+initFolders()
+if(Array.isArray(d.saved)){
+ const used=new Set([d.uid||1]);let serial=Math.max(d.serial||1,d.uid||1,...d.saved.map(p=>Number(p.uid)||0))
+ for(const p of d.saved){
+  if(!p.uid||used.has(p.uid))p.uid=++serial
+  used.add(p.uid);p.label=p.label||'导视 '+p.uid
+ }
+}
 d.saved=d.saved||[];d.uid=d.uid||1;d.serial=Math.max(d.serial||1,d.uid,...d.saved.map(b=>b.uid));d.label=d.label||'导视 '+d.uid
 }
+let managing=false,treeEditing=null
+const checks=new Set()
+function refreshChecks(){
+ $('delMany').disabled=!checks.size;$('delMany').textContent='删除所选'+(checks.size?' ('+checks.size+')':'')
+}
+$('delMany').onclick=()=>{
+ if(!checks.size||!confirm('确定删除所选的 '+checks.size+' 张画布？文件夹和线路将保留。'))return
+ d.saved=d.saved.filter(p=>!checks.has(p.uid))
+ for(const id of checks){delete d.folderPins[id];delete d.flowSlots?.[id]}
+ if(checks.has(d.uid)){
+  const next=d.saved.pop()||{uid:++d.serial,label:'导视 1',a:[],w:0,h:70,r:d.r,kind:null}
+  Object.assign(d,{packing:'center',kind:null},next);d.keep=!!d.a.length;sel=d.a.length?0:-1
+ }
+ checks.clear();treeEditing=null;historyList=[];future=[];pageList();persist()
+}
+function hideManager(){$('overview').hidden=true;checks.clear();managing=false;$('manager').hidden=true}
+function openManager(){
+ if(dirty&&!saveLine())return
+ if(d.a.length)d.keep=true
+ $('overview').hidden=true;treeEditing=null;managing=true;$('home').hidden=true;$('manager').hidden=false;document.body.classList.add('hub');$('back').hidden=false
+ treePage=null;pageList();persist()
+}
+$('manage').onclick=openManager
+$('editCanvas').onclick=()=>editor()
+$('addCanvas').onclick=()=>{if(d.a.length||d.kind!=null)d.keep=true;load(3);d.keep=true;ui()}
+$('folderSelect').onchange=e=>{
+ const p=[...d.saved,d].find(p=>placement(p).id===e.target.value)
+ if(p&&p.uid!==d.uid)choosePage(p.uid)
+}
 function pageList(){
-initPages();$('keepPage').hidden=d.keep!==false;let b=$('pages');b.replaceChildren();options(b,[...d.saved,d].sort((a,b)=>a.uid-b.uid).map(v=>[v.uid,(v.keep===false?'预览 · ':'')+v.label]));b.value=d.uid
+initPages();organize();$('keepPage').hidden=d.keep!==false;let b=$('pages');b.replaceChildren();const pages=[...d.saved,d].sort((a,b)=>a.uid-b.uid);drawFolders(pages)
+const current=placement(d).id,folders=$('folderSelect'),counts=new Map()
+for(const p of pages){const id=placement(p).id;counts.set(id,(counts.get(id)||0)+1)}
+folders.replaceChildren()
+options(folders,[...d.folders,{id:'',name:'未归类'}].filter(f=>counts.has(f.id)).map(f=>[f.id,f.name+' ('+counts.get(f.id)+')']))
+folders.value=current
+options(b,pages.filter(v=>placement(v).id===current).map(v=>[v.uid,(v.keep===false?'预览 · ':'')+v.label]));b.value=d.uid
+if(managing){
+ const c=$('thumb');renderSign({...d,r:128},c,c.getContext('2d'))
+ $('meta').textContent=(templates[d.kind]||'自由画布')+' · '+c.width/128+' × '+c.height/128+' 格'
+ if(treeEditing!==d.uid){$('pageName').value=d.label;treeEditing=d.uid}
+}
 }
 function allItems(){return [...d.a,...(d.saved||[]).flatMap(p=>p.a)]}
 function choosePage(id,drop=false){
 let i=d.saved.findIndex(v=>v.uid===id);if(i<0)return
-let next=d.saved.splice(i,1)[0];if(!drop&&d.keep!==false)d.saved.push(capture());Object.assign(d,next);d.keep=true;sel=d.a.length?0:-1;historyList=[];future=[];editor()
+$('searchPages').value='';let next=d.saved.splice(i,1)[0];if(!drop&&(d.keep!==false||d.a.length||d.kind!=null))d.saved.push(capture());Object.assign(d,{packing:'center'},next);d.keep=true;sel=d.a.length?0:-1;historyList=[];future=[];if(managing){treeEditing=null;pageList();persist()}else editor()
 }
 $('keepPage').onclick=()=>{d.keep=true;pageList();persist()}
 $('pages').onchange=e=>choosePage(+e.target.value)
 $('pageName').oninput=e=>{d.keep=true;d.label=e.target.value.trim()||'导视 '+d.uid;for(let snap of [...historyList,...future])if(snap.uid===d.uid){snap.label=d.label;snap.keep=true};pageList();persist()}
 $('removePage').onclick=()=>{if(!confirm('删除「'+d.label+'」？'))return
-if(d.saved.length)choosePage(d.saved.at(-1).uid,true);else{d.a=[];d.keep=false;d.kind=3;d.label='空白导视 '+d.uid;historyList=[];future=[];sel=-1;ui()}}
-function load(n){
+delete d.flowSlots?.[d.uid];delete d.folderPins[d.uid];if(d.saved.length)choosePage(d.saved.at(-1).uid,true);else{d.a=[];d.keep=false;d.kind=3;d.packing='center';d.label=nextLabel(3);treeEditing=null;historyList=[];future=[];sel=-1;ui()}}
+function load(n){$('searchPages').value='';
 initPages()
 if(d.keep===true||(d.keep!==false&&(d.a.length||d.kind!=null||d.label!=='导视 1'))){d.saved.push(capture());d.uid=++d.serial}
-d.keep=false
-d.kind=n;d.label=templates[n]+' '+d.uid
-d.a=preset(n);d.a.forEach(o=>{if(o.num)sync(o,active())});sel=d.a.length?0:-1;d.w=0;d.h=70;if(d.a.length===1)defaults(d.a[0]);if(n===16)d.w=5
-historyList=[];future=[];editor();if(n===3){$('work').classList.remove('closed');$('left').scrollTop=0;$('pageName').focus();$('pageName').select()}}
+delete d.flowSlots?.[d.uid];delete d.folderPins[d.uid];d.keep=false
+d.kind=n;d.packing='center';d.label=nextLabel(n)
+d.a=preset(n);d.a.forEach(o=>{
+ if(!o.num)return
+ const line=o.alternate?d.network.find(l=>l!==active()):active()
+ delete o.alternate;sync(o,line)
+});sel=d.a.length?0:-1;d.w=0;d.h=70;if(d.a.length===1)defaults(d.a[0]);if(!pageContext(d).station&&active()?.list[active().at]?.[0]&&n!==3){
+ d.flowSlots??={};d.flowSlots[d.uid]={station:active().list[active().at][0]}
+}
+if(n===14)d.w=6;if(n===16)d.w=5;if(n===2||n===9||n===10)d.w=7;if(n===11)d.w=3;if(n===20)d.w=5
+historyList=[];future=[];editor();if(n===3){$('work').classList.remove('closed');$('left').scrollTop=0;if(clipboard.length)$('paste').focus()}}
 function persist(){try{localStorage.setItem(key,JSON.stringify(d))}catch{$('tip').textContent='请保存 JSON 备份'}}
 function record(){historyList.push(clone(d));if(historyList.length>70)historyList.shift();future=[]}
 function change(fn){record();fn();d.keep=true;ui()}
 function travel(from,to){if(!from.length)return;to.push(d);d=from.pop();Object.assign(d,preferences);sel=-1;ui();fonts()}
-const font=(s,b=400)=>b+' '+s+'px "'+(d.en||'Frutiger')+'","Helvetica Neue","'+(d.zh||'Source Han Sans SC')+'","思源黑体","PingFang SC","Microsoft YaHei",sans-serif'
+const latinStack=()=>[...new Set([d.en||'Frutiger','Helvetica Neue','Arial'])]
+const hanStack=()=>[...new Set([d.zh||'Source Han Sans SC',...(d.zh==='PingFang SC'?[]:['思源黑体']),'PingFang SC','Microsoft YaHei'])]
+const fontStack=()=>[...latinStack(),...hanStack()].map(x=>JSON.stringify(x)).join(',')+',sans-serif'
+const font=(s,b=400)=>b+' '+s+'px '+fontStack()
 function numberWidth(s){return Math.max(54,measure(String(s),82)+4)}
 function measure(s,z){ctx.font=font(z);return ctx.measureText(s).width}
 function boldWidth(t,z=29){ctx.font=font(z,700);return ctx.measureText(t||'').width}
-function gateWidth(o){return 100+2*(26+Math.max(76,boldWidth(o.cn),boldWidth(o.station),measure(o.en,19),measure(o.stationEn||'',19)))}
+function gateWidth(o){return 100+2*(26+Math.max(76,measure(o.cn||'',29),measure(o.station||'',29),measure(o.en,19),measure(o.stationEn||'',19)))}
+const BAND=30
 const fills={white:'#ffffff',yellow:'#ffda00',gray:'#30363b',green:'#16834c'}
+function exitWidth(o){
+ return Math.min(136,Math.max(72,measure(o.exitMode==='text'?o.exitText||'出口':o.exitCode||'A',o.exitMode==='text'?17:20)+(o.exitMode==='text'?16:49)))
+}
 function width(o){
+if(o.t===17)return ({circle:o.compact?72:78,name:Math.max(90,Math.min(166,measure(o.cn||'本站',28)+24)),exit:exitWidth(o)})[o.part]||300
+if(o.t===16)return Math.min(270,Math.max(155,54+Math.max(measure(o.track,42),measure(o.lineCN||'线路',19),measure(o.lineEN||'Line',13))))
 if(o.t===14)return 100
 if(o.t===13)return Math.max(measure(o.cn,29),measure(o.en,19))+32
 if(o.t===9)return +o.lanes===1?Math.max(gateWidth(o),o.numbered?100+2*(numberWidth(o.code||'1')+98):0):+o.lanes*Math.max(178,measure(o.numbered?o.code+' 入口':o.cn,22)+measure(o.en,14)+44)
-if(o.t===10)return numberWidth(o.track)+Math.max(112,measure(o.lineCN||o.num+'号线',29),measure(o.lineEN||'Line '+o.num,19))+Math.max(180,measure(o.cn,29),measure(o.en,19))+90
+if(o.t===10)return o.hall?400:335
 if(o.t===11)return o.square?100:300
-if(o.t===12)return Math.max(500,50+stops(o).length*17)
+if(o.t===12)return Math.max(300,54+stops(o).length*20)
 if(o.t===3&&o.numbered)return 45+numberWidth(o.code||'1')+Math.max(85,measure(o.cn,29),measure(o.en,19))
 if(o.t===0)return 100
 if(o.t===1&&o.named)return 60+Math.max(measure(o.lineCN,29),measure(o.lineEN,19))
 if(o.t===1)return 110+numberWidth(o.num)
-if(o.t===6)return 10
+if(o.t===6)return 12
 if(o.t===7)return Number(o.span)||40
 return Math.ceil(Math.max(measure(o.cn,29),measure(o.en,19))+24)}
 function metroStrip(c,o,x,w,color,rect,arrow){
@@ -297,7 +963,7 @@ c.font=font(size,weight);c.textAlign=align;c.textBaseline='alphabetic';c.fillSty
 function circle(u,v,r,fill){c.beginPath();c.arc(u,v,r,0,Math.PI*2);c.fillStyle=fill;c.fill()}
 function ring(u,v,r,code,col){circle(u,v,r,col);circle(u,v,r*.66,'white');textAt(code,u,v+r*.33,r*.92,r*1.12,'#18191c',700)}
 if(!a.length){textAt('请在首页添加车站',x+w/2,54,16,w-30);return}
-let mid=x+w/2,first=flip?a.length-1:0,last=flip?0:a.length-1
+let mid=x+w/2
 let cnTitle=cn,enTitle=en
 c.font=font(10,700);let titleWidth=Math.min(w*.34,Math.max(45,c.measureText(cnTitle).width))
 c.font=font(6.8,500);titleWidth=Math.min(w*.34,Math.max(titleWidth,c.measureText(enTitle).width))
@@ -305,31 +971,21 @@ let tx=mid-(titleWidth+23)/2
 ring(tx+9,11,8.6,code,color)
 textAt(cnTitle,tx+22,10,10,titleWidth,'#111',700,'left')
 textAt(enTitle,tx+22,18,6.8,titleWidth,'#18202b',500,'left')
-for(let side of [-1,1]){
-let i=side<0?first:last,k=side<0?'destL':'destR',mode=o[k]||'auto',align=side<0?'left':'right',p=side<0?x+25:x+w-25
-if(mode==='none')continue
-let manual=mode==='custom',target=mode.startsWith('s:')?a.indexOf(mode.slice(2)):-1
-if(target>=0)i=target
-let zh=manual?o[k+'CN']:a[i],eng=manual?o[k+'EN']:o.english?.[i]
-if(zh)textAt(/方向$/.test(zh)?zh:zh+'方向',p,10,8,w*.24,'#111',600,align)
-if(eng)textAt(/^For /i.test(eng)?eng:'For '+eng,p,18,6,w*.24,'#222',400,align)
-}
-textAt(o.trackL??'1',x+11,17,18,18,'#111',600);textAt(o.trackR??'2',x+w-11,17,18,18,'#111',600)
 let step=(w-54)/a.length,pos=i=>x+27+((flip?a.length-1-i:i)+.5)*step,y=70,r=Math.min(7.1,step*.4),red='#bd2037',gray='#bdc2c7'
 let center=pos(idx),start=x+3,end=x+w-3,h=8,tip=12,lo=start+(left?tip:0),hi=end-(left?0:tip)
 let hasPast=rev?idx<a.length-1:idx>0,hasNext=rev?idx>0:idx<a.length-1
 let fill=hasNext?color:gray
 rect(lo,y-h,hi-lo,2*h,fill)
 if(hasPast)rect(left?center:lo,y-h,left?hi-center:center-lo,2*h,gray)
-c.fillStyle=fill;c.beginPath();c.moveTo(left?lo+.3:hi-.3,y-h);c.lineTo(left?start:end,y);c.lineTo(left?lo+.3:hi-.3,y+h);c.closePath();c.fill()
+c.fillStyle=unfinished(data[rev?0:a.length-1])?gray:fill;c.beginPath();c.moveTo(left?lo+.3:hi-.3,y-h);c.lineTo(left?start:end,y);c.lineTo(left?lo+.3:hi-.3,y+h);c.closePath();c.fill()
 a.forEach((v,i)=>{
-let u=pos(i),past=rev?i>idx:i<idx,here=i===idx,ink=here?red:past?'#93999f':'#14191f'
+const closed=unfinished(data[i]);let u=pos(i),past=rev?i>idx:i<idx,here=i===idx&&!closed,ink=closed?'#888f96':here?red:past?'#93999f':'#14191f'
 let cnSize=Math.min(9.2,step*.34),enSize=Math.min(6,step*.22)
 c.save();c.translate(u-4,53);c.rotate(-Math.PI/4)
-textAt(v,0,0,cnSize,Math.min(36,step*1.25),ink,here?700:600,'left')
+textAt(v+(closed?'（未完工）':''),0,0,cnSize,Math.min(36,step*1.25),ink,here?700:600,'left')
 textAt(o.english?.[i]||'',0,enSize+1.2,enSize,Math.min(47,step*1.35+10),ink,here?700:400,'left')
 c.restore()
-circle(u,y,r,'white')
+if(closed)rect(u-step/2,y-h,step,2*h,gray);circle(u,y,r,'white')
 if(here)circle(u,y,r-.65,red)
 textAt(code,u,y-.5,r*.77,r*1.4,here?'white':ink,600);textAt(String(i+1).padStart(2,'0'),u,y+r*.72,r*.94,r*1.67,here?'white':ink,700)
 let time=data[i]?.[2],base=data[idx]?.[2],valid=t=>t!=null&&t!==''&&Number.isFinite(+t)
@@ -350,67 +1006,264 @@ textAt(String(index+1).padStart(2,'0'),cx,cy+rad*.56,rad*.76,rad*1.2,'#15191e',7
 })
 })
 }
+function wall(mode){
+ const lines=[active(),...d.network.filter(l=>l!==active())].filter(Boolean)
+ const group=(dir,cn,en,index)=>({dir,cn,en,code:'',routes:mode==='line'?lines.slice(index,index?index+1:3).map(l=>l.num):[],details:''})
+ const groups=mode==='line'?[group(6,'','',0),group(2,'站台','Platforms',3)]:[group(6,'东口','East Exit',0),group(1,'西口','West Exit',0)]
+ if(mode==='wide'){groups.pop();groups[0].details='站前广场 | Station Square\n公交车站 | Bus Terminal\n出租车 | Taxi'}
+ return {t:21,mode,groups,rows:3}
+}
+function tall(model){return model.a.length===1&&(model.a[0].t===21||model.a[0].vertical)}
+function drawTall(model,canvas,c){
+ const o=model.a[0],map=o.t===12,wide=o.mode==='wide',rail=o.mode==='line',cols=wide?2:1
+ const list=map?stops(o):[],notes=g=>g.details.split('\n').map(v=>v.trim()).filter(Boolean)
+ const factor=map?1:wide?.8:.5,stride=g=>(wide?62:106)+notes(g).length*(wide?36:30)+(rail?g.routes.length*67:0)
+ const needed=map?65+list.length*23:factor*((wide?12:34)+o.groups.reduce((a,g)=>a+stride(g),0))
+ const rows=Math.max(Number(o.rows)||3,Math.ceil(needed/100)),h=rows*100,w=cols*100
+ canvas.width=cols*model.r;canvas.height=rows*model.r;c.scale(model.r/100,model.r/100)
+ const ink='#14181c',gray='#bdc2c7',red='#bd2037'
+ function rect(x,y,width,height,col){c.fillStyle=col;c.fillRect(x,y,width,height)}
+ function text(v,x,y,size,room,col=ink,b=400,align='left'){c.fillStyle=col;c.textAlign=align;c.font=font(size,b);c.fillText(String(v??''),x,y,room)}
+ function disc(x,y,r,col){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=col;c.fill()}
+ function arrow(x,y,dir,size,col=ink){
+  c.save();c.translate(x,y);c.rotate(dir*Math.PI/4);c.scale(size/40,size/40);c.fillStyle=col;c.fill(new Path2D('M-20 0L0 -20L20 0L15 5L3.5 -7V20H-3.5V-7L-15 5Z'));c.restore()
+ }
+ if(!map){if(!wide)c.translate(25,0);c.scale(factor,factor)}
+ rect(0,0,wide?w/factor:w,h/factor,map||rail?'white':fills.yellow)
+ if(map){
+  const line=model.network.find(l=>l.num===o.num),color=o.frozen||model.colors[o.num]||'#0075bf'
+  const code=o.abbr||o.num||'',rev=!!o.reverse,up=!!o.leftward,flip=rev!==up
+  const current=Math.max(0,Math.min(list.length-1,(+o.current||1)-1)),step=(h-58)/Math.max(1,list.length)
+  const y=i=>38+step*((flip?list.length-i-1:i)+.5)
+  disc(15,16,10,color);disc(15,16,7,'white');text(code,15,19,9,12,ink,700,'center')
+  text(o.lineCN||'线路',30,15,11,66,ink,700);text(o.lineEN||'Line',30,24,7,66)
+  if(!list.length)text('请在首页添加车站',50,60,9,90,ink,400,'center')
+  else{
+   const beyond=rev?current>0:current<list.length-1,endColor=beyond?color:gray
+   rect(8,36,14,h-51,endColor)
+   if(up)rect(8,y(current),14,h-15-y(current),gray)
+   else rect(8,36,14,y(current)-36,gray)
+   c.fillStyle=unfinished(line?.list[rev?0:list.length-1])?gray:endColor;c.beginPath()
+   c.moveTo(8,up?36:h-15);c.lineTo(22,up?36:h-15);c.lineTo(15,up?25:h-4);c.closePath();c.fill()
+   list.forEach((v,i)=>{
+    const closed=unfinished(line?.list[i]),cy=y(i),here=i===current&&!closed,past=closed||(rev?i>current:i<current),col=here?red:past?'#858c93':ink
+    if(closed)rect(8,cy-step/2,14,step,gray);disc(15,cy,6.6,'white');if(here)disc(15,cy,6,red)
+    text(code,15,cy-.4,5.3,9,here?'white':col,600,'center');text(String(i+1).padStart(2,'0'),15,cy+4.8,6.1,10,here?'white':col,700,'center')
+    text(v+(closed?'（未完工）':''),27,cy-1,9.3,48,col,here?700:500);text(o.english?.[i],27,cy+6.6,6,48,col)
+    const time=line?.list[i]?.[2],base=line?.list[current]?.[2]
+    if(!here&&time!=null&&time!==''&&base!=null&&base!==''&&Number.isFinite(time-base))text(Math.abs(time-base),98,cy+2,6,10,col,500,'right')
+    const links=model.network.filter(l=>l!==line&&l.list.some(a=>a[0]===v))
+    links.forEach((l,k)=>{
+     const r=Math.min(5,9/links.length),py=cy+(k-(links.length-1)/2)*2*r
+     disc(82,py,r,model.colors[l.num]||ink);disc(82,py,r*.73,'white');text(short(l),82,py+r*.3,r*.9,r*1.23,ink,700,'center')
+    })
+   })
+  }
+ }else{
+  const wallWidth=w/(wide?factor:1);let y=wide?10:28
+  for(const g of o.groups){
+   const start=y,right=[1,2,3].includes(+g.dir),align=right?'right':'left',x=right?wallWidth-9:9
+   arrow(wide?(right?wallWidth-28:28):(right?64:36),y+24,+g.dir,wide?42:54)
+   const title=[g.code,g.cn].filter(Boolean).join(' ')
+   if(wide){text(title,right?wallWidth-56:56,y+23,20,136,ink,600,align);text(g.en,right?wallWidth-56:56,y+39,12,136,ink,400,align);y+=58}
+   else{
+    y+=64
+    if(rail)for(const num of g.routes){
+     const l=model.network.find(l=>l.num===num);if(!l)continue
+     rect(9,y,82,11,model.colors[num]||ink);text(titleCN(l),x,y+29,15,82,ink,600,align);text(titleEN(l),x,y+41,9,82,ink,400,align)
+     const dest=endStop(l,g.ends?.[num]||'last')
+     if(dest){text(dest[0]+' 方向',x,y+52,9,82,ink,500,align);text('For '+dest[1],x,y+61,7.5,82,ink,400,align)}
+     y+=67
+    }
+    text(title,x,y+16,17,82,ink,600,align);text(g.en,x,y+29,10,82,ink,400,align);y+=35
+   }
+   for(const row of notes(g)){const [cn,en]=row.split(/[|｜]/);text(cn.trim(),x,y+13,wide?15:12,wallWidth-18,ink,600,align);text(en?.trim(),x,y+25,wide?10:8,wallWidth-18,ink,400,align);y+=wide?36:30}
+   y=start+stride(g)
+  }
+ }
+ return {lines:cols,rows,W:canvas.width,H:canvas.height,Y:0,min:cols,layout:[{start:0,end:1}]}
+}
+function wallControls(f,o){
+ function edit(label,g,key,choices){
+  const l=document.createElement('label'),el=document.createElement(choices?'select':key==='details'?'textarea':'input')
+  l.textContent=label;el.setAttribute('aria-label',label);f.append(l,el)
+  if(choices)options(el,choices)
+  if(!choices)el.maxLength=key==='details'?1200:60
+  el.value=g[key];el.onfocus=record
+  el.oninput=()=>{g[key]=key==='dir'&&g.routes?+el.value:el.value;d.keep=true;draw()}
+ }
+ o.groups.forEach((g,i)=>{
+  const heading=document.createElement('h3');heading.textContent='方向组 '+(i+1);f.append(heading)
+  edit('箭头',g,'dir',Array.from('↑↗→↘↓↙←↖').map((v,j)=>[j,v]))
+  if(o.mode==='line'){
+   if(!d.network.length){const p=document.createElement('p');p.textContent='在首页保存线路后可勾选多条线路。';f.append(p)}
+   for(const l of d.network){
+    const label=document.createElement('label'),b=document.createElement('input')
+    b.type='checkbox';b.style.width='auto';b.checked=g.routes.includes(l.num)
+    b.onchange=()=>change(()=>{g.routes=b.checked?[...g.routes,l.num]:g.routes.filter(n=>n!==l.num)})
+    label.append(b,' '+titleCN(l));f.append(label)
+    if(b.checked){
+     g.ends??={};g.ends[l.num]??='last'
+     if(!directions(l).some(([key])=>key===g.ends[l.num]))g.ends[l.num]='last'
+     edit(titleCN(l)+' · 运行方向',g.ends,l.num,directions(l))
+    }
+   }
+  }else edit('出口编号（选填）',g,'code')
+  edit('中文',g,'cn');edit('English',g,'en');edit('地点列表 · 每行 中文 | English',g,'details')
+  if(o.groups.length>1)button(f,'移除此组',()=>change(()=>o.groups.splice(i,1)))
+ })
+ button(f,'＋ 添加方向组',()=>change(()=>o.groups.push({dir:2,cn:'',en:'',code:'',routes:[],details:''})))
+}
 function renderSign(d,cv,ctx){
+if(tall(d))return drawTall(d,cv,ctx)
 let layout,lines
 let H=Math.round(d.r*d.h/100),unit=d.r*100/H,ws=d.a.map(width),total=ws.reduce((a,b)=>a+b,0),min=Math.max(1,Math.ceil(total/unit))
-if(d.a.length===1&&[11,12].includes(d.a[0].t))min=Math.max(min,d.a[0].t===11?(d.a[0].square?1:3):5)
+if(d.a.length===1&&[11,12].includes(d.a[0].t))min=Math.max(min,d.a[0].t===11?(d.a[0].square?1:3):3)
 if(d.w&&d.a.length===1&&d.a[0].t===9)min=Math.ceil((100+2*48)*Number(d.a[0].lanes)/unit)
 lines=Math.max(min,d.w)
 let W=lines*d.r,Y=Math.floor((d.r-H)/2),U=lines*unit
 
+if(d.sample){U=d.sampleUnits;W=Math.ceil(U*H/100)}
 cv.width=W;cv.height=d.r
 let ink='#060606',c=ctx;c.translate(0,Y);c.scale(H/100,H/100)
 function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
 function txt(s,x,y,z,w,align='left',b=400){c.fillStyle=ink;c.font=font(z,b);c.textAlign=align;c.textBaseline='alphabetic';c.fillText(s,x,y,w)}
 rect(0,0,U,100,(d.kind===16||d.a.some(o=>o.stretch))&&d.a.every(o=>o.t===3||o.t===4||o.yellow||o.bg==='yellow')?'#ffda00':'white')
-if(d.a.length===1&&[2,3,5,9,10,11,12].includes(d.a[0].t)&&(d.a[0].t===9||!d.a[0].numbered)){ws[0]=U;total=U}
+const hasDock=d.a.some(o=>o.dock==='left'||o.dock==='right')
+let packing=d.packing||'center'
+if(d.a.length===1&&!d.a[0].part&&[2,3,5,9,10,11,12,17].includes(d.a[0].t)&&(d.a[0].t===9||!d.a[0].numbered)&&(!hasDock&&packing==='center'||[9,10,11,12,17].includes(d.a[0].t))){ws[0]=U;total=U}
 let flexible=d.a.map((o,i)=>o.stretch||o.t===10?i:-1).filter(i=>i>=0)
 if(flexible.length){for(let i of flexible)ws[i]+=(U-total)/flexible.length;total=U}
-let x=(U-total)/2
+const free=Math.max(0,U-total),rightAt=d.a.findIndex(o=>o.dock==='right')
+const gap=!hasDock&&packing==='edges'&&ws.length>1?free/(ws.length-1):0
+let x=hasDock?0:packing==='right'?free:packing==='left'||gap?0:free/2
+if(d.sample){x=0;ws[0]=U}
 function arrow(cx,cy,dir=0,size=64,col='#080808'){c.save();c.translate(cx,cy);c.rotate(dir*Math.PI/4);c.scale(size/40,size/40);c.translate(-20,-20);c.fillStyle=col;c.fill(new Path2D('M0 19.8869L0 27.995L16.8386 10.8496V40H22.8122V10.8496L39.6509 27.995V19.8869L19.8254 0L0 19.8869Z'));c.restore()}
 function big(v,x,w,align='center'){txt(v,x,80,82,w,align,400)}
 function pair(a,b,p,w,align='left',bold=false){txt(a,p,46,29,w,align,bold?700:400);txt(b,p,69,19,w,align,bold?600:400)}
 layout=[]
 d.a.forEach((o,i)=>{
+if(i===rightAt)x+=free;else if(i)x+=gap
 let w=ws[i],right=o.side==='right'||(o.side==='auto'&&i>d.a.length/2-0.5)
 layout.push({start:x/U,end:(x+w)/U})
 if(o.t===3||o.t===4||o.yellow)rect(x,0,w,100,'#ffda00')
 ink='#060606'
 let color=o.frozen||d.colors[o.num]||'#0075bf',mid=x+w/2
+if([1,2,5,6,7,13,14,16,17].includes(o.t)){
+ const bg=o.bg==='line'?d.colors[o.fillLine]||o.fillColor||color:fills[o.bg]||fills.white
+ rect(x,0,w+.01,100,bg);ink=contrast(bg)
+}
 if(o.t===9){
 let bg=o.inside?'#ffda00':'#16834c';ink=o.inside?'#111':'white';rect(x,0,w,100,bg)
 let lane=w/Number(o.lanes)
 if(+o.lanes>1){
-rect(x,34,w,66,'#282f36')
+rect(x,34,w,66,fills.gray)
 for(let j=0;j<+o.lanes;j++){
 let start=x+j*lane
 txt(o.numbered?(o.code||'1')+' '+(o.inside?'出口':'入口'):o.cn,start+12,25,22,lane*.44,'left',400)
 txt(o.numbered?(o.inside?'Exit ':'Entrance ')+(o.code||'1'):o.en,start+lane-12,23,14,lane*.45,'right',400)
-arrow(start+lane/2,67,0,48,'white')
-if(j)rect(start-1.5,0,3,100,'#13181e')
+arrow(start+lane/2,67,o.dir||0,48,'white')
+if(j)rect(start-1.5,0,3,100,fills.gray)
 }
 }else{
 for(let j=0;j<+o.lanes;j++){
 let center=x+lane*(j+.5),pad=Math.min(16,(lane-100)/10),limit=(lane-100)/2-pad*1.5
-rect(center-50,0,100,100,'white');arrow(center,50)
-pair(o.station||'',o.stationEn||'',center-50-pad,limit,'right',true)
+rect(center-50,0,100,100,'white');arrow(center,50,o.dir||0)
+pair(o.station||'',o.stationEn||'',center-50-pad,limit,'right',false)
 if(o.numbered){
 let start=center+50+pad,nw=Math.min(numberWidth(o.code||'1'),limit*.55)
 big(o.code||'1',start,nw,'left');pair(o.inside?'出口':'入口',o.inside?'Exit':'Entrance',start+nw+4,Math.max(1,limit-nw-4),'left',false)
-}else pair(o.cn,o.en,center+50+pad,limit,'left',!o.inside)
+}else pair(o.cn,o.en,center+50+pad,limit,'left',false)
 }
 }
 }else if(o.t===13){
-rect(x,0,w,100,fills[o.bg]||'white');ink=o.bg==='gray'?'white':'#111';pair(o.cn,o.en,mid,w-24,'center')
+ const align=o.align||'left'
+ pair(o.cn,o.en,align==='center'?mid:align==='right'?x+w-12:x+12,w-24,align)
 }else if(o.t===14){
-rect(x,0,w,100,fills[o.bg]||'white');let icon=iconImgs[o.icon];if(icon?.naturalWidth)c.drawImage(icon,x+10,10,80,80)
+ const icon=iconImgs[o.icon]
+ if(icon?.naturalWidth){
+  if(o.bg==='gray'){
+   if(!whiteIcons.has(icon)){
+    const mask=document.createElement('canvas');mask.width=mask.height=512
+    const mc=mask.getContext('2d');mc.drawImage(icon,0,0,512,512)
+    mc.globalCompositeOperation='source-in';mc.fillStyle='white';mc.fillRect(0,0,512,512)
+    whiteIcons.set(icon,mask)
+   }
+   c.drawImage(whiteIcons.get(icon),x+10,10,80,80)
+  }else c.drawImage(icon,x+10,10,80,80)
+ }
+}else if(o.t===16){
+ rect(x+5,20,BAND,80,o.num?color:'#9aa6b1')
+ const pos=x+BAND+14,limit=w-BAND-22
+ txt(o.track||'—',pos,46,42,limit)
+ txt(o.lineCN||'选择线路',pos,71,19,limit)
+ txt(o.lineEN||'Select line',pos,89,13,limit)
+}else if(o.t===17){
+ const primary=o.detached?null:d.network.find(l=>l.num===o.num)
+ const matches=primary?[primary,...(o.part?[]:d.network.filter(l=>l!==primary&&l.list.some(row=>row[0]===o.cn)))]:[]
+ const badges=matches.map(l=>({cn:titleCN(l),en:titleEN(l),prefix:short(l),id:l===primary?o.at:l.list.findIndex(row=>row[0]===o.cn),col:d.colors[l.num]||color}))
+ if(!badges.length&&o.num)badges.push({cn:o.lineCN,en:o.lineEN,prefix:o.abbr||o.num,id:o.at,col:color})
+ if(o.part&&o.part!=='circle')badges.length=0
+ if(!badges.length&&(!o.part||o.part==='circle'))badges.push({cn:'线路',en:'Line',prefix:'—',id:-1,col:color})
+ const number=o.exitMode!=='text',exit=o.part&&o.part!=='exit'?'':number?o.exitCode:o.exitText
+ const stationCN=o.cn||'本站',stationEN=o.en||'Station'
+ const exitW=exit?exitWidth(o):0
+ const nameW=o.part&&o.part!=='name'?0:Math.max(62,Math.min(155,Math.max(boldWidth(stationCN,28),measure(stationEN,16))))
+ const step=o.compact?72:58
+ const natural=badges.length*step+nameW+(exitW&&!o.part?10:0)+exitW
+ const scale=o.part?1:Math.min(1,(w-12)/Math.max(1,natural)),baseInk=ink
+ c.save();c.translate(mid,50);c.scale(scale,scale);c.translate(-natural/2,-50)
+ let pos=0
+ for(const badge of badges){
+  const cx=pos+step/2,cy=o.compact?50:60,radius=o.compact?30:22
+  if(!o.compact){
+   txt(badge.cn,cx,22,11,step-4,'center',500);txt(badge.en,cx,33,8,step-4,'center')
+  }
+  for(const [r,paint] of [[radius,badge.col],[radius*.8,o.bg==='gray'?fills.gray:'white']]){
+   c.beginPath();c.arc(cx,cy,r,0,2*Math.PI);c.fillStyle=paint;c.fill()
+  }
+  txt(badge.prefix,cx,cy-2,radius*.65,radius*1.15,'center',700)
+  txt(badge.id>=0?String(badge.id+1).padStart(2,'0'):'—',cx,cy+radius*.59,radius*.65,radius*1.15,'center',700)
+  pos+=step
+ }
+ if(nameW){
+  const room=o.part?w-10:nameW
+  txt(stationCN,pos+nameW/2,52,28,room,'center',650)
+  txt(stationEN,pos+nameW/2,73,16,room,'center',500)
+ }
+ if(exit){
+  pos+=nameW+(o.part?0:10)
+  rect(pos,29,exitW,42,fills.yellow);ink='#111'
+  const label=number?'出口':exit,en=number?'Exit':o.exitEn||'Exit'
+  if(number)txt(exit,pos+6,57,20,exitW-44,'left',400)
+  const at=number?pos+exitW-35:pos+exitW/2,align=number?'left':'center',room=number?31:exitW-8
+  txt(label,at,49,15,room,align);txt(en,at,61,10,room,align)
+ }
+ c.restore();ink=baseInk
 }else if(o.t===10){
-let left=o.side==='left';rect(x,0,w,100,o.dark?'#26303b':color);ink=o.dark?'white':contrast(color)
-let tw=numberWidth(o.track),lw=Math.max(112,measure(o.lineCN||o.num+'号线',29),measure(o.lineEN||'Line '+o.num,19)),u=left?x+tw+32:x+w-tw-32
-big(o.track,left?x+16+tw/2:x+w-16-tw/2,tw)
-pair(o.lineCN||o.num+'号线',o.lineEN||'Line '+o.num,u,lw,left?'left':'right')
-if(o.dark)rect(left?u+lw+14:u-lw-22,0,8,100,color)
-pair(o.cn,o.en,left?x+w-16:x+16,w-tw-lw-84,left?'right':'left')
+ const left=o.side!=='right',sign=left?1:-1,edge=left?x:x+w
+ rect(x,0,w,100,o.dark||o.hall?fills.gray:color);ink=o.dark||o.hall?'white':contrast(color)
+ const tw=Math.min(numberWidth(o.track),w*.22),gap=12
+ big(o.track,edge+sign*(13+tw/2),tw)
+ const cn=o.lineCN||'线路',en=o.lineEN||'Line',hasDest=!!(o.cn||o.en)
+ const space=w-tw-40-(o.dark?BAND+gap:0)
+ const lw=Math.min(space*(hasDest ? .49 : 1),Math.max(65,measure(cn,29),measure(en,19)))
+ const dw=Math.max(1,space-lw-gap)
+ const align=left?'left':'right'
+ let linePos=edge+sign*(tw+23)
+ if(o.hall){
+  const seam=x+w*.49
+  rect(seam-BAND/2,20,BAND,80,color)
+  const a=seam-BAND/2-12,b=seam+BAND/2+12
+  const titlePos=left?a:b,desPos=left?b:a,limit=w*.49-tw-BAND/2-43
+  pair(cn,en,titlePos,limit,left?'right':'left')
+  pair(o.cn,o.en,desPos,w*.46-20,align)
+ }else{
+  pair(cn,en,linePos,lw,align)
+  let dp=linePos+sign*(lw+gap)
+  if(o.dark){rect(left?dp:dp-BAND,20,BAND,80,color);dp+=sign*(BAND+gap)}
+  pair(o.cn,o.en,dp,dw,align)
+ }
 }else if(o.t===11){
 let rev=!!o.reverse,pointsLeft=o.leftward??rev,code=parseInt(o.code)||1,letter=o.prefix||o.abbr||o.num||''
 function disc(cx,cy,r,id){
@@ -457,11 +1310,11 @@ if(rev?idx<count-1:idx>0)rect(left?center:start,42,left?end-center:center-start,
 let arriving=rev?idx>0:idx<count-1
 if(arriving)arrow(left?x+10:x+w-10,49.5,left?6:2,18,color)
 a.forEach((v,j)=>{
-let u=pos(j),here=j===idx,past=rev?j>idx:j<idx
+let u=pos(j),closed=unfinished(find(o.num)?.list[j]),here=j===idx&&!closed,past=closed||(rev?j>idx:j<idx);if(closed)rect(u-step/2,42,step,15,grey)
 ink=here?accent:past?'#92989e':'#20242a'
 let angle=step<27?.95:.72
 c.save();c.translate(u-2,36);c.rotate(-angle)
-txt(v,0,0,h,Math.min(32/Math.sin(angle),(step+15)/Math.cos(angle)),'left',here?700:500);c.restore()
+txt(v+(closed?'（未完工）':''),0,0,h,Math.min(32/Math.sin(angle),(step+15)/Math.cos(angle)),'left',here?700:500);c.restore()
 rect(u-1,42,2,15,'#fff')
 rect(u-.75,57,1.5,here?13:7,here?accent:past?'#b4b8bd':'#373a40')
 if(here){
@@ -485,105 +1338,220 @@ c.save();c.translate(mid,50);c.rotate(o.dir*Math.PI/4);if(o.turn==='right')c.sca
 c.fillStyle='#080808';c.fill(new Path2D('M 27 32 H 17 V -6 A 16 16 0 0 0 -15 -6 V 9 H -2 L -20 30 L -38 9 H -25 V -6 A 26 26 0 0 1 27 -6 Z'));c.restore()
 }else arrow(mid,50,o.dir)
 }else if(o.t===1){
-rect(right?x+w-36:x+6,20,30,80,color)
+rect(right?x+w-BAND-6:x+6,20,BAND,80,color)
 if(o.named){pair(o.lineCN,o.lineEN,right?x+w-48:x+48,w-58,right?'right':'left')}else{big(o.num,right?x+w-41:x+41,w-110,right?'right':'left')
 pair('号线','Line',right?x+64:x+w-64,59,right?'right':'left')}
 }else if(o.t<6){
-let align=o.align||(o.t===2&&i>(d.a.length-1)/2?'right':'left'),p=align==='center'?mid:align==='right'?x+w-12:x+12
+let align=o.align||'left',p=align==='center'?mid:align==='right'?x+w-12:x+12
 pair(o.cn,o.en,p,w-24,align)
-}else if(o.t===6)rect(x+4,13,2,74,'#717171')
-else if(o.t===7)rect(x,0,w+.1,100,fills[o.bg]||fills.white)
+}else if(o.t===6)rect(mid-1,13,2,74,o.bg==='gray'?'white':'#717171')
 x+=w})
 return {layout,lines,W,H,Y,min}
 }
 function draw(){
 let rendered=renderSign(d,cv,ctx)
-let {W,H,Y,min}=rendered
+let {W,H,Y,min,rows=1}=rendered
+$('stage').classList.toggle('tall',rows>1);$('work').classList.toggle('tall',rows>1)
+$('stage').style.setProperty('--tallWidth','min(95%, '+(68*rendered.lines/rows*zoom)+'vh)')
 lines=rendered.lines;layout=rendered.layout
 persist()
 $('hits').replaceChildren()
-layout.forEach(({start,end},i)=>{let el=document.createElement('div');Object.assign(el.style,{left:start*100+'%',width:(end-start)*100+'%',top:Y/d.r*100+'%',height:H/d.r*100+'%'});el.draggable=true;el.className=i===sel?'active':'';el.onclick=()=>{sel=i;ui()};el.ondragstart=e=>begin(e,{i});el.ondragend=finish;$('hits').append(el)})
+layout.forEach(({start,end},i)=>{let el=document.createElement('div');Object.assign(el.style,{left:start*100+'%',width:(end-start)*100+'%',top:Y/d.r*100+'%',height:H/cv.height*100+'%'});el.draggable=!tall(d);el.className=i===sel?'active':selectedItems.has(d.a[i])?'multi':'';el.onclick=e=>selectAt(i,e);el.oncontextmenu=e=>{if(e.ctrlKey){e.preventDefault();selectAt(i,e)}};el.ondragstart=e=>begin(e,{i});el.ondragend=finish;$('hits').append(el)})
 $('grids').style.background=$('grid').checked?'linear-gradient(to right,var(--gridline,#33507933) 1px,transparent 1px) 0 0 / '+100/lines+'% 100%':'none'
-$('size').textContent=lines+' × 1 格　 /　'+W+' × '+d.r+' px'
+if(rows>1&&$('grid').checked)$('grids').style.background='linear-gradient(to bottom,#33507933 1px,transparent 1px) 0 0/100% '+100/rows+'%,linear-gradient(to right,#33507933 1px,transparent 1px) 0 0/'+100/lines+'% 100%'
+$('size').textContent=lines+' × '+rows+' 格　 /　'+W+' × '+cv.height+' px'
 $('note').classList.toggle('overflow-warning',Boolean(d.w&&min>d.w))
 $('note').style.fontWeight=d.w&&min>d.w?'600':''
 $('note').textContent=(d.w&&min>d.w?'内容过宽，已自动扩至 '+min+' 格　·　':'')+'牌面 '+H+' px　·　上下透明 '+Y+' / '+(d.r-H-Y)+' px'
-$('out').textContent='导出 '+W+' × '+d.r+' px。网格和选框不会导出。'
+if(rows>1)$('note').textContent='纵向 · '+rows+' 格高，随内容自动增高'
+$('out').textContent='导出 '+W+' × '+cv.height+' px。网格和选框不会导出。'
 $('undo').disabled=!historyList.length;$('redo').disabled=!future.length
 }
 function begin(e,obj){drag=obj;e.dataTransfer.setData('text/plain','component');e.dataTransfer.effectAllowed='copyMove'}
 function finish(){drag=null;$('cue').hidden=true}
 function slot(e){let b=cv.getBoundingClientRect(),p=(e.clientX-b.left)/b.width,j=layout.findIndex(l=>p<(l.start+l.end)/2);return j<0?layout.length:j}
-$('sheet').ondragover=e=>{if(!drag)return;e.preventDefault();let j=slot(e);$('cue').hidden=false;$('cue').style.left=100*(layout[j]?.start??layout.at(-1)?.end??.5)+'%'}
-$('sheet').ondrop=e=>{if(!drag)return;e.preventDefault();let j=slot(e),{i,t}=drag;finish();change(()=>{let o=i==null?make(t):d.a.splice(i,1)[0];if(i<j)j--;d.a.splice(j,0,o);sel=j})}
-[0,8,1,2,3,13,5,9,10,11,12,6,7].forEach(t=>{let name=names[t];let b=document.createElement('button');b.innerHTML='<em>'+symbols[t]+'</em>'+name;if(t===3||t===8)b.firstChild.style.background='#ffda00';if(t===1)b.firstChild.style.color='#0075bf';b.draggable=true;b.ondragstart=e=>begin(e,{t});b.ondragend=finish;b.onclick=()=>change(()=>{sel=sel<0?d.a.length:sel+1;d.a.splice(sel,0,make(t))});$('library').append(b)})
+$('sheet').ondragover=e=>{if(!drag||tall(d))return;e.preventDefault();let j=slot(e);$('cue').hidden=false;$('cue').style.left=100*(layout[j]?.start??layout.at(-1)?.end??.5)+'%'}
+$('sheet').ondrop=e=>{if(!drag||tall(d))return;e.preventDefault();let j=slot(e),{i,t}=drag;finish();change(()=>{let o=i==null?make(t):d.a.splice(i,1)[0];if(i<j)j--;d.a.splice(j,0,o);sel=j})}
+function librarySample(t){
+ const o=t===13?ticketGate():raw(t)
+ const example={num:'1',list:[['西','West'],['中','Central'],['东','East']],at:1,abbr:'A'}
+ if(o.num)sync(o,example)
+ 
+ if(t===2){o.cn='方向';o.en='For'}
+ if(t===7)o.span='100'
+ if(t===9){o.lanes='1';o.cn='入口';o.en='Entrance';o.station='本站';o.stationEn='Station'}
+ const canvas=document.createElement('canvas')
+ const units=t===6?75:t===9?285:t===10?335:t===12?500:t===17?300:Math.max(100,width(o))
+ renderSign({a:[o],network:[example],colors:{'1':'#0075bf'},w:0,r:120,h:100,sample:true,sampleUnits:units},canvas,canvas.getContext('2d'))
+ canvas.setAttribute('aria-hidden','true')
+ return canvas
+}
+function buildLibrary(){
+$('library').replaceChildren()
+for(const [title,types] of [['方向与文字',[0,8,2,5]],['线路与站台',[1,16,10,12]],['车站标牌',[11,17,18,19]],['出入口与改札',[3,20,13,9]],['排版辅助',[6,7]]]){
+ const head=document.createElement('strong');head.className='libraryHeading';head.textContent=title;$('library').append(head)
+ types.forEach(t=>{
+ const b=button($('library'),names[t],()=>change(()=>{sel=sel<0?d.a.length:sel+1;d.a.splice(sel,0,make(t))}))
+ b.prepend(librarySample(t));b.draggable=true;b.ondragstart=e=>begin(e,{t});b.ondragend=finish
+})
+}}
 function options(el,arr){arr.forEach(([v,s])=>el.add(new Option(s,v)))}
 function contrast(hex){let [r,g,b]=hex.slice(1).match(/../g).map(x=>parseInt(x,16));return r*.299+g*.587+b*.114>155?'#111':'white'}
-function ui(){pageList();$('pageName').value=d.label;
+function ui(){if(!selectedItems.has(d.a[sel])){selectedItems.clear();anchor=sel}pageList();$('pageName').value=d.label;
 $('zh').value=d.zh||'Source Han Sans SC';$('en').value=d.en||'Frutiger'
 $('current').replaceChildren();options($('current'),d.network.map(l=>[l.num,titleCN(l)]));$('current').value=d.active
 
 let o=d.a[sel],f=$('fields');f.replaceChildren();$('ops').style.display=o?'flex':'none'
-$('widths').value=d.w;$('heightSel').value=d.h;$('res').value=d.r
-$('status').textContent=o?'已选择　'+(o.yellow?'出口箭头':names[o.t])+'　/　'+(sel+1):'拖入组件，自动对齐'
+$('packing').value=d.packing||'center';$('widths').value=d.w;$('heightSel').value=d.h;$('res').value=d.r
+$('status').textContent=o?'已选择　'+(o.yellow?'出口箭头':o.part?names[18+partNames.indexOf(o.part)]:names[o.t])+'　/　'+(sel+1):'拖入组件，自动对齐'
 function field(label,key,choices){
-let l=document.createElement('label'),b=document.createElement(choices?'select':key==='stops'?'textarea':'input');l.textContent=label;f.append(l,b)
+let l=document.createElement('label'),b=document.createElement(choices?'select':key==='stops'?'textarea':'input');l.textContent=label;b.setAttribute('aria-label',label);f.append(l,b)
 if(choices)options(b,choices);else b.maxLength=key==='num'?4:key==='stops'?800:64
-b.value=o[key]??'';b.onfocus=record;b.oninput=()=>{if(d.keep===false){d.keep=true;pageList()}o[key]=key==='dir'?+b.value:['yellow','inside','numbered','dark','reverse','leftward'].includes(key)?b.value==='true':b.value;draw()}
+b.value=o[key]??'';b.onfocus=record;b.oninput=()=>{if(d.keep===false){d.keep=true;pageList()}o[key]=key==='dir'?+b.value:['compact','yellow','inside','numbered','dark','reverse','leftward'].includes(key)?b.value==='true':b.value;draw()}
+if(key==='station')b.onchange=pageList
 if(key==='num')b.onchange=()=>{o.num=o.num.trim()||'2';ui()}
-if(key==='end')b.onchange=()=>{platformText(o,find(o.num));ui()}
-if(['destL','destR'].includes(key))b.onchange=()=>ui()
+if(key==='end')b.onchange=()=>{
+ const line=find(o.num)
+ if(o.end==='custom'){o.cn=o.manualCN??o.cn;o.en=o.manualEN??o.en}
+ else if(line)platformText(o,line)
+ ui()
+}
+if(['cn','en'].includes(key)&&([2,10].includes(o.t)||o.wayfinding))b.oninput=()=>{
+ o[key]=b.value;o.end='custom';o.manualCN=o.cn;o.manualEN=o.en;d.keep=true
+ if(directionPick)directionPick.value='custom'
+ pageList();draw()
+}
+if(key==='fillLine')b.onchange=()=>{o.fillColor=d.colors[o.fillLine];ui()}
+if(key==='exitMode'||key==='bg'&&o.t===7)b.onchange=()=>ui()
+if(key==='dock')b.onchange=()=>{
+ if(o.dock==='left'){
+  d.a.splice(sel,1);d.a.unshift(o);sel=0
+ }else if(o.dock==='right'){
+  d.a.splice(sel,1);d.a.push(o);sel=d.a.length-1
+ }
+ ui()
+}
+
 if(key==='lanes')b.onchange=()=>ui()
 if(key==='numbered')b.onchange=()=>{if(o.t===9){o.code=o.code||'1';ui();return}if(o.numbered){o.old=[o.cn,o.en];o.cn='出口';o.en='Exit';o.code=o.code||'1'}else [o.cn,o.en]=o.old||['东口','East Exit'];ui()}
 if(key==='inside')b.onchange=()=>{if(['East Exit','East Entrance'].includes(o.en))o.en=o.inside?'East Exit':'East Entrance';ui()}
 }
+let directionPick
 if(!o)f.innerHTML='<p>从左侧拖入组件，或选择牌面上的内容。</p>'
+else if(o.t===21)wallControls(f,o)
 else if(o.t===0){o.turn=o.turn||'';field('箭头类型','turn',[['','直行'],['left','圆弧左掉头'],['right','圆弧右掉头']]);field('箭头方向','dir',Array.from('↑↗→↘↓↙←↖').map((s,i)=>[i,s]));o.yellow=!!o.yellow;field('背景','yellow',[[false,'普通 · 白'],[true,'出口 · 黄']])}
 else {
 let linked=o.detached?null:find(o.num)
-if([1,9,10,11,12].includes(o.t)){
-let b=document.createElement('select');options(b,[...(!linked?[['','首页添加或选择线路']]:[]),...d.network.map(v=>[v.num,titleCN(v)+' · '+v.list.length+' 站'])]);b.value=linked?o.num:''
+if((linkTypes.includes(o.t)||o.wayfinding)&&o.part!=='exit'){
+let b=document.createElement('select');b.setAttribute('aria-label','关联线路');options(b,[...(!linked?[['','首页添加或选择线路']]:[]),...d.network.map(v=>[v.num,titleCN(v)+' · '+v.list.length+' 站'])]);b.value=linked?o.num:''
 b.onchange=()=>{if(b.value)change(()=>{d.active=b.value;sync(o,active())})};f.append(b)
-if(linked&&[9,10,11,12].includes(o.t)&&linked.list.length){let pick=document.createElement('select');options(pick,linked.list.map(([n,e],i)=>[i,(i+1)+' · '+n+' / '+e]));pick.value=o.at??linked.at;pick.onchange=()=>change(()=>{linked.at=+pick.value;sync(o,linked)});f.append(pick)}
+if(linked&&localTypes.includes(o.t)&&linked.list.length){let pick=document.createElement('select');pick.setAttribute('aria-label','本站');options(pick,linked.list.map(([n,e],i)=>[i,(i+1)+' · '+n+' / '+e]));pick.value=o.at??linked.at;pick.onchange=()=>change(()=>{linked.at=+pick.value;sync(o,linked)});f.append(pick)}
 }
-if(o.t===7){o.bg=o.bg||'white';o.span=o.span||'40';field('留白底色','bg',[['white','白色'],['yellow','出口黄'],['gray','JR 深灰']]);field('宽度 · 相对牌高','span',[10,20,30,40,50,75,100,150,200].map(n=>[n,n+'%']))}
-if(o.t===9){if(+o.lanes===1){field('左侧站名','station');field('站名英文','stationEn')}
+if(o.t===7){o.bg=o.bg||'white';o.span=o.span||'40';field('留白底色','bg',[['white','白色'],['yellow','出口黄'],['gray','JR 深灰'],['green','入口绿'],['line','线路色']]);if(o.bg==='line'){if(!find(o.fillLine)&&!o.fillColor)o.fillLine=active()?.num||'';field('取色线路','fillLine',d.network.length?d.network.map(l=>[l.num,titleCN(l)]):[['','请先在首页创建线路']])}field('宽度 · 相对牌高','span',[10,20,30,40,50,75,100,150,200].map(n=>[n,n+'%']))}
+if(o.t===16)field('站台号 · 如 1·2','track')
+if(o.t===17){
+ o.bg=o.bg||'white';field('标牌底色','bg',[['white','白色'],['gray','JR 深灰']])
+ if(!o.part||o.part==='circle')field('圆标线路名','compact',[[false,'显示'],[true,'隐藏']])
+ if(!o.part)button(f,'拆分为独立组件',()=>change(()=>{
+  const lines=[linked,...d.network.filter(l=>l!==linked&&l.list.some(row=>row[0]===o.cn))].filter(Boolean)
+  const circles=lines.length?lines.map(l=>{
+   const item={...o,part:'circle'};sync(item,l,l===linked?o.at:l.list.findIndex(row=>row[0]===o.cn));return item
+  }):[{...o,part:'circle'}]
+  d.a.splice(sel,1,...circles,{...o,part:'name'},{...o,part:'exit',num:''})
+ }))
+ if(!o.part||o.part==='exit'){
+ field('出入口形式','exitMode',[['number','编号'],['text','文字']])
+ if(o.exitMode==='text'){field('出入口名称','exitText');field('英文名称','exitEn')}else field('出入口号','exitCode')
+ }
+ if(!linked&&o.part!=='exit'){field('站名','cn');field('英文站名','en')}
+}
+if(o.t===6){o.bg=o.bg||'white';field('分隔线样式','bg',[['white','白底灰线'],['gray','深灰底白线']])}
+if([1,2,5].includes(o.t)){o.bg=o.bg||'white';field('组件底色','bg',[['white','白色'],['gray','JR 深灰'],['yellow','出口黄'],['green','入口绿']])}
+if(o.t===9){o.dir=o.dir??0;field('箭头方向','dir',Array.from('↑↗→↘↓↙←↖').map((v,i)=>[i,v]));if(+o.lanes===1){field('左侧站名','station');field('站名英文','stationEn')}
 o.numbered=!!o.numbered;field('出入口类型','numbered',[[false,'方位 · 东口 / 西口'],[true,'编号 · 1 / A2']]);if(o.numbered)field('出入口编号','code')}
 if(o.t===13){field('改札名称','cn');field('English','en');field('底色','bg',[['white','白色'],['yellow','黄色'],['gray','深灰']])}
 if(o.t===14){field('设施','icon',artData.map(([title],i)=>[i,title]));o.bg=o.bg||'white';field('底色','bg',[['white','白色'],['yellow','黄色'],['gray','深灰'],['green','绿色']])}
 if(o.t===11){field('站号字母 · 默认用线路缩写','prefix');field('本站读音 · 可选','reading');if(!o.square){field('前一序号站读音 · 可选','prevRead');field('后一序号站读音 · 可选','nextRead')}}
-if(o.t===1)field('色条位置','side',[['auto','随位置镜像'],['left','左侧'],['right','右侧']])
-if(o.t===3||o.t===4){o.t=3;o.numbered=!!o.numbered;field('黄底出口类型','numbered',[[false,'方向出口 / 改札口'],[true,'编号出口']]);if(o.numbered)field('出口编号 · 如 A2','code')}
+if(o.t===1)field('线路标识对齐','side',[['auto','随位置镜像'],['left','左对齐'],['right','右对齐']])
+if((o.t===3||o.t===4)&&!o.wayfinding){o.t=3;o.numbered=!!o.numbered;field('黄底出口类型','numbered',[[false,'方向出口 / 改札'],[true,'编号出口']]);if(o.numbered)field('出口编号 · 如 A2','code')}
 if(o.t===9){field('观看位置','inside',[[false,'闸外 · 绿色'],[true,'闸内 · 黄色']]);field('通道数','lanes',[[1,'整牌'],[2,'双通道'],[3,'三通道'],[4,'四通道']])}
-if(o.t===10){if(linked?.list.length){o.end=o.end||(o.side==='left'?'first':'last');field('线路方向','end',[['first',linked.list[0][0]+'方向'],['last',linked.list.at(-1)[0]+'方向']]);if(!o.cn){let tip=document.createElement('p');tip.textContent='本站为该方向终点，方向留空';f.append(tip)}}field('站台号','track');field('站台号位置','side',[['left','左'],['right','右']]);field('底色','dark',[[false,'线路色'],[true,'深灰']])}
-if(!linked&&o.t===11){field('站序号','code');field('上一站','before');field('下一站','after')}
-if(o.t===12&&o.scheme){
-for(let [key,side] of [['destL','左'],['destR','右']]){
-o[key]=o[key]||'auto'
-field(side+'侧方向',key,[['auto','自动 · 跟随首末站'],['custom','手动输入'],['none','留空'],...stops(o).map(n=>['s:'+n,n+'方向'])])
-if(o[key]==='custom'){field(side+'侧中文站名',key+'CN');field(side+'侧英文站名',key+'EN')}
+if([2,10].includes(o.t)||o.wayfinding){
+ if(linked?.list.length){
+  o.end=o.end||'custom'
+  const opts=[...directions(linked),['custom','手动输入']]
+  if(!opts.some(([v])=>v===o.end))o.end='custom'
+  field('方向预设','end',opts);directionPick=f.children[f.children.length-1]
+ }
+ if(o.t===10){
+  field('站台号','track');field('站台号位置','side',[['left','左'],['right','右']])
+  if(!o.hall)field('底色','dark',[[false,'线路色'],[true,'JR 深灰']])
+ }
+ field('方向文字','cn');field('方向英文','en')
 }
-o.trackL=o.trackL??'1';o.trackR=o.trackR??'2';field('左侧站台号','trackL');field('右侧站台号','trackR')}
+if(!linked&&o.t===11){field('站序号','code');field('上一站','before');field('下一站','after')}
 if(o.t===12){if(!linked){field('站名顺序 · 逗号分隔，最多 100 站','stops');field('本站是第几站','current')}}
 if([11,12].includes(o.t)&&!o.square){
 o.reverse=!!o.reverse;o.leftward=o.leftward??(o.t===11&&o.reverse)
 field('运行顺序','reverse',[[false,'顺行 · 首站至末站'],[true,'逆行 · 末站至首站']])
-field('箭头方向','leftward',[[false,'向右 →'],[true,'向左 ←']])
+field('箭头方向','leftward',o.vertical?[[false,'向下 ↓'],[true,'向上 ↑']]:[[false,'向右 →'],[true,'向左 ←']])
 }
-if([2,3,5].includes(o.t)||o.t===10&&!linked||o.t===9&&!o.numbered||o.t===11&&!linked){field(o.t===9?'出入口名称':'中文 / 日文','cn');field(o.t===9?'出入口英文':'English','en')}
-if([2,3,5].includes(o.t)&&!o.numbered){o.align=o.align||(o.t===2&&sel>(d.a.length-1)/2?'right':'left');field('对齐方式','align',[['left','左对齐'],['center','居中'],['right','右对齐']])}
+if([3,5].includes(o.t)&&!o.wayfinding||o.t===9&&!o.numbered||o.t===11&&!linked){field(o.t===9?'出入口名称':'中文 / 日文','cn');field(o.t===9?'出入口英文':'English','en')}
+if([2,3,5,13].includes(o.t)&&!o.numbered){o.align=o.align||'left';field('对齐方式','align',[['left','左对齐'],['center','居中'],['right','右对齐']])}
 }
-let p=document.createElement('p');p.textContent=o?names[o.t]+' · 宽度及间距自动计算':'';f.append(p);draw()
+if(o&&tall(d)){field('最小高度','rows',Array.from({length:30},(_,i)=>[i+3,(i+3)+' 格']))}
+if(o&&!tall(d)){o.dock=o.dock||'flow';field('组件贴边','dock',[['flow','随画布排列'],['left','移到最左端'],['right','移到最右端']])}
+let p=document.createElement('p');p.textContent=o?(o.part?names[18+partNames.indexOf(o.part)]:names[o.t])+' · 宽度及间距自动计算':'';f.append(p);clipStatus();draw()
 }
 options($('widths'),[[0,'自动适配'],...Array.from({length:32},(_,i)=>[i+1,i+1+' 格'])])
 options($('heightSel'),[50,60,65,70,75,80,90,100].map(x=>[x,x+'%']))
 for(let [id,k] of [['widths','w'],['heightSel','h'],['res','r']])$(id).onchange=e=>change(()=>d[k]=+e.target.value)
+$('packing').onchange=e=>change(()=>{d.packing=e.target.value;d.a.forEach(o=>delete o.dock)})
 $('grid').onchange=draw
 $('undo').onclick=()=>travel(historyList,future);$('redo').onclick=()=>travel(future,historyList)
 function move(j){if(d.a[j])change(()=>{d.a.splice(j,0,d.a.splice(sel,1)[0]);sel=j})}
 $('prev').onclick=()=>move(sel-1);$('next').onclick=()=>move(sel+1)
-$('copy').onclick=()=>{if(sel>=0)change(()=>{let o=clone(d.a[sel]);d.a.splice(++sel,0,o)})}
-$('remove').onclick=()=>{if(sel>=0)change(()=>{d.a.splice(sel,1);sel=Math.min(sel,d.a.length-1)})}
+// Selection lives only in the editor. The clipboard survives canvas switches.
+let selectedItems=new Set(),anchor=-1,clipboard=[]
+function indices(){
+ if(sel<0||!d.a[sel])return []
+ if(!selectedItems.has(d.a[sel]))return [sel]
+ return d.a.flatMap((o,i)=>selectedItems.has(o)?[i]:[])
+}
+function selectAt(i,e){
+ if(e.shiftKey&&sel>=0){
+  if(anchor<0||anchor>=d.a.length)anchor=sel
+  selectedItems=new Set(d.a.slice(Math.min(i,anchor),Math.max(i,anchor)+1));sel=i
+ }else if(e.ctrlKey||e.metaKey){
+  selectedItems=new Set(indices().map(k=>d.a[k]))
+  if(selectedItems.has(d.a[i]))selectedItems.delete(d.a[i]);else selectedItems.add(d.a[i])
+  sel=d.a.indexOf([...selectedItems].at(-1));anchor=sel
+ }else{selectedItems=new Set([d.a[i]]);anchor=sel=i}
+ ui()
+}
+function clipStatus(){
+ const n=indices().length
+ $('copy').disabled=!n;$('paste').disabled=!clipboard.length
+ $('paste').textContent=clipboard.length?'粘贴 ('+clipboard.length+')':'粘贴'
+ $('copy').textContent=n>1?'复制 ('+n+')':'复制'
+ if(n>1)$('status').textContent='已选 '+n+' 个组件 · 属性仅修改当前组件'
+}
+$('copy').onclick=()=>{
+ const ids=indices();if(!ids.length)return
+ clipboard=clone(ids.map(i=>d.a[i]));d.keep=true;pageList();persist();clipStatus()
+ $('status').textContent='已复制 '+ids.length+' 个组件，可切换画布粘贴'
+}
+$('paste').onclick=()=>{
+ if(!clipboard.length||tall(d))return
+ const at=(indices().at(-1)??(d.a.length-1))+1,items=clone(clipboard)
+ change(()=>{d.a.splice(at,0,...items);selectedItems=new Set(items);anchor=at;sel=at+items.length-1})
+}
+$('duplicate').onclick=()=>{if(sel>=0){const old=clipboard;$('copy').onclick();$('paste').onclick();clipboard=old;clipStatus()}}
+$('remove').onclick=()=>{const ids=indices();if(ids.length)change(()=>{
+ for(const i of ids.reverse())d.a.splice(i,1)
+ selectedItems.clear();sel=Math.min(ids.at(-1),d.a.length-1);anchor=sel
+})}
+
+
 $('stage').onwheel=e=>{
 if(!e.deltaY||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return
 e.preventDefault()
@@ -594,23 +1562,37 @@ let after=cv.getBoundingClientRect()
 box.scrollLeft+=after.left+fx*after.width-e.clientX
 box.scrollTop+=after.top+fy*after.height-e.clientY
 }
-function scale(v){zoom=Math.abs(1-v)<.00001?1:Math.max(.1,Math.min(8,v));$('art').style.width=zoom*100+'%';$('fit').textContent=zoom===1?'100% · 适应':Math.round(zoom*100)+'% · 复位'}
+function scale(v){zoom=Math.abs(1-v)<.00001?1:Math.max(.1,Math.min(8,v));$('art').style.width=zoom*100+'%';if(tall(d))draw();$('fit').textContent=zoom===1?'100% · 适应':Math.round(zoom*100)+'% · 复位'}
 $('minus').onclick=()=>scale(zoom<=1?zoom-.1:zoom/1.25);$('plus').onclick=()=>scale(zoom<.999?zoom+.1:zoom*1.25);$('fit').onclick=()=>scale(1)
 function stamp(t=new Date()){let str= [t.getFullYear(),t.getMonth()+1,t.getDate(),t.getHours(),t.getMinutes(),t.getSeconds()].map(n=>String(n).padStart(2,'0')).join('');return str.slice(0,8)+'_'+str.slice(8)}
 function filename(ext){
 if(ext==='json')return '导视工坊_'+stamp()+'.json'
-let o=d.a.find(v=>v.num)||d.a[0]||{},tag=o.t===11||o.t===12?(o.reverse?'逆行':'顺行')+(o.leftward?'向左':'向右'):''
-let parts=[d.label,o.lineCN,o.station||o.cn||names[o.t],o.t===9?o.cn:'',o.square?'':tag,lines+'x1']
-return parts.filter(Boolean).join('_').replace(/[\\/:*?"<>|]/g,'-').slice(0,78)+'.png'
+let o=d.a.find(v=>v.num)||d.a[0]||{},tag=o.t===11||o.t===12?(o.reverse?'逆行':'顺行')+(o.vertical?(o.leftward?'向上':'向下'):o.leftward?'向左':'向右'):''
+let parts=[d.label,o.lineCN,o.station||([3,4,9].includes(o.t)?'':o.cn||names[o.t]),o.square?'':tag]
+return parts.filter(Boolean).join('_').replace(/[\\/:*?"<>|]/g,'-').slice(0,78)+'_'+lines+'x'+cv.height/d.r+'.png'
 }
 function download(blob,ext,name=filename(ext)){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 function exportName(base,rename,note){
 let clean=v=>v.trim().replace(/[\\/:*?"<>|\x00-\x1f]/g,'-').replace(/[. ]+$/g,'')
 let a=clean(rename.replace(/\.png\s*$/i,''))||base.slice(0,-4),b=clean(note)
-if(b)a+='_'+b
-let chars=Array.from(a),enc=new TextEncoder()
-while(enc.encode(chars.join('')).length>250)chars.splice(Math.max(0,chars.length-1-(b?Array.from(b).length+1:0)),1)
-return chars.join('')+'.png'
+const dim=base.match(/_\d+x\d+\.png$/i)?.[0].slice(0,-4)||''
+if(dim)a=a.replace(/_\d+x\d+$/i,'')
+let chars=Array.from(a),enc=new TextEncoder(),tail=(b?'_'+b:'')+dim
+while(chars.length&&enc.encode(chars.join('')+tail).length>250)chars.pop()
+return chars.join('')+tail+'.png'
+}
+function exitNote(model=d){
+ const notes=[]
+ for(const o of model.a){
+  if(o.t===17&&(!o.part||o.part==='exit'))notes.push(o.exitMode==='text'?o.exitText:o.exitCode)
+  if(o.t===9||([3,4].includes(o.t)&&!o.wayfinding&&!/改札/.test(o.cn))){
+   const value=o.numbered?o.code:o.cn
+   const match=String(value||'').match(/(?:^|出入口|入口|出口|\s)([a-z]{0,3}\d+[a-z]?)(?=号|口|出|入|\s|$)/i)
+   notes.push(match?.[1]||value)
+  }
+  if(o.t===21&&o.mode!=='line')for(const g of o.groups)notes.push(g.code||g.cn)
+ }
+ return [...new Set(notes.filter(Boolean))].join('、').slice(0,36)
 }
 function previewExport(){
 let base=filename('png'),name=exportName(base,$('pngName').value,$('pngNote').value)
@@ -621,7 +1603,7 @@ $('pngName').oninput=$('pngNote').oninput=previewExport
 $('cancelExport').onclick=()=>$('exportDialog').close()
 $('exportBtn').onclick=()=>{
 if(d.a.some(o=>o.t===14&&!iconImgs[o.icon]?.naturalWidth))return alert('设施图标尚未加载完成')
-draw();$('pngName').value=$('pngNote').value='';$('pngName').placeholder=filename('png').slice(0,-4);previewExport();$('exportDialog').showModal()
+draw();$('pngName').value='';$('pngNote').value=exitNote();$('pngName').placeholder=filename('png').slice(0,-4);previewExport();$('exportDialog').showModal()
 }
 $('exportForm').onsubmit=e=>{
 e.preventDefault();let name=previewExport();$('exportDialog').close()
@@ -629,12 +1611,12 @@ cv.toBlob(b=>b?download(b,'png',name):alert('画布过宽，请减少组件或�
 }
 $('openFile').onclick=()=>$('file').click()
 $('file').onchange=async e=>{try{let v=JSON.parse(await e.target.files[0].text());if((v.saved&&(!Array.isArray(v.saved)||v.saved.some(p=>!Array.isArray(p.a)||p.a.some(o=>!names[o.t]))))||![2,4].includes(v.version)||!Array.isArray(v.a)||!v.colors||![128,256,512].includes(v.r)||!(v.h>=50&&v.h<=100)||!(v.w>=0&&v.w<=32)||v.a.some(o=>!names[o.t]||o.t===1&&typeof o.num!=='string'))throw Error();adopt(v);historyList=[];future=[];editor()}catch{alert('请选择导视工坊的 JSON 工程。旧工程可用自由排版.html 打开。')}e.target.value=''}
-document.onkeydown=e=>{if($('batchDlg').open||$('exportDialog').open||document.body.classList.contains('hub')||e.target.matches('input,select,textarea'))return;let m=e.metaKey||e.ctrlKey,id=m&&e.key.toLowerCase()==='z'?(e.shiftKey?'redo':'undo'):m&&e.key==='d'?'copy':['Backspace','Delete'].includes(e.key)?'remove':null;if(id){e.preventDefault();$(id).click()}}
+document.onkeydown=e=>{if(tall(d)&&!((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'))return;if($('resetBox').open||$('folderDlg').open||$('batchDlg').open||$('exportDialog').open||document.body.classList.contains('hub')||e.target.matches('input,textarea')||e.target.matches('select')&&!(e.metaKey||e.ctrlKey))return;let m=e.metaKey||e.ctrlKey,id=m&&e.key.toLowerCase()==='z'?(e.shiftKey?'redo':'undo'):m&&['c','v','d'].includes(e.key.toLowerCase())?({c:'copy',v:'paste',d:'duplicate'})[e.key.toLowerCase()]:['Backspace','Delete'].includes(e.key)?'remove':null;if(id){e.preventDefault();$(id).click()}}
 let draft,original,dirty=false
 let preferences={}
 try{preferences=JSON.parse(localStorage.getItem('tangren.fonts')||'{}')}catch{}
-function adopt(v){d=v;Object.assign(d,preferences);for(let o of d.a)if(o.t===9&&!o.num)sync(o,d.network?.find(l=>l.num===d.active)||d.network?.[0]);d.version=4;d.network=d.network||[];d.active=d.active||d.network[0]?.num||'';sel=-1;dirty=false;initPages();autoOrder()
-for(let o of allItems())if(o.t===10&&!o.end&&!o.detached&&find(o.num))sync(o,find(o.num))}
+function adopt(v){checks.clear();lastClick=null;clipboard=[];selectedItems.clear();$('searchPages').value='';folded.clear();treePage=null;d=v;Object.assign(d,preferences);for(let o of d.a)if(o.t===9&&!o.num)sync(o,d.network?.find(l=>l.num===d.active)||d.network?.[0]);d.version=4;d.network=d.network||[];d.active=d.active||d.network[0]?.num||'';sel=-1;dirty=false;initPages();autoOrder();organize()
+for(let o of allItems())if(o.t===10&&!o.end&&!o.detached&&find(o.num))sync(o,find(o.num),o.at??find(o.num).at)}
 function showError(s){$('msg').textContent=s;$('msg').className='error';return false}
 function saveLine(){
 let named=$('lineKind').value==='name',abbr=$('abbr').value.trim().toUpperCase(),n=named?abbr:$('no').value.trim()
@@ -647,14 +1629,22 @@ if(!n||!/^[-0-9A-Za-z一-鿿]+$/.test(n)||Object.hasOwn(Object.prototype,n))retu
 if(n!==original&&find(n))return showError('该线路号已存在，请换一个编号。')
 let list=draft.list.map(pair=>pair.map(t=>String(t??'').trim())).filter(a=>a[0]||a[1])
 if(list.some(v=>!v[0]||!v[1]||/[,，、；;]/.test(v[0])))return showError('请补齐每个车站的中英文名，中文名中请勿使用分隔符。')
-if(!list.length&&allItems().some(o=>o.num===original&&[11,12].includes(o.t)))return showError('当前站牌正在使用此线路，请保留至少一站。');if(list.length>100)return showError('每条线路最多 100 站。')
+if(!list.length&&allItems().some(o=>o.num===original&&[11,12,17].includes(o.t)))return showError('当前站牌正在使用此线路，请保留至少一站。');if(list.length>100)return showError('每条线路最多 100 站。')
 if(!/^#[a-f0-9]{6}$/i.test($('hex').value))return showError('色号格式应为 #0075BF。')
 if(list.some(v=>v[2]&&(!Number.isFinite(+v[2])||+v[2]<0)))return showError('累计分钟请填写非负数字，或留空。')
 let old=find(original),at=Math.max(0,Math.min(list.length-1,draft.list.slice(0,draft.at).filter(a=>a[0].trim()||a[1].trim()).length)),v={num:n,list,at,abbr,cn,en}
 if(dirty||!old){historyList=[];future=[]
 if(old)d.network[d.network.indexOf(old)]=v;else d.network.push(v)
 d.colors[n]=$('tint').value
-if(old&&original!==n)delete d.colors[original]
+if(old&&original!==n){
+ for(const item of allItems())if(item.t===21)for(const g of item.groups){g.routes=g.routes.map(k=>k===original?n:k);if(g.ends?.[original]){g.ends[n]=g.ends[original];delete g.ends[original]}}
+ for(const item of allItems())if(item.fillLine===original)item.fillLine=n
+ delete d.colors[original]
+ for(const f of d.folders||[])if(f.type==='line'&&f.key===original){
+  if(d.folders.some(other=>other!==f&&other.type==='line'&&other.key===n)){f.type='custom';f.key=''}
+  else {f.key=n;if(f.name===titleCN(old)&&!d.folders.some(other=>other!==f&&other.name===titleCN(v)))f.name=titleCN(v)}
+ }
+}
 for(let o of allItems())if(!o.detached&&(o.num===original||o.num===n)){
 let index=v.list.findIndex(a=>a[0]===([9,10].includes(o.t)?o.station:o.cn))
 sync(o,v,index<0?o.at??at:index)
@@ -726,7 +1716,7 @@ all.forEach((r,i)=>{r.classList.toggle('above',i===target&&target<from);r.classL
 }
 function scroll(){
 if(closed)return
-let scroller=isLine?box:$('home'),b=scroller.getBoundingClientRect(),v=mouse<b.top+36?-10:mouse>b.bottom-36?10:0
+let scroller=$('home'),b=scroller.getBoundingClientRect(),v=mouse<b.top+36?-10:mouse>b.bottom-36?10:0
 if(v){scroller.scrollTop+=v;update()}raf=requestAnimationFrame(scroll)
 }
 function end(commit){
@@ -753,6 +1743,8 @@ let row=document.createElement('div'),n=document.createElement('span');n.textCon
 grip.onkeydown=e=>{if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();let j=i+(e.key==='ArrowUp'?-1:1);reorder(i,j);box.children[j]?.firstChild.focus()}}
 row.append(n)
 for(let j=0;j<3;j++){let a=document.createElement('input');a.value=pair[j]||'';if(j===2){a.type='number';a.min=0}a.placeholder=['中文','English','选填'][j];a.maxLength=70;a.oninput=()=>{pair[j]=a.value;dirty=true;stationOptions()};row.append(a)}
+let pending=document.createElement('input');pending.type='checkbox';pending.checked=unfinished(pair);pending.setAttribute('aria-label',n.textContent+' 未完工')
+pending.onchange=()=>{pair[3]=pending.checked?'pending':'';dirty=true};row.append(pending)
 button(row,'×',()=>{let a=draft.list,selected=a[draft.at];a.splice(i,1);draft.at=Math.max(0,a.indexOf(selected));dirty=true;rows()});box.append(row)
 });stationOptions()
 }
@@ -773,6 +1765,7 @@ $('deleteLine').onclick=()=>{
 let l=find(original);if(!l)return
 if(!confirm('删除 '+titleCN(l)+' 及其 '+l.list.length+' 个车站？当前画布保留原有标牌，后续不再与该线路联动。'))return
 d.network=d.network.filter(v=>v!==l)
+for(const item of allItems())if(item.fillLine===l.num){item.fillColor=d.colors[l.num];item.fillLine=''}
 for(let o of allItems())if(o.num===l.num){o.frozen=d.colors[l.num];o.detached=true}
 delete d.colors[l.num];d.active=d.network[0]?.num||'';historyList=[];future=[];persist();editLine(d.active)
 }
@@ -791,16 +1784,16 @@ $('add').onclick=()=>{draft.list.push(['','']);dirty=true;rows();$('rows').lastC
 $('pasteBtn').onclick=()=>$('batch').hidden=!$('batch').hidden
 $('append').onclick=()=>{let data=$('bulk').value.trim().split(/\r?\n/).filter(Boolean).map(s=>{let r=s.split(/[\t,，]/);return [r[0].trim(),(r[1]||'').trim(),(r[2]||'').trim()]});draft.list=draft.list.filter(r=>r[0]||r[1]).concat(data);dirty=true;rows();$('bulk').value='';$('batch').hidden=true}
 $('commit').onclick=saveLine
-function home(){$('fontMsg').textContent='';$('zh').value=d.zh||'Source Han Sans SC';$('en').value=d.en||'Frutiger';fonts();document.body.classList.add('hub');$('back').hidden=false;editLine(active()?.num||'')}
-function editor(){document.body.classList.remove('hub');$('home').hidden=true;$('back').hidden=true;ui();fonts()}
-$('homeBtn').onclick=()=>{if(!document.body.classList.contains('hub')){$('home').hidden=false;home()}}
+function home(){hideManager();buildLibrary();$('fontMsg').textContent='';$('zh').value=d.zh||'Source Han Sans SC';$('en').value=d.en||'Frutiger';fonts();document.body.classList.add('hub');$('back').hidden=false;editLine(active()?.num||'')}
+function editor(){hideManager();if(tall(d))sel=0;document.body.classList.remove('hub');$('home').hidden=true;$('back').hidden=false;ui();fonts()}
+$('homeBtn').onclick=()=>{if(!$('overview').hidden||managing||!document.body.classList.contains('hub')){$('home').hidden=false;home()}}
 $('back').onclick=()=>{if(!dirty||saveLine())editor()}
 $('blank').onclick=()=>{if(!dirty||saveLine())load(3)}
 $('sign').onclick=()=>{let n=+$('genType').value||12;if(saveLine()){if(!active().list.length)return showError('请先添加至少一个车站。');load(n)}}
-$('current').onchange=e=>{let o=d.a[sel];if(o&&[1,9,10,11,12].includes(o.t))change(()=>{d.active=e.target.value;sync(o,active())});else{d.active=e.target.value;persist()}}
+$('current').onchange=e=>{let o=d.a[sel];if(o&&(linkTypes.includes(o.t)||o.wayfinding))change(()=>{d.active=e.target.value;sync(o,active())});else{d.active=e.target.value;persist()}}
 $('collapse').onclick=()=>$('work').classList.toggle('closed')
 $('empty').onclick=()=>load(3)
-for(let [id,items] of [['inbound',[4,5,16,2,9,10,11,12,17,18]],['outbound',[14,8,6,7,15]]])for(let i of items)button($(id),templates[i],()=>load(i)).className='tpl'
+for(let [id,items] of [['inbound',[21,22,4,5,2,20,9,10,11,12,17,18]],['outbound',[14,8,6,16,7,15]],['walls',[23,24,25,26]]])for(let i of items)button($(id),templates[i],()=>load(i)).className='tpl'
 for(let side of ['L','R']){
 let grip=$('drag'+side),k=side==='L'?'--lw':'--rw'
 function setWidth(v){$('work').style.setProperty(k,Math.round(Math.min(innerWidth*.36,Math.max(185,v)))+'px')}
@@ -810,14 +1803,15 @@ grip.onpointerdown=e=>{e.preventDefault();grip.setPointerCapture(e.pointerId);gr
 let checkCanvas=document.createElement('canvas').getContext('2d')
 function available(name,txt){return ['monospace','serif'].some(f=>{checkCanvas.font='64px '+f;let a=checkCanvas.measureText(txt).width;checkCanvas.font='64px "'+name+'",'+f;return a!==checkCanvas.measureText(txt).width})}
 function fonts(){
-let ch=[d.zh||'Source Han Sans SC',...(d.zh==='PingFang SC'?[]:['思源黑体']),'PingFang SC','Microsoft YaHei'].find(n=>available(n,'车站东口ABC'))||'系统回退'
-let en=[d.en||'Frutiger','Helvetica Neue','Arial'].find(n=>available(n,'01234MWag'))||'系统回退'
-$('actual').textContent='当前检测 · '+ch+' / '+en
+const guess=(list,str)=>list.find(n=>available(n,str))||'系统默认'
+ const ch=guess(hanStack(),'车站东口ABC'),en=guess(latinStack(),'01234MWag')
+ $('actual').textContent='中文首选 '+hanStack()[0]+' → 预计 '+ch+'\n英文首选 '+latinStack()[0]+' → 预计 '+en+'\n通过字宽估算。缺少字体时浏览器会按字符回退，保存设置不会安装字体。'
+ $('fontDemo').style.fontFamily=fontStack()
 }
 for(let k of ['zh','en'])$(k).onchange=()=>{$('fontMsg').textContent='尚未保存，当前字体保持不变。'}
 $('fontSave').onclick=()=>{
 preferences={zh:$('zh').value,en:$('en').value}
-Object.assign(d,preferences);fonts();draw()
+Object.assign(d,preferences);fonts();buildLibrary();draw()
 try{localStorage.setItem('tangren.fonts',JSON.stringify(preferences));$('fontMsg').textContent='已保存并应用到全部画布。'}
 catch{$('fontMsg').textContent='已应用到本工程。浏览器无法保存偏好，请保存工程。'}
 }
@@ -842,7 +1836,7 @@ let directional=kinds.some(n=>n!==17),err=!line?'请先添加线路。':!indexes
 if(!err)for(let n of kinds)for(let at of indexes)for(let dir of n===17?[-1]:dirs){
 let reverse=dir>=2,leftward=dir%2===1,tag=dir<0?'':(reverse?'逆行':'顺行')+(leftward?'向左':'向右')
 let label=[String(at+1).padStart(line.list.length===100?3:2,'0'),titleCN(line).slice(0,22),line.list[at][0].slice(0,26),templates[n],tag].filter(Boolean).join('_')
-let name=exportName('导视.png',label,$('bSuffix').value)
+let dim=n===17?1:n===12?3:Math.ceil(Math.max(300,54+line.list.length*20)/100);let name=exportName('导视_'+dim+'x1.png',label,$('bSuffix').value)
 items.push({n,at,reverse,leftward,folder:templates[n],name})
 }
 return {line,items,err,directional,count:indexes.length,res:+$('bRes').value}
@@ -876,7 +1870,7 @@ function paintBatch(target,p,item){
 let o=preset(item.n)[0]
 sync(o,p.line,item.at)
 o.reverse=item.reverse;o.leftward=item.leftward
-let w=item.n===12?3:item.n===17?1:5
+let w=item.n===12?3:item.n===17?1:3
 return renderSign({...d,a:[o],kind:item.n,w,h:100,r:p.res},target,target.getContext('2d'))
 }
 function makeZip(){
@@ -946,6 +1940,117 @@ for(let k of ['bForm','bFolder','bZip','bClose'])$(k).disabled=false
 }
 }
 $('bFolder').onclick=()=>runBatch(true);$('bZip').onclick=()=>runBatch(false)
+// Station overview uses the same renderers as the editor and PNG output.
+const stages=['站台','楼梯与通道','闸内站厅','改札','闸外与出入口']
+const stageKinds=[[18,19,26,13,10,11,12,17],[9,20],[2],[5],[4,21,22],[14,23,25],[8],[24],[6,16],[7,15]]
+function boardPages(){return [...d.saved,d].filter(p=>p.a.length).sort((a,b)=>a.uid-b.uid)}
+function atStation(p){
+ const f=d.folders.find(v=>v.id===placement(p).id)
+ return f?.type==='station'?f.key:d.flowSlots?.[p.uid]?.station||pageContext(p).station||''
+}
+function boardSlot(p){
+ const saved=d.flowSlots?.[p.uid]?.slot
+ if(Number.isInteger(saved)&&saved>=0&&saved<10)return saved
+ let k=stageKinds.findIndex(a=>a.includes(p.kind))
+ if(k<0)k=p.a.some(o=>[11,12].includes(o.t))?0:2
+ return k
+}
+function setSlot(p,patch){
+ d.flowSlots??={};d.flowSlots[p.uid]={...d.flowSlots[p.uid],...patch}
+ if(p===d)d.keep=true
+ historyList=[];future=[];persist()
+}
+function bindStation(p,station){
+ const f=d.folders.find(v=>v.id===placement(p).id)
+ if(f?.type==='station'&&f.key!==station)d.folderPins[p.uid]=d.folders.find(v=>v.type==='station'&&v.key===station)?.id||''
+ setSlot(p,{station})
+}
+function overview(){
+ if(dirty&&!saveLine())return
+ if(d.a.length)d.keep=true
+ hideManager();initPages();organize();$('home').hidden=true;document.body.classList.add('hub');$('back').hidden=false;$('overview').hidden=false
+ const pick=$('ovStation'),old=pick.value
+ const stations=[...new Set([...d.network.flatMap(l=>l.list.map(a=>a[0])),...d.folders.filter(f=>f.type==='station').map(f=>f.key),...boardPages().map(atStation)].filter(Boolean))]
+ pick.replaceChildren();options(pick,[...stations.map(n=>[n,n]),['','未关联车站']])
+ pick.value=[atStation(d),old,active()?.list[active()?.at]?.[0],stations[0]].find(n=>stations.includes(n))||''
+ persist();showJourney()
+}
+function showJourney(){
+ const station=$('ovStation').value,container=$('journey'),link=$('ovAdd'),pages=boardPages(),here=pages.filter(p=>atStation(p)===station)
+ container.replaceChildren();link.replaceChildren()
+ options(link,[['','选择其他画布…'],...pages.filter(p=>!here.includes(p)).map(p=>[p.uid,(atStation(p)||'未关联')+' · '+p.label])])
+ $('ovAssign').disabled=!station;$('ovZip').disabled=!here.length||exporting
+ $('ovCount').textContent=(station||'未关联车站')+' · '+here.length+' 张导视　点击预览打开画布'
+ $('ovInfo').textContent=''
+ const cells=[]
+ stages.forEach((name,i)=>{
+  const band=document.createElement('div'),title=document.createElement('h3'),row=document.createElement('div')
+  band.className='ovBand';title.textContent=name;row.className='flow'
+  for(const slot of [i,i+5]){const cell=document.createElement('div');cell.className='routeCell';cells[slot]=cell;row.append(cell)}
+  band.append(title,row);container.append(band)
+ })
+ for(const p of here){
+  const card=document.createElement('div'),preview=document.createElement('canvas'),name=document.createElement('input'),folder=document.createElement('select'),slot=document.createElement('select')
+  card.className='signCard'+(tall(p)?' vertical':'')
+  renderSign({...d,...p,r:128},preview,preview.getContext('2d'))
+  preview.title='打开 '+p.label;preview.onclick=()=>p===d?editor():choosePage(p.uid)
+  name.value=p.label;name.maxLength=60;name.setAttribute('aria-label','导视名称')
+  name.onchange=()=>{p.label=name.value.trim()||p.label;name.value=p.label;preview.title='打开 '+p.label;setSlot(p,{})}
+  folder.setAttribute('aria-label','项目文件夹');slot.setAttribute('aria-label','动线位置')
+  options(folder,[['','未归类'],...d.folders.map(f=>[f.id,f.name])]);folder.value=placement(p).id
+  folder.onchange=()=>{
+   const prev=atStation(p),f=d.folders.find(v=>v.id===folder.value)
+   d.folderPins[p.uid]=folder.value;setSlot(p,{station:f?.type==='station'?f.key:prev});showJourney()
+  }
+  options(slot,Array.from({length:10},(_,i)=>[i,(i<5?'↑ 乘车 · ':'↓ 降车 · ')+stages[i%5]]))
+  slot.value=boardSlot(p);slot.onchange=()=>{setSlot(p,{slot:+slot.value});showJourney()}
+  card.append(preview,name,folder,slot);cells[boardSlot(p)].append(card)
+ }
+}
+$('overviewBtn').onclick=overview;$('ovStation').onchange=showJourney
+$('ovAssign').onclick=()=>{
+ const p=boardPages().find(p=>p.uid===+$('ovAdd').value),station=$('ovStation').value
+ if(!p||!station)return
+ if(atStation(p)&&!confirm('将「'+p.label+'」从 '+atStation(p)+' 调整到 '+station+'？'))return
+ bindStation(p,station);showJourney()
+}
+$('ovZip').onclick=async()=>{
+ const station=$('ovStation').value,pages=boardPages().filter(p=>atStation(p)===station)
+ if(!pages.length||exporting)return
+ const out=$('ovInfo'),canvas=document.createElement('canvas'),zip=makeZip()
+ exporting=true;$('ovZip').disabled=true
+ try{
+  if(document.fonts)await document.fonts.ready
+  let i=0
+  for(const p of pages){
+   out.textContent='正在导出 '+(++i)+' / '+pages.length
+   if(p.a.some(o=>o.t===14&&!iconImgs[o.icon]?.naturalWidth))throw Error('设施图标尚未加载')
+   const model={...d,...p}
+   renderSign(model,canvas,canvas.getContext('2d'))
+   const dims=canvas.width/model.r+'x'+canvas.height/model.r
+   const name=exportName('导视_'+dims+'.png',String(i).padStart(3,'0')+'_'+p.label,exitNote(p))
+   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
+   if(!blob)throw Error('无法生成 '+p.label)
+   zip.add((boardSlot(p)<5?'乘车':'降车')+'/'+name,new Uint8Array(await blob.arrayBuffer()))
+  }
+  download(zip.finish(),'zip',(station||'未关联').replace(/[\\/:*?"<>|]/g,'-')+'_'+stamp()+'.zip')
+  out.textContent='已生成 '+i+' 张 PNG，已发起 ZIP 下载。'
+ }catch(e){out.textContent='导出失败 · '+e.message}
+ finally{canvas.width=1;exporting=false;$('ovZip').disabled=false}
+}
+$('resetAll').onclick=()=>$('resetBox').showModal()
+$('noReset').onclick=()=>$('resetBox').close()
+$('backup').onclick=()=>{$('resetBox').close();$('save').onclick()}
+$('yesReset').onclick=()=>{
+ $('resetBox').close()
+ for(const k of [key,themeKey,'tangren.fonts','tr--lw','tr--rw'])try{localStorage.removeItem(k)}catch{}
+ preferences={};themeMode='system';applyTheme();historyList=[];future=[];zoom=1;city='重庆轨道交通';$('cityPick').value=city
+ $('work').style.setProperty('--lw','232px');$('work').style.setProperty('--rw','258px');$('work').classList.remove('closed')
+ $('art').style.width='100%';$('grid').checked=true
+ adopt({version:4,h:70,r:128,w:0,a:[],colors:{},network:[],active:''})
+ $('journey').replaceChildren();$('ovStation').replaceChildren();$('ovAdd').replaceChildren()
+ $('thumb').width=1;ui();home();persist()
+}
 window.onbeforeunload=e=>{if(exporting||dirty){e.preventDefault();e.returnValue=true}}
 try{let v=JSON.parse(localStorage.getItem(key));if(v?.version===4&&Array.isArray(v.network))adopt(v)}catch{}
 Object.assign(d,preferences);if(!d.network.length)d.active=''

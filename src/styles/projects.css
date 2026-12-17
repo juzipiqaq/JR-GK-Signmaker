@@ -1,0 +1,36 @@
+#projects{--folderAccent:var(--ui-accent,#145ac0);--folderTint:var(--ui-accent-bg,#eaf2ff);--folderMuted:var(--ui-muted,#58677e)}
+.projectTitle,.folderHead,.folderActions{display:flex;align-items:center;gap:5px}
+.projectTitle{justify-content:space-between;margin-bottom:5px}
+.projectTitle h3{margin:0}
+#newFolder{width:auto;padding:5px 7px;font-size:12px;color:var(--folderAccent)}
+#folderTree{max-height:clamp(142px,28vh,340px);overflow:auto;overscroll-behavior:contain}
+#projects label{margin:8px 0 4px}
+#projects select{font-size:12px;padding:7px}
+#folderTree button{margin:0;border:0;background:transparent;display:flex;align-items:center;gap:6px;padding:7px 5px;font-size:12px;line-height:1.5;min-width:0}
+#folderTree button:hover,#folderTree button[aria-current=true]{background:var(--folderTint);color:var(--folderAccent)}
+#folderTree button:focus-visible{outline-offset:-2px}
+#folderTree button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+#folderTree small{font-size:10px;white-space:nowrap;color:var(--folderMuted)}
+#folderTree .folderToggle{font-weight:600;flex:1}
+.folderToggle:before{content:'▸';color:var(--folderMuted)}
+.folderToggle[aria-expanded=true]:before{content:'▾'}
+.folderToggle span:before{content:'';display:inline-block;width:14px;height:11px;background:var(--folderAccent);margin-right:6px;vertical-align:-1px;clip-path:polygon(0 0,40% 0,53% 20%,100% 20%,100% 100%,0 100%);border-radius:2px}
+#folderTree .editFolder{width:24px;justify-content:center}
+#folderTree .projectItem{cursor:grab;padding-left:17px}
+.projectItem:before{content:'⠿';font-size:14px;color:var(--folderMuted)}
+.projectItem.dragging{opacity:.45}
+.folderHead.dropHere{outline:2px solid var(--folderAccent);outline-offset:-2px;border-radius:7px;background:var(--folderTint)}
+#folderDlg{border:1px solid var(--ui-border,#dbe1eb);width:min(390px,92vw);border-radius:15px;padding:24px;color:var(--ui-text,#17263a);background:var(--ui-surface,#fff);box-shadow:0 16px 65px #0003}
+#folderDlg::backdrop{background:#0c152455}
+#folderDlg h2{font-size:17px;margin:0 0 18px}
+#folderDlg select,#folderDlg input{width:100%}
+#folderHint,#folderError{font-size:12px;line-height:1.6}
+#folderError,#folderDlg #deleteFolder{color:#bb2632}
+html[data-theme=dark] :is(#folderError,#folderDlg #deleteFolder){color:#ff939b}
+.folderActions{margin-top:18px;gap:8px}
+#library button canvas{flex:none;display:block;width:48px;height:32px;object-fit:contain;border-radius:3px;pointer-events:none}
+#library button{gap:8px;line-height:1.4}
+#fields select,#fields input{width:100%;min-width:0}
+#fields select+select{margin-top:6px}
+#left button.tpl{overflow-wrap:anywhere}
+#fields .subhead{margin-top:15px;padding-top:12px;border-top:1px solid var(--ui-border,#dfe4ea)}

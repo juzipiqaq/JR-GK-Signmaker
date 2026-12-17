@@ -1,0 +1,78 @@
+{
+function paint(model=d){let cc=cv.getContext('2d'),texts=[],rects=[],arcs=[];cc.fillText=(...v)=>texts.push([cc.fillStyle,...v]);cc.fillRect=(...v)=>rects.push([cc.fillStyle,...v]);cc.arc=(...v)=>arcs.push(v);return {...renderSign(model,cv,cc),texts,rects,arcs}}
+function setF(label,v){let b=$('fields').children.find(b=>b['aria-label']===label);if(!b)throw Error(label);b.value=v;b.oninput();b.onchange?.()}
+adopt(clone(oldProject))
+for(let k=2;k<=21;k++){
+ load(k);for(let i=0;i<d.a.length;i++){sel=i;ui()}
+ let v=paint();if(!v.layout.every(x=>x.start>=-1e-6&&x.end<=1.00001)||v.texts.some(a=>a[1]===undefined||!Number.isFinite(a[2]+a[3])||a[4]<=0))throw Error('layout '+k+JSON.stringify(v.texts))
+ if([2,9,10,11,20,21].includes(k))print(k+' '+v.lines+' '+d.h)
+}
+assert(paint().arcs.length===4&&paint().lines===3&&d.h===100,'station badges')
+setF('标牌底色','gray');setF('出入口形式','text');setF('出入口名称','南门')
+assert(paint().texts.some(t=>t[1]==='南门')&&paint().rects.some(r=>r[0]===fills.gray),'dark text exit')
+for(const [k,i] of [[8,3],[11,0],[15,1],[20,0]]){
+ load(k);sel=i;ui();setF('方向预设','s:甲');assert(d.a[i].cn==='甲 方向','preset '+k)
+ setF('方向文字','手写');setF('方向英文','Manual');sync(d.a[i],find('2'));adopt(JSON.parse(JSON.stringify(d)));sel=i;ui();setF('方向预设','last');setF('方向预设','custom');assert(d.a[i].cn==='手写'&&d.a[i].en==='Manual','manual '+k)
+}
+load(2);assert(d.a[3].num==='2'&&d.a[1].num==='1'&&paint().lines===7,'multi')
+const m=paint({...d,a:[A(),A()],w:7,h:70,packing:'edges'})
+assert(m.layout[0].start===0&&m.layout[1].end===1,'edges')
+iconImgs[0].naturalWidth=400;paint({...d,a:[{t:14,icon:0,bg:'gray'}]});assert(whiteIcons.has(iconImgs[0]),'mask')
+d.saved=[1,3].map(i=>({label:templates[2]+' '+i}));assert(nextLabel(2)===templates[2]+' 2','reuse')
+}
+{
+adopt(clone(oldProject));load(22)
+let cc=cv.getContext('2d'),labels=[];cc.fillText=(v,...args)=>labels.push(v)
+let out=renderSign(d,cv,cc)
+assert(out.lines===3&&out.H===Math.round(.7*d.r)&&!labels.includes('1号线')&&labels.includes('B5')&&labels.includes('甲'),'compact contents')
+$('searchPages').value='乙';$('searchPages').oninput();assert($('folderTree').children.length===1,'filter')
+$('locate').onclick();assert($('searchPages').value==='','locate')
+load(10);let pos=[];cc.fillText=(t,x,y)=>pos.push([t,y,cc.font]);renderSign(d,cv,cc)
+assert(pos[1][1]===pos[3][1]&&pos[1][2]===pos[3][2]&&pos[2][1]===pos[4][1]&&pos[2][2]===pos[4][2],'consistent bilingual baselines')
+}
+{
+if(typeof globalThis.TextEncoder==='undefined')globalThis.TextEncoder=class{encode(s){return unescape(encodeURIComponent(s))}}
+adopt(clone(oldProject));openManager();assert(managing&&$('pages').children.length===1,'manager grouping');choosePage(2);assert(managing&&$('thumb').height===128,'manager preview');$('editCanvas').onclick();assert(!managing,'open canvas')
+for(const [n,x,y] of [[18,3,1],[23,1,3],[24,2,3],[25,1,3],[26,1,3]]){
+ load(n);assert(cv.width===x*d.r&&cv.height===y*d.r,'dimensions '+n+' '+cv.width+'x'+cv.height)
+ d.keep=true;adopt(JSON.parse(JSON.stringify(d)));sel=0;ui()
+ if(n===24){
+  d.a[0].groups[0].code='A4';assert(exportName(filename('png'),'test.png',exitNote())==='test_A4_2x3.png','filename')
+  d.a[0].groups[0].details='a|b\n'.repeat(26);draw();assert(cv.height>5*d.r,'auto wall height')
+ }
+}
+load(21);assert(exitNote()==='B5'&&exportName(filename('png'),'',exitNote()).endsWith('_B5_3x1.png'),'board note')
+d.network[0].list=Array.from({length:35},(_,i)=>['站'+i,'Station '+i,''+i]);d.active='1';load(18);assert(cv.width>3*d.r,'long route');load(26);assert(cv.height>3*d.r,'tall route')
+}
+{
+adopt(clone(oldProject));load(24);d.a[0].groups[0].code='C2';d.keep=true;let u=d.uid;load(26);d.keep=true
+openManager();choosePage(u);assert(managing&&$('thumb').width===256&&$('thumb').height===384,'wall thumb')
+adopt(JSON.parse(JSON.stringify(d)));editor()
+assert(cv.height===3*d.r&&exitNote()==='C2'&&sel===0,'wall roundtrip')
+load(4);d.a[0].cn='B12号入口';assert(exitNote()==='B12','entrance number')
+}
+{
+adopt(clone(oldProject));d.network[0].list.push(['丙','C','6','pending'])
+assert(endStop(active(),'last')[0]==='乙','open terminus')
+load(11);assert(d.a[0].cn==='乙 方向','direction fallback')
+for(let k of [18,26,25,23,24]){
+ load(k);d.keep=true;const log=[],c=cv.getContext('2d');c.fillText=(v,...args)=>log.push(v)
+ const result=renderSign(d,cv,c)
+ if([18,26].includes(k))assert(log.includes('丙（未完工）'),'pending '+k)
+ if(k===25)assert(log.includes('乙 方向'),'wall terminus')
+}
+overview();assert($('journey').children.length===5&&$('ovStation').value==='甲','overview station')
+const target=d.saved[0];setSlot(target,{slot:8});assert(boardSlot(target)===8,'position')
+openManager();checks.add(d.uid);checks.add(d.saved[0].uid);const n=d.saved.length;$('delMany').onclick();assert(d.saved.length===n-2,'remove selected')
+$('resetAll').onclick();$('noReset').onclick();assert(d.network.length===2,'cancel reset')
+$('yesReset').onclick();assert(!d.network.length&&!d.saved.length&&!d.a.length,'reset')
+}
+{
+adopt(clone(oldProject));load(18);d.keep=true;load(25);overview()
+globalThis.TextEncoder=class{encode(s){return Uint8Array.from(unescape(encodeURIComponent(s)),x=>x.charCodeAt(0))}}
+globalThis.Blob=class{constructor(parts){this.parts=parts}}
+Element.prototype.toBlob=function(cb){cb({arrayBuffer:async()=>new Uint8Array([137,80,78,71])})}
+let packed=false
+download=(b,ext,name)=>{packed=ext==='zip'&&name.endsWith('.zip')&&b.parts.at(-1)[8]===3}
+$('ovZip').onclick().then(()=>assert(packed,'3 entries in ZIP '+$('ovInfo').textContent))
+}

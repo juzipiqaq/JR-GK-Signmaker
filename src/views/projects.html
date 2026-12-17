@@ -1,0 +1,8 @@
+<div id=manager hidden><div id=desk><div class=row><h1 class=grow>项目管理</h1><button id=addCanvas>＋ 新建空白导视</button></div>
+<div id=columns><div id=projects>
+<div class=projectTitle><h3>项目文件夹</h3><button id=newFolder aria-label="新建项目文件夹" title="新建项目文件夹">＋ 新建</button></div>
+<input id=searchPages type=search placeholder="搜索文件夹或画布" aria-label="搜索文件夹或画布">
+<div class="row treeTools"><small id=matchCount class=grow></small><button id=delMany disabled>删除所选</button><button id=foldAll>折叠</button><button id=locate>定位</button></div>
+<div id=folderTree aria-label="项目列表"></div>
+</div><div id=inspector><h2>画布详情</h2><canvas id=thumb></canvas><p id=meta></p><label for=pageFolder>移动当前画布至</label><select id=pageFolder></select>
+<label>导视名称</label><input id=pageName maxlength=60 placeholder="输入导视名称"><button id=keepPage>保留当前预览</button><button id=removePage>删除当前导视</button><button class=primary id=editCanvas>打开画布 →</button><p>选择画布即可重命名或更换文件夹。也可直接拖到左侧文件夹。</p></div></div></div></div>

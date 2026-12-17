@@ -1,0 +1,8 @@
+<dialog id=folderDlg aria-labelledby=folderHeading><form id=folderForm>
+<h2 id=folderHeading>新建项目文件夹</h2>
+<label for=folderType>归类方式</label><select id=folderType><option value=line>按线路</option><option value=station>按车站</option><option value=custom>自定义</option></select>
+<div id=keyField><label for=folderKey id=folderKeyLabel>匹配线路</label><select id=folderKey></select></div>
+<label for=folderName>文件夹名称</label><input id=folderName maxlength=60 autocomplete=off>
+<p id=folderHint></p><div role=alert id=folderError></div>
+<div class=folderActions><button type=button id=deleteFolder>删除文件夹</button><span class=grow></span><button type=button id=cancelFolder>取消</button><button class=primary id=folderSubmit>保存</button></div>
+</form></dialog>

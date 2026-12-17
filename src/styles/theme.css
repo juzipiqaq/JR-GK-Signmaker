@@ -1,0 +1,41 @@
+html[data-theme=dark] header{border-bottom-color:var(--ui-border)}
+html[data-theme=dark] small,html[data-theme=dark] p,html[data-theme=dark] label,html[data-theme=dark] summary{color:var(--ui-muted)}
+html[data-theme=dark] button,html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background:var(--ui-input);border-color:var(--ui-border);color:var(--ui-text)}
+html[data-theme=dark] input::placeholder,html[data-theme=dark] textarea::placeholder{color:var(--ui-dim);opacity:1}
+html[data-theme=dark] button:hover:not(:disabled),html[data-theme=dark] .selected{background:var(--ui-accent-bg);border-color:#6198e9;color:#d6e8ff}
+html[data-theme=dark] .primary{background:#2766cc;color:white;border-color:#2766cc}
+html[data-theme=dark] .primary:hover:not(:disabled){background:#387ce9;color:white;border-color:#387ce9}
+html[data-theme=dark] :is(button,input,select,textarea,summary):focus-visible{outline:2px solid #8dbdff;outline-offset:2px}
+html[data-theme=dark] hr{border-top-color:var(--ui-separator)}
+html[data-theme=dark] a,html[data-theme=dark] #tip,html[data-theme=dark] #status,html[data-theme=dark] #fontMsg{color:var(--ui-accent)}
+html[data-theme=dark] footer,html[data-theme=dark] #top,html[data-theme=dark] #note,html[data-theme=dark] #hexRead,html[data-theme=dark] .columns{color:var(--ui-muted)}
+html[data-theme=dark] #note.overflow-warning,html[data-theme=dark] #home .error{color:#ff939b}
+html[data-theme=dark] #deleteLine{color:#ff939b!important}
+html[data-theme=dark] #home{background:var(--ui-bg)}
+html[data-theme=dark] .panel{background:var(--ui-surface);border-color:var(--ui-border)}
+html[data-theme=dark] .generate,html[data-theme=dark] #home #palette{background:#151d28}
+html[data-theme=dark] #changes{background:var(--ui-surface);border-color:var(--ui-border)}
+html[data-theme=dark] #changes summary{color:var(--ui-text)}
+html[data-theme=dark] #changes time,html[data-theme=dark] #changes .headline{color:var(--ui-muted)}
+html[data-theme=dark] #changes ul{color:var(--ui-muted);border-top-color:var(--ui-separator)}
+html[data-theme=dark] #changes details+details{border-top-color:var(--ui-separator)}
+html[data-theme=dark] #appVersion,html[data-theme=dark] .releaseBadge{color:#b4d2ff;background:var(--ui-accent-bg)}
+html[data-theme=dark] #left summary{border-color:var(--ui-border);color:var(--ui-text)}
+html[data-theme=dark] #left summary:hover,html[data-theme=dark] #left #empty,html[data-theme=dark] #left .tpl:hover{background:var(--ui-accent-bg);color:var(--ui-accent)}
+html[data-theme=dark] #left .tpl{background:var(--ui-raised)}
+html[data-theme=dark] #rows .handle,html[data-theme=dark] #lineList .handle{color:var(--ui-dim);background:transparent;border:0}
+html[data-theme=dark] #rows .handle:hover,html[data-theme=dark] #lineList .handle:hover{background:var(--ui-accent-bg);color:var(--ui-accent)}
+html[data-theme=dark] .rowGhost{background:var(--ui-raised);border-color:#6198e9;box-shadow:0 6px 22px #0009;color:var(--ui-text)}
+html[data-theme=dark] .rowGhost strong{color:var(--ui-accent)}
+html[data-theme=dark] section{background:radial-gradient(#364353 .8px,transparent 1px) 0 0/16px 16px,#151b24}
+html[data-theme=dark] #sheet{background:repeating-conic-gradient(#35404e 0 25%,#252d39 0 50%) 0 0/16px 16px;outline-color:#4c5a6c;box-shadow:0 4px 20px #0005}
+html[data-theme=dark] .split:after{background:#65758b}
+html[data-theme=dark] #facilities img{background:#f2f5f8;border-radius:3px;padding:2px}
+html[data-theme=dark] .sw button{border-color:#303b4a;box-shadow:0 0 0 1px #5c6a7b}
+html[data-theme=dark] #batchDlg,html[data-theme=dark] #exportDialog{background:var(--ui-surface);color:var(--ui-text);box-shadow:0 24px 85px #0008}
+html[data-theme=dark] #batchDlg::backdrop,html[data-theme=dark] #exportDialog::backdrop{background:#0009}
+html[data-theme=dark] #exportDialog output{background:var(--ui-raised);color:var(--ui-text)}
+html[data-theme=dark] #batchDlg .row label,html[data-theme=dark] #bStations label{color:var(--ui-text)}
+html[data-theme=dark] #batchDlg .types label,html[data-theme=dark] #bStations{border-color:var(--ui-border)}
+html[data-theme=dark] #batchDlg .types label:has(:checked),html[data-theme=dark] #bStations label:hover{background:var(--ui-accent-bg);border-color:#6198e9}
+html[data-theme=dark] progress{accent-color:#75afff}

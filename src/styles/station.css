@@ -1,0 +1,55 @@
+#fields textarea{min-height:110px}
+#manager #folderTree{max-height:none;height:auto;min-height:0;overflow:visible;resize:none}
+#folderTree .folderHead{position:static}
+#inspector{position:sticky;top:12px;align-self:start}
+#home #blank,#manager #addCanvas,#home #resetAll{width:auto;flex:0 0 auto;padding:8px 12px;white-space:nowrap}
+#actual{white-space:pre-line;line-height:1.6}
+#fontDemo{font-size:19px;line-height:1.4;padding:12px 0}
+#rows>div,.columns{grid-template-columns:25px 24px minmax(65px,1fr) minmax(75px,1.35fr) 57px 43px 26px}
+#home #rows input[type=checkbox],#folderTree input[type=checkbox]{width:16px;justify-self:center;accent-color:#1376e5}
+#rows>div:has(input:checked) input:not([type=checkbox]){color:#858d99}
+.libraryHeading{grid-column:1/-1;font-size:12px;color:var(--ui-muted,#53657c);margin:8px 0 2px}
+#resetAll,#yesReset,#delMany{color:#c03438}
+#resetBox{max-width:430px;border:none;padding:22px;border-radius:14px;background:var(--ui-surface,#fff);color:var(--ui-text,#24334a)}
+#resetBox::backdrop{background:#10243b66}
+#overview{position:fixed;inset:64px 0 0;overflow:auto;z-index:9;background:var(--ui-bg,#f1f4f8);padding:16px 4vw 56px}
+.ovWrap{max-width:1200px;margin:auto}
+#overview select{max-width:240px}
+#ovInfo{position:sticky;bottom:0;background:var(--ui-surface,#fff)}
+.train{width:58%;height:32px;margin:18px auto 10px;border:2px solid #8593a3;border-radius:10px;background:repeating-linear-gradient(90deg,#94a3b6 0 22px,transparent 22px 30px,#94a3b6 30px 52px,transparent 52px 82px) center/auto 12px no-repeat}
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:22px;text-align:center}
+.title{color:var(--ui-accent,#135eaa);font-size:16px}
+.ovBand{padding:12px;margin-top:12px;background:var(--ui-surface,#fff);border-radius:14px}
+.ovBand h3{text-align:center;margin:0;font-size:13px;color:var(--ui-muted,#596879)}
+.routeCell{padding:15px 8px;background:linear-gradient(#8ea1bd,#8ea1bd) center/2px 100% no-repeat;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.routeCell:empty:after{content:'暂无导视';background:var(--ui-surface,#fff);color:var(--ui-muted,#8090a2);padding:6px}
+.signCard{flex:1 1 205px;min-width:0;max-width:480px;background:var(--ui-bg,#f3f6fa);border:1px solid var(--ui-border,#dce4ed);border-radius:10px;padding:10px}
+.signCard canvas{object-fit:contain;height:98px;cursor:pointer;margin-bottom:8px}
+.signCard.vertical canvas{height:180px}
+.signCard input{width:100%;margin-bottom:5px}
+.signCard select{width:48%;font-size:12px;padding:6px 2px}
+#overview .signCard select+select{margin-left:3%}
+#manager .projectItem:has(input:checked){box-shadow:inset 0 0 0 1px var(--folderAccent);background:var(--folderTint)}
+header{gap:5px}
+header #tip:empty{display:none}
+@media(max-width:1140px){header{gap:3px;padding:0 7px}
+header button,header select{font-size:12px;padding:6px 4px}
+header #tip{display:none}
+header #current{max-width:85px}
+}
+header button{white-space:nowrap;padding:7px 9px}
+header #current{min-width:55px}
+#fontPanel{margin-top:18px}
+#home .panel>.row>h2{margin:0}
+#home .panel>.row:first-child{margin-bottom:14px}
+#fontPanel .fontFields{display:grid;grid-template-columns:1fr 1fr 1.15fr;align-items:center;gap:20px}
+#fontPanel .fontFields label{display:block;margin:0 0 7px}
+#fontPanel #fontDemo{padding:9px 16px;background:var(--ui-bg,#f3f6fa);border-radius:9px}
+#fontPanel #actual{display:block;margin-top:12px;line-height:1.65}
+#fontPanel p{margin:8px 0 0}
+#home .generate .row,#overview .row,#manager .treeTools{flex-wrap:wrap}
+#home .row>button,#overview .row>button,#manager .row>button{width:auto;flex:none;padding:8px 12px}
+#home #lineList button:not(.handle){min-width:0;white-space:normal;overflow-wrap:anywhere}
+#manager .treeTools>button{padding:5px 8px}
+#home .generate select{width:auto;min-width:115px}
+#left #empty{width:auto;display:block;margin:0 auto 14px;padding:8px 14px}

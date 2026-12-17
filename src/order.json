@@ -1,0 +1,51 @@
+{
+  "styles": [
+    "base",
+    "theme",
+    "projects",
+    "editor",
+    "station"
+  ],
+  "views": [
+    "header",
+    "home",
+    "folders",
+    "overview",
+    "projects",
+    "editor"
+  ],
+  "js": [
+    "core",
+    "releases",
+    "appearance",
+    "components",
+    "palette",
+    "presets",
+    "network",
+    "icons",
+    "facilities",
+    "templates",
+    "folders",
+    "organize",
+    "projects",
+    "canvas",
+    "metrics",
+    "route",
+    "walls",
+    "render",
+    "stage",
+    "library",
+    "inspector",
+    "selection",
+    "export",
+    "lines",
+    "stations",
+    "navigation",
+    "fonts",
+    "batch",
+    "archive",
+    "overview",
+    "reset",
+    "startup"
+  ]
+}
