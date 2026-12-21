@@ -1,0 +1,364 @@
+#structure,
+#manual111 {
+  --surface: var(--ui-surface, #fff);
+  --edge: var(--ui-border, #dfe4ec);
+  --muted: var(--ui-muted, #607086);
+  --soft: var(--ui-bg, #f3f6fa);
+  --ink: var(--ui-text, #172337);
+  --accent: var(--ui-accent, #155dc2);
+  --pale: var(--ui-accent-bg, #e8f1ff);
+  color: var(--ink);
+  font-size: 14px;
+}
+#manual111 {
+  border: 1px solid var(--edge);
+  border-radius: 22px;
+  background: var(--surface);
+  width: min(652px, 94vw);
+  max-height: 86vh;
+  padding: 0;
+  box-shadow:
+    0 28px 100px #0b1e4133,
+    0 4px 18px #0b1e4114;
+  overflow: hidden;
+}
+#manual111[open] {
+  display: flex;
+  flex-direction: column;
+}
+#manual111::backdrop {
+  background: rgba(21, 35, 58, 0.32);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.guideTop,
+.yardTop,
+.yardCommands,
+.yardTitle,
+.shortcut112,
+#guideTabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.guideTop {
+  padding: 22px 26px 15px;
+  justify-content: space-between;
+  font-size: 21px;
+}
+#closeManual {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1;
+  border: 0;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--muted);
+  padding: 0;
+}
+#manual111 button:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+#manual111 button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+#guideTabs {
+  margin: 0 25px 4px;
+  background: var(--soft);
+  padding: 4px;
+  gap: 3px;
+  border-radius: 11px;
+  flex-wrap: wrap;
+}
+#guideTabs button {
+  flex: 1;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font-weight: 500;
+  padding: 8px 5px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+#guideTabs button[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 650;
+  box-shadow: 0 1px 5px #0b1e411a;
+}
+#guidePage {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 8px 28px 21px;
+  scrollbar-width: thin;
+}
+#manual111 p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin: 5px 0 0;
+}
+.step112 {
+  position: relative;
+  padding: 17px 0 17px 45px;
+}
+.step112:before {
+  content: attr(data-step);
+  position: absolute;
+  left: 0;
+  top: 16px;
+  font: 600 12px/30px system-ui;
+  text-align: center;
+  color: var(--accent);
+  width: 30px;
+  border-radius: 10px;
+  background: var(--pale);
+}
+.step112 + .step112,
+.shortcut112 + .shortcut112 {
+  border-top: 1px solid var(--edge);
+}
+.step112 strong {
+  font-size: 15px;
+}
+.shortcut112 {
+  padding: 9px 0;
+}
+.shortcut112 strong {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+}
+.shortcut112 kbd {
+  padding: 3px 8px;
+  background: var(--soft);
+  border-radius: 6px;
+  border: 1px solid var(--edge);
+  box-shadow: 0 1px var(--edge);
+  font: 500 12px/18px system-ui;
+}
+#structure {
+  padding: 0 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: auto;
+  background: var(--soft);
+}
+.yardTop {
+  padding: 14px 0 0;
+  flex-wrap: wrap;
+}
+.yardTop strong {
+  font-size: 18px;
+  margin-right: 10px;
+}
+#structure select,
+#structure input,
+#structure button {
+  min-width: 0;
+  font-size: 13px;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+#structure select {
+  padding-right: 20px;
+}
+#stationId {
+  max-width: 26vw;
+}
+#yardPick {
+  max-width: 14vw;
+}
+.yardDesk {
+  display: grid;
+  grid-template-columns: clamp(190px, 18vw, 270px) minmax(380px, 1fr) clamp(224px, 21vw, 310px);
+  gap: 12px;
+  min-height: 0;
+  flex: 1;
+}
+.yardSide,
+.yardBoard {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  overflow: auto;
+  min-width: 0;
+}
+.yardSide {
+  padding: 16px;
+}
+.yardSide label,
+.yardSide small,
+#yardStatus {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.yardSide label {
+  margin-top: 13px;
+  margin-bottom: 5px;
+}
+.yardSide select,
+.yardSide input,
+.yardSide button {
+  width: 100%;
+}
+.yardSide button,
+.yardSide small {
+  margin-top: 6px;
+}
+.yardSide .toolrow button {
+  flex: 1;
+  white-space: nowrap;
+}
+#structure .danger112 {
+  color: #d04d49;
+  background: transparent;
+  border: 1px solid var(--edge);
+}
+.yardTitle {
+  font-size: 15px;
+  font-weight: 650;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--edge);
+}
+#yardInfo {
+  padding-bottom: 23px;
+}
+#stationMeta summary {
+  list-style: revert;
+  padding: 4px 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+#layerList > small {
+  margin: 16px 0 4px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+}
+#structure #layerList button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  text-align: left;
+  margin: 3px 0;
+  padding: 10px 7px;
+  border: 1px solid transparent;
+  background: none;
+}
+#layerList strong {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  flex: 1;
+}
+#layerList i {
+  height: 18px;
+  width: 5px;
+  border-radius: 4px;
+}
+#layerList button small {
+  margin: 0;
+  font-size: 11px;
+}
+#structure #layerList button:hover {
+  background: var(--soft);
+}
+#structure #layerList button[aria-pressed='true'] {
+  background: var(--pale);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.yardBoard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.yardCommands {
+  padding: 12px;
+  flex-wrap: wrap;
+}
+#structure #addDeck,
+#structure #addRail {
+  background: var(--pale);
+  color: var(--accent);
+  border: 0;
+  font-weight: 600;
+}
+#floorView {
+  width: auto;
+  margin-left: auto;
+}
+.yardPaper {
+  flex: 1;
+  overflow: auto;
+  background: var(--soft);
+  border-block: 1px solid var(--edge);
+}
+#plan {
+  outline: none;
+  cursor: default;
+  background: radial-gradient(#8195b64d 1px, transparent 1px) 0 0/15px 15px;
+}
+#plan:active {
+  cursor: grabbing;
+}
+#yardStatus {
+  padding: 10px 14px;
+}
+#layerFields h3 {
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: var(--accent);
+}
+@media (max-width: 1080px) {
+  #structure {
+    padding: 0 8px 8px;
+  }
+  .yardDesk {
+    gap: 7px;
+  }
+  .yardSide {
+    padding: 10px;
+  }
+  #structure .yardTop button {
+    padding: 7px;
+  }
+}
+
+#layerList i {
+  padding: 0;
+  margin: 0;
+  flex: none;
+}
+#manual111 .guideTop,
+#guideTabs {
+  flex-shrink: 0;
+}
+#manual111 #guidePage {
+  min-height: 0;
+}
+#structure .yardSide input:focus,
+#structure .yardSide select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+#structure .yardSide button {
+  overflow-wrap: anywhere;
+}
+#structure .yardSide .toolrow {
+  gap: 4px;
+}
+#structure .yardSide .toolrow button {
+  padding: 8px 4px;
+}

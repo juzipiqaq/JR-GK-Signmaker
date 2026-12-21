@@ -107,6 +107,20 @@ adopt(JSON.parse(JSON.stringify(d)))
 assert(d.yards[next][1].platforms[1].faces[1].num==='8','save yard after renumbering')
 }
 {
+const a={name:'主站场',platforms:[makePlatform('1',0)]}
+const layers=migrateArea(a),[deck,track,b]=layers
+assert(migrateArea(a)===layers&&layers.length===3,'migrate one platform into three independent layers once')
+assert(track.dock===deck.id&&track.side!==b.side&&dockTitle(layers,b)==='2站台','two dock faces')
+deck.angle=90;deck.level=3;moveDeck(layers,deck)
+assert(track.level===3&&track.x===deck.x+46,'rotation and floor inherited')
+track.dock='';track.level=-2
+assert(yardLevels([...layers,{level:0}]).map(floor112).join(',')==='3F,G,B2','ordered floors')
+removeLayer(a,deck)
+assert(a.layers.length===2&&!b.dock,'deck deletion preserves tracks')
+removeLayer(a,track);removeLayer(a,b)
+assert(migrateArea(clone(a)).length===0,'deleted default layers stay empty')
+}
+{
 adopt(clone(oldProject));load(18);d.keep=true;load(25);overview()
 globalThis.TextEncoder=class{encode(s){return Uint8Array.from(unescape(encodeURIComponent(s)),x=>x.charCodeAt(0))}}
 globalThis.Blob=class{constructor(parts){this.parts=parts}}

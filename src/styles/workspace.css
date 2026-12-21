@@ -24,8 +24,7 @@
 }
 .yardBar,
 .propTabs,
-.layer111,
-#manual111 dl {
+.layer111 {
   display: grid;
   gap: 6px;
   align-items: center;
@@ -116,25 +115,4 @@
 #layers110 .layer111 button:last-child {
   display: grid;
   place-items: center;
-}
-#manual111 {
-  width: min(580px, 92vw);
-  max-height: 83vh;
-  overflow: auto;
-  line-height: 1.65;
-}
-#manual111 dl {
-  grid-template-columns: 1fr 1fr;
-}
-#manual111 dd {
-  margin: 0;
-  background: var(--ui-bg, #edf1f8);
-  border-radius: 6px;
-  padding: 4px 9px;
-}
-#manual111 h3 {
-  margin: 20px 0 6px;
-}
-#manual111 p {
-  font-size: 13px;
 }

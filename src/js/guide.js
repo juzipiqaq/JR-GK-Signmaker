@@ -6,7 +6,127 @@ function inspectorTab(component) {
 }
 $('partTab').onclick = () => inspectorTab(true)
 $('boardTab').onclick = () => inspectorTab(false)
-$('help111').onclick = $('helpCanvas').onclick = () => $('manual111').showModal()
+const guide112 = [
+  [
+    '快速上手',
+    [
+      [
+        '建立线路',
+        '首页填写线路和中英文站名，点击「保存线路」。站号留空会按站序生成，手填的站号会随车站移动。',
+      ],
+      [
+        '制作第一张导视',
+        '在「本站」选择车站，再选择模板生成导视。点击牌面上的文字、图标或左侧图层，即可修改属性。',
+      ],
+      [
+        '导出与备份',
+        '导出 PNG 用于游戏内展示。点击「保存工程」下载可继续编辑的 JSON，换设备或更新版本前请先备份。',
+      ],
+    ],
+  ],
+  [
+    '车站结构',
+    [
+      ['按站场布置', '首次打开车站时会生成基础布局。可以删除所有图层从空白开始，也可以为其他区域新建站场。'],
+      [
+        '站台和线路分别编辑',
+        '新建站台，设置站台名称和两侧编号。再新建线路，在属性中选择服务线路、正线或侧线、股道编号与方向。此操作不会新建首页的运营线路。',
+      ],
+      [
+        '贴附或自由放置',
+        '选择线路的「贴附站台」，指定空闲的 A 面或 B 面。站台移动时线路跟随，拖开线路即可分离。两侧分配给不同运营线路可表示同台换乘。',
+      ],
+      [
+        '撤销与拆分',
+        '在「站名与换乘关系」中拆分同名车站。车站页可撤销最近 40 步，离开后再进入会开始新的撤销记录。',
+      ],
+    ],
+  ],
+  [
+    '画布排版',
+    [
+      [
+        '七格牌面示例',
+        '在「画布设置」选择七格。把图标固定为一格，出口选择「填满剩余空间」，它会占据其余六格。',
+      ],
+      [
+        '长文字处理',
+        '默认等比缩小。保持字高可选横向压缩，想保留字形可选择优先扩宽。安全线与背景预览不会导出。',
+      ],
+      ['调整图层', '点选图层可直接编辑细分隔线或留白。点击锁形图标防止误改。多选后可批量调整颜色和宽度。'],
+    ],
+  ],
+  [
+    '项目与导出',
+    [
+      ['整理项目', '在「项目」中按车站或线路建立文件夹，拖动画布调整分类，双击画布打开。'],
+      [
+        '将画布加入本站总览',
+        '把已有画布纳入当前车站的动线预览与批量导出。画布的车站文件夹可能变化，牌面文字保持原样。',
+      ],
+      ['批量导出', '在总览选择车站并下载该站的全部导视。首页的线路批量导出则根据站序生成站名牌和站序图。'],
+    ],
+  ],
+  [
+    '快捷键',
+    [
+      ['撤销 / 重做', '⌘ Z|⌘ Shift Z'],
+      ['删除所选图层', 'Delete|Backspace'],
+      ['缩放 / 平移', '滚轮|空格拖动'],
+      ['多选 / 连选', '⌘ 点击|Shift 点击'],
+      ['全选 / 取消选择', '⌘ A|Esc'],
+      ['复制 / 粘贴 / 剪切', '⌘ C|⌘ V|⌘ X'],
+      ['制作副本', '⌘ D'],
+      ['组合 / 解组', '⌘ G|⌘ Shift G'],
+      ['锁定 / 解锁', '⌘ L'],
+      ['画布复位', '⌘ 0'],
+      ['保存工程', '⌘ S'],
+    ],
+  ],
+]
+function guideShow(i) {
+  const tabs = $('guideTabs'),
+    page = $('guidePage')
+  tabs.replaceChildren()
+  page.replaceChildren()
+  guide112.forEach(([name], j) =>
+    button(tabs, name, () => guideShow(j)).setAttribute('aria-pressed', String(i === j)),
+  )
+  const keyboard = i === guide112.length - 1
+  if (keyboard) {
+    const note = document.createElement('p')
+    note.textContent = 'Windows 用 Ctrl 代替 ⌘。输入框内优先编辑文字。'
+    page.append(note)
+  }
+  guide112[i][1].forEach(([name, body], j) => {
+    const row = document.createElement('div'),
+      title = document.createElement('strong')
+    title.textContent = name
+    row.append(title)
+    if (keyboard) {
+      row.className = 'shortcut112'
+      for (const key of body.split('|')) {
+        const cap = document.createElement('kbd')
+        cap.textContent = key
+        row.append(cap)
+      }
+    } else {
+      row.className = 'step112'
+      row.dataset.step = String(j + 1).padStart(2, '0')
+      const desc = document.createElement('p')
+      desc.textContent = body
+      row.append(desc)
+    }
+    page.append(row)
+  })
+  page.scrollTop = 0
+}
+function openGuide112() {
+  guideShow(!$('structure').hidden ? 1 : document.body.classList.contains('hub') ? 0 : 2)
+  $('manual111').showModal()
+}
+$('help111').onclick = $('helpCanvas').onclick = $('yardHelp').onclick = openGuide112
+
 $('closeManual').onclick = () => $('manual111').close()
 window.addEventListener(
   'keydown',
@@ -17,9 +137,15 @@ window.addEventListener(
     }
     if (e.target.matches('input,textarea,[contenteditable=true]') || document.querySelector('dialog[open]'))
       return
+    if (!$('structure').hidden && ['Backspace', 'Delete'].includes(e.key) && !e.target.matches('select')) {
+      e.preventDefault()
+      e.stopImmediatePropagation()
+      if (!e.repeat) $('deleteLayer112')?.click()
+      return
+    }
     if (e.key === '?') {
       e.preventDefault()
-      $('manual111').showModal()
+      openGuide112()
       return
     }
     if (!$('structure').hidden && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {

@@ -1,4 +1,4 @@
-<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>导视工坊 V1.1.1</title>
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>导视工坊 V1.1.2</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font:13px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#20252c;min-width:920px}
@@ -502,8 +502,7 @@ header {
 }
 .yardBar,
 .propTabs,
-.layer111,
-#manual111 dl {
+.layer111 {
   display: grid;
   gap: 6px;
   align-items: center;
@@ -595,30 +594,373 @@ header {
   display: grid;
   place-items: center;
 }
+#structure,
 #manual111 {
-  width: min(580px, 92vw);
-  max-height: 83vh;
+  --surface: var(--ui-surface, #fff);
+  --edge: var(--ui-border, #dfe4ec);
+  --muted: var(--ui-muted, #607086);
+  --soft: var(--ui-bg, #f3f6fa);
+  --ink: var(--ui-text, #172337);
+  --accent: var(--ui-accent, #155dc2);
+  --pale: var(--ui-accent-bg, #e8f1ff);
+  color: var(--ink);
+  font-size: 14px;
+}
+#manual111 {
+  border: 1px solid var(--edge);
+  border-radius: 22px;
+  background: var(--surface);
+  width: min(652px, 94vw);
+  max-height: 86vh;
+  padding: 0;
+  box-shadow:
+    0 28px 100px #0b1e4133,
+    0 4px 18px #0b1e4114;
+  overflow: hidden;
+}
+#manual111[open] {
+  display: flex;
+  flex-direction: column;
+}
+#manual111::backdrop {
+  background: rgba(21, 35, 58, 0.32);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.guideTop,
+.yardTop,
+.yardCommands,
+.yardTitle,
+.shortcut112,
+#guideTabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.guideTop {
+  padding: 22px 26px 15px;
+  justify-content: space-between;
+  font-size: 21px;
+}
+#closeManual {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1;
+  border: 0;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--muted);
+  padding: 0;
+}
+#manual111 button:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+#manual111 button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+#guideTabs {
+  margin: 0 25px 4px;
+  background: var(--soft);
+  padding: 4px;
+  gap: 3px;
+  border-radius: 11px;
+  flex-wrap: wrap;
+}
+#guideTabs button {
+  flex: 1;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font-weight: 500;
+  padding: 8px 5px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+#guideTabs button[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 650;
+  box-shadow: 0 1px 5px #0b1e411a;
+}
+#guidePage {
   overflow: auto;
-  line-height: 1.65;
-}
-#manual111 dl {
-  grid-template-columns: 1fr 1fr;
-}
-#manual111 dd {
-  margin: 0;
-  background: var(--ui-bg, #edf1f8);
-  border-radius: 6px;
-  padding: 4px 9px;
-}
-#manual111 h3 {
-  margin: 20px 0 6px;
+  overscroll-behavior: contain;
+  padding: 8px 28px 21px;
+  scrollbar-width: thin;
 }
 #manual111 p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin: 5px 0 0;
+}
+.step112 {
+  position: relative;
+  padding: 17px 0 17px 45px;
+}
+.step112:before {
+  content: attr(data-step);
+  position: absolute;
+  left: 0;
+  top: 16px;
+  font: 600 12px/30px system-ui;
+  text-align: center;
+  color: var(--accent);
+  width: 30px;
+  border-radius: 10px;
+  background: var(--pale);
+}
+.step112 + .step112,
+.shortcut112 + .shortcut112 {
+  border-top: 1px solid var(--edge);
+}
+.step112 strong {
+  font-size: 15px;
+}
+.shortcut112 {
+  padding: 9px 0;
+}
+.shortcut112 strong {
+  flex: 1;
   font-size: 13px;
+  font-weight: 500;
+}
+.shortcut112 kbd {
+  padding: 3px 8px;
+  background: var(--soft);
+  border-radius: 6px;
+  border: 1px solid var(--edge);
+  box-shadow: 0 1px var(--edge);
+  font: 500 12px/18px system-ui;
+}
+#structure {
+  padding: 0 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: auto;
+  background: var(--soft);
+}
+.yardTop {
+  padding: 14px 0 0;
+  flex-wrap: wrap;
+}
+.yardTop strong {
+  font-size: 18px;
+  margin-right: 10px;
+}
+#structure select,
+#structure input,
+#structure button {
+  min-width: 0;
+  font-size: 13px;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+#structure select {
+  padding-right: 20px;
+}
+#stationId {
+  max-width: 26vw;
+}
+#yardPick {
+  max-width: 14vw;
+}
+.yardDesk {
+  display: grid;
+  grid-template-columns: clamp(190px, 18vw, 270px) minmax(380px, 1fr) clamp(224px, 21vw, 310px);
+  gap: 12px;
+  min-height: 0;
+  flex: 1;
+}
+.yardSide,
+.yardBoard {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  overflow: auto;
+  min-width: 0;
+}
+.yardSide {
+  padding: 16px;
+}
+.yardSide label,
+.yardSide small,
+#yardStatus {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.yardSide label {
+  margin-top: 13px;
+  margin-bottom: 5px;
+}
+.yardSide select,
+.yardSide input,
+.yardSide button {
+  width: 100%;
+}
+.yardSide button,
+.yardSide small {
+  margin-top: 6px;
+}
+.yardSide .toolrow button {
+  flex: 1;
+  white-space: nowrap;
+}
+#structure .danger112 {
+  color: #d04d49;
+  background: transparent;
+  border: 1px solid var(--edge);
+}
+.yardTitle {
+  font-size: 15px;
+  font-weight: 650;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--edge);
+}
+#yardInfo {
+  padding-bottom: 23px;
+}
+#stationMeta summary {
+  list-style: revert;
+  padding: 4px 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+#layerList > small {
+  margin: 16px 0 4px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+}
+#structure #layerList button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  text-align: left;
+  margin: 3px 0;
+  padding: 10px 7px;
+  border: 1px solid transparent;
+  background: none;
+}
+#layerList strong {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  flex: 1;
+}
+#layerList i {
+  height: 18px;
+  width: 5px;
+  border-radius: 4px;
+}
+#layerList button small {
+  margin: 0;
+  font-size: 11px;
+}
+#structure #layerList button:hover {
+  background: var(--soft);
+}
+#structure #layerList button[aria-pressed='true'] {
+  background: var(--pale);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.yardBoard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.yardCommands {
+  padding: 12px;
+  flex-wrap: wrap;
+}
+#structure #addDeck,
+#structure #addRail {
+  background: var(--pale);
+  color: var(--accent);
+  border: 0;
+  font-weight: 600;
+}
+#floorView {
+  width: auto;
+  margin-left: auto;
+}
+.yardPaper {
+  flex: 1;
+  overflow: auto;
+  background: var(--soft);
+  border-block: 1px solid var(--edge);
+}
+#plan {
+  outline: none;
+  cursor: default;
+  background: radial-gradient(#8195b64d 1px, transparent 1px) 0 0/15px 15px;
+}
+#plan:active {
+  cursor: grabbing;
+}
+#yardStatus {
+  padding: 10px 14px;
+}
+#layerFields h3 {
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: var(--accent);
+}
+@media (max-width: 1080px) {
+  #structure {
+    padding: 0 8px 8px;
+  }
+  .yardDesk {
+    gap: 7px;
+  }
+  .yardSide {
+    padding: 10px;
+  }
+  #structure .yardTop button {
+    padding: 7px;
+  }
+}
+
+#layerList i {
+  padding: 0;
+  margin: 0;
+  flex: none;
+}
+#manual111 .guideTop,
+#guideTabs {
+  flex-shrink: 0;
+}
+#manual111 #guidePage {
+  min-height: 0;
+}
+#structure .yardSide input:focus,
+#structure .yardSide select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+#structure .yardSide button {
+  overflow-wrap: anywhere;
+}
+#structure .yardSide .toolrow {
+  gap: 4px;
+}
+#structure .yardSide .toolrow button {
+  padding: 8px 4px;
 }
 </style>
 <body class=hub><header><b>导视工坊</b><span id=appVersion></span><button id=homeBtn>首页</button><button id=stations110>车站</button><button id=manage>项目</button><button id=back>画布</button><button id=overviewBtn>总览</button><select class=editor id=current></select><div class=grow></div><small id=saved110></small><span id=tip></span><button class=editor id=undo>↶ 撤销</button><button class=editor id=redo>↷ 重做</button><button id=openFile>打开</button><input hidden id=file type=file accept=".json"><button id=save>保存工程</button><button class=editor id=batchEditor>批量导出</button><button id=exportBtn class="editor primary">导出透明 PNG ↓</button><select id=appearance aria-label="外观模式" title="切换外观模式"><option value=system>跟随系统</option><option value=light>白昼模式</option><option value=dark>暗夜模式</option></select></header>
-<div id=home><div id=hub><div class=row><h1 class=grow>线路与车站</h1><button id=help111>操作指南　?</button><button id=resetAll>清除所有</button><button class=primary id=blank>＋ 新建空白导视</button></div><small>按行车顺序维护中英文站名。选择本站，即可生成双语站名牌或 JR 式站序图。</small>
+<div id=home><div id=hub><div class=row><h1 class=grow>线路与车站</h1><button id=help111>操作指南</button><button id=resetAll>清除所有</button><button class=primary id=blank>＋ 新建空白导视</button></div><small>按行车顺序维护中英文站名。选择本站，即可生成双语站名牌或 JR 式站序图。</small>
 <div id=cards><div class=panel><div class=row><h2 class=grow>线路</h2><button id=autoLines>按编号排序</button></div><div id=lineList></div><button id=newLine>＋ 新建线路</button> <button id=deleteLine style="color:#b93232">删除线路</button><hr><p>本机自动保存。换设备或移动 HTML 前，请保存工程 JSON，内含所有线路和所有画布。</p></div>
 <div class=panel><div class=row><h2 class=grow id=lineTitle>线路资料</h2><button id=commit>保存线路</button></div>
 <div class=generate><div class=row><strong>本站</strong><select id=stationPick></select><select id=genType><option value=12>站名牌A</option><option value=17>站名牌B</option><option value=18>站序图</option><option value=26>纵向站序图</option><option value=21>车站标牌A</option><option value=22>车站标牌B</option></select><button id=sign>生成导视</button><button id=batchHome class=primary>批量导出</button></div><p id=msg>生成后可在画布中切换车站。修改或命名后自动保留，未编辑的预览会被替换。</p></div>
@@ -632,18 +974,19 @@ header {
 <small id=actual></small><small id=fontMsg role=status></small>
 <p>保存后应用到所有画布和后续工程。</p></div>
 <div id=changes aria-label="更新概要"></div></div></div>
-<div id=structure hidden><div class=row><h1 class=grow>车站结构</h1><select id=stationId></select><button id=yardUndo>↶ 撤销</button><button id=yardRedo>↷ 重做</button></div>
-<div class=mapGrid><div id=platforms></div><div><div class=yardBar><select id=yardPick aria-label="当前站场"></select><select id=floorView aria-label="显示楼层"></select><button id=newYard>＋ 新建站场</button></div><canvas id=plan width=800 height=600></canvas><p>点击站台编辑，拖动调整位置。实线代表正线，虚线代表侧线。站场随工程保存，离开车站页后清空本次撤销记录。</p></div></div></div>
-<dialog id=manual111 aria-labelledby=manualTitle><div class=row><h2 class=grow id=manualTitle>操作指南</h2><button id=closeManual>关闭</button></div>
-<h3>从车站到导视</h3>
-<p>首页维护线路。站号留空会自动按顺序编号，填写后固定在该站。ST 开头的内部 ID 用于识别换乘关系，独立于站号。</p>
-<p>在「车站」中选择车站，按区域新建站场，再添加站台。岛式站台两面可以选择不同线路，也可以选择同一线路并分别设置方向。侧式表示一对侧站台，单侧只保留一个站台面。通过线不设站台。各站场独立绘制，结构图不自动修改牌面。</p>
-<p>拆分会解除线路的同站换乘关系。留在车站页可连续撤销最近 40 步。离开后仍可合并同名车站，站场将分别保留。重大修改前建议下载工程备份。</p>
-<h3>编辑与导出</h3><p>在画布右侧切换「组件属性」和「画布设置」。例如七格画布可以让出口填满剩余空间，设施图标固定一格。点击左侧图层旁的锁可防止误改。</p>
-<p>「将画布加入本站总览」用于调整导视归属和本站 ZIP 导出范围，不会改写牌面。若画布原在其他车站文件夹，归属也会调整。</p>
-<h3>快捷键</h3><small>Mac 用 ⌘，Windows 用 Ctrl。输入框内优先编辑文字。</small>
-<dl><dt>打开指南</dt><dd>?</dd><dt>缩放 / 复位</dt><dd>滚轮 / ⌘ 0</dd><dt>平移</dt><dd>空格拖动 / 中键拖动</dd><dt>多选 / 连选</dt><dd>⌘ 点击 / Shift 点击</dd><dt>全选 / 取消选择</dt><dd>⌘ A / Esc</dd><dt>复制 / 粘贴 / 剪切</dt><dd>⌘ C / V / X</dd><dt>制作副本</dt><dd>⌘ D</dd><dt>组合 / 解组</dt><dd>⌘ G / ⌘ Shift G</dd><dt>锁定 / 解锁</dt><dd>⌘ L</dd><dt>撤销 / 重做</dt><dd>⌘ Z / ⌘ Shift Z</dd><dt>下载工程</dt><dd>⌘ S</dd></dl>
-<small>部分浏览器会先处理系统快捷键。纵向整牌不支持横向组件组合和粘贴。</small></dialog>
+<div id=structure hidden>
+<div class="yardTop"><strong>车站结构</strong><select id=stationId aria-label="车站"></select><select id=yardPick aria-label="站场"></select><button id=newYard>＋ 新建站场</button><span class=grow></span><button id=yardUndo>↶ 撤销</button><button id=yardRedo>↷ 重做</button><button id=yardHelp>操作指南</button></div>
+<div class=yardDesk>
+<div class=yardSide><details id=stationMeta><summary>站名与换乘关系</summary><div id=platforms></div></details><div id=yardInfo></div>
+<div class=yardTitle>图层 <small id=layerCount></small></div><div id=layerList></div></div>
+<div class=yardBoard><div class=yardCommands><button id=addDeck>＋ 新建站台</button><button id=addRail>＋ 新建线路</button><select id=floorView aria-label="显示楼层"></select></div>
+<div class=yardPaper><canvas id=plan width=800 height=580 tabindex=0 aria-label="站场图，选中后可按删除键移除图层"></canvas></div>
+<div id=yardStatus role=status></div></div>
+<div class=yardSide><div class=yardTitle>图层属性</div><div id=layerFields></div></div></div></div>
+<dialog id=manual111 aria-labelledby=manualTitle>
+<div class=guideTop><strong id=manualTitle>操作指南</strong><button id=closeManual aria-label="关闭指南">×</button></div>
+<div id=guideTabs></div><div id=guidePage></div>
+</dialog>
 <dialog id=folderDlg aria-labelledby=folderHeading><form id=folderForm>
 <h2 id=folderHeading>新建项目文件夹</h2>
 <label for=folderType>归类方式</label><select id=folderType><option value=line>按线路</option><option value=station>按车站</option><option value=custom>自定义</option></select>
@@ -671,7 +1014,7 @@ header {
 <section><nav><button id=collapse title="开合左栏">☰</button><button id=minus>−</button><button id=fit>100% · 适应</button><button id=plus>＋</button><span class=grow></span><select id=previewBg aria-label="透明区域预览"><option value="">透明格</option><option value="#fff">白底</option><option value="#272a30">深色底</option></select><label><input type=checkbox id=safe110>安全线</label><input type=checkbox id=grid checked>方块网格</nav>
 <div id=stage><article id=art><div id=top class=row><strong id=size></strong><span class=grow></span>紧凑吸附开启</div><div id=sheet><canvas id=cv></canvas><div id=grids></div><div id=hits></div><div id=cue hidden></div></div><div id=note></div></article></div>
 <footer><span id=status>点击牌面组件编辑内容</span><span class=grow></span>拖动换序　·　⌘ D 复制</footer></section>
-<aside id=properties><div class=propTabs><button id=partTab aria-pressed=true>组件属性</button><button id=boardTab aria-pressed=false>画布设置</button></div><div id=partPanel><strong id=partInfo></strong><div id=clipTools class=row><button id=copy>复制</button><button id=paste>粘贴</button></div><small>Shift 连选 · Ctrl / ⌘ 多选<br>Ctrl / ⌘ + C、V 跨画布复制粘贴</small><hr><div id=tools110></div><div id=fields></div><div class=row id=ops><button id=prev>←</button><button id=next>→</button><button id=duplicate>副本</button><button id=remove>删除</button></div></div><div id=boardPanel hidden><strong id=boardInfo></strong><div id=arrange><label for=packing>组件整体对齐</label><select id=packing><option value=center>居中</option><option value=left>左侧顶格</option><option value=right>右侧顶格</option><option value=edges>两端顶格</option></select><label>宽度（格）× 1 格高</label><select id=widths></select><label>牌面高度</label><select id=heightSel></select></div><label>输出精度</label><select id=res><option value=128>128 px / 格 · 地图画</option><option value=256>256 px / 格</option><option value=512>512 px / 格 · 高清</option></select><p id=out></p><hr><details><summary>排版依据与说明</summary><p>按原图 GK导视.png 的 1650 × 100 比例重建。以牌高为 100，画布按整格导出，组件按内容吸附。箭头 64，色条宽 30、高 80，出口通高。MC 留白独立计算。非官方施工规范。东京、港铁为屏幕参考色，重庆取自 RMG Palette #1588，含规划线路。</p><a href="https://www.gk-design.co.jp/sekkei/jr-east-sign.html" target=_blank>GK 新宿站案例 ↗</a><p>旧版自由工程请用同目录的自由排版.html 打开。</p></details></div><button id=helpCanvas>操作指南　?</button></aside><div class=split id=dragL title="拖动调整左栏"></div><div class=split id=dragR title="拖动调整右栏"></div></main><dialog id=batchDlg aria-labelledby=batchTitle>
+<aside id=properties><div class=propTabs><button id=partTab aria-pressed=true>组件属性</button><button id=boardTab aria-pressed=false>画布设置</button></div><div id=partPanel><strong id=partInfo></strong><div id=clipTools class=row><button id=copy>复制</button><button id=paste>粘贴</button></div><small>Shift 连选 · Ctrl / ⌘ 多选<br>Ctrl / ⌘ + C、V 跨画布复制粘贴</small><hr><div id=tools110></div><div id=fields></div><div class=row id=ops><button id=prev>←</button><button id=next>→</button><button id=duplicate>副本</button><button id=remove>删除</button></div></div><div id=boardPanel hidden><strong id=boardInfo></strong><div id=arrange><label for=packing>组件整体对齐</label><select id=packing><option value=center>居中</option><option value=left>左侧顶格</option><option value=right>右侧顶格</option><option value=edges>两端顶格</option></select><label>宽度（格）× 1 格高</label><select id=widths></select><label>牌面高度</label><select id=heightSel></select></div><label>输出精度</label><select id=res><option value=128>128 px / 格 · 地图画</option><option value=256>256 px / 格</option><option value=512>512 px / 格 · 高清</option></select><p id=out></p><hr><details><summary>排版依据与说明</summary><p>按原图 GK导视.png 的 1650 × 100 比例重建。以牌高为 100，画布按整格导出，组件按内容吸附。箭头 64，色条宽 30、高 80，出口通高。MC 留白独立计算。非官方施工规范。东京、港铁为屏幕参考色，重庆取自 RMG Palette #1588，含规划线路。</p><a href="https://www.gk-design.co.jp/sekkei/jr-east-sign.html" target=_blank>GK 新宿站案例 ↗</a><p>旧版自由工程请用同目录的自由排版.html 打开。</p></details></div><button id=helpCanvas>操作指南</button></aside><div class=split id=dragL title="拖动调整左栏"></div><div class=split id=dragR title="拖动调整右栏"></div></main><dialog id=batchDlg aria-labelledby=batchTitle>
 <div class=row><h2 id=batchTitle class=grow>批量导出 PNG</h2><button id=bClose>关闭</button></div>
 <fieldset id=bForm>
 <div class=row><select id=bLine class=grow aria-label="线路"></select><select id=bRes aria-label="输出精度"><option value=128>128 px / 格</option><option value=256>256 px / 格</option><option value=512>512 px / 格</option></select></div>
@@ -773,10 +1116,12 @@ const releases=[
  '在同一工程中保存多张画布。支持导出透明 PNG、添加文件名备注和保存 JSON 工程。'
  ]},
  {version:'V1.0.1',date:'2026-12-16',headline:'站序列表完整展开',items:[
+ '站序较长时，生成导视所需的车站和模板选择集中在同一区域，无需滚到末站。',
  '将「本站」、模板选择、生成导视和批量导出移到编辑线路区顶部，避免遮挡车站。',
  '取消站序列表的独立滚动条，所有车站随首页自然展开。拖动站点靠近页面上下边缘时，页面自动滚动。'
  ]},
  {version:'V1.0.2',date:'2026-12-16',headline:'全新外观模式 · 一键反转站序',items:[
+ '反转时一并处理已填写的累计时间，方便从另一端重新检查行车顺序。',
  '产品更名为「导视工坊」，网页标题、应用名称及新导出的工程和批量文件采用新名称。',
  '右上角新增白昼模式、暗夜模式和跟随系统三种外观选项；自动记住选择，主题仅影响编辑器界面，不改变导出的导视图片。',
  '新增反转站序按钮，一键将首末站和全部中间站反向排列，保留当前本站；累计分钟可换算时自动以新首站为零。',
@@ -789,6 +1134,7 @@ const releases=[
  '更新概要与历史记录移至线路首页底部。'
  ]},
  {version:'V1.0.3',date:'2026-12-16',headline:'站厅、站台与车站标牌',items:[
+ '线路标识、双语文字和目的地方向更换为深灰底时自动切换白字，分隔线也可使用白色。',
  '画布左上角支持项目文件夹，手动归类优先于车站和线路。更新记录移至首页底部。',
  '调整乘车、降车动线及模板命名，新增多线路站厅指引、站厅站台指引 A 和车站标牌 A。车站标牌按中文站名匹配换乘线路。',
  '统一深灰底、白色图标和线路色带。优化站台方向间距、常规体进出站口和组件缩略图。',
@@ -802,6 +1148,7 @@ const releases=[
  '调整站台出站与换乘模板，统一线路与方向的双语字号和基线。合并历史更新，简化首页与画布导航。'
  ]},
  {version:'V1.0.4',date:'2026-12-16',headline:'项目管理、墙面指引与纵向站序图',items:[
+ '项目管理与画布选择分离，组件库会根据左栏宽度自动调整列数。出口编号会作为默认备注参与命名。',
  '项目管理独立成页。画布按文件夹切换，组件库与设施图标随侧栏宽度排列。',
  '新增墙面指引出口 A、出口 B 和线路 A，支持多组方向与双语内容。',
  '横向站序图从三格起自动加宽，新增同风格的纵向站序图。',
@@ -814,19 +1161,33 @@ const releases=[
  '站序支持未完工状态，运行方向默认取已开通端点。新增 JR 线路参考色、组件分组与字体回退说明。'
  ]},
  {version:'V1.0.5',date:'2026-12-16',headline:'车站总览、整站导出与首页布局优化',items:[
+ '未完工车站在站序图中以灰色和文字标明。更新首末站时，方向预设会跳过尚未开通的端点。',
  '线路列表完整展开，拖动排序时随首页滚动。全局字体独立显示在线路区和更新概要之间。',
  '首页、项目与总览的操作按钮按文字宽度排列。'
  ]},
  {version:'V1.1.0',date:'2026-12-21',headline:'车站结构、环线和画布精细排版',items:[
+ '七格画布可以设置六格出口与一格设施图标，也可以让多个组件平分余量。文字可选择等比缩小或横向压缩。',
+ '滚轮以指针位置为中心缩放，按住空格拖动画布。图层列表可直接选择较窄的留白与分隔线。',
+ '旧工程按同名站建立换乘关联。环线连接首末站，方向可选内环、外环。总览支持调整预览比例。',
  '新增车站 ID、全局站名管理、分层站台示意图和环线试验功能。',
  '独立设置组件格宽、剩余空间填充及文字压缩方式。统一墙面字号，修正未完工站后的箭头。',
  '新增安全线和透明区域底色预览，不影响 PNG 导出。',
  '新增图层、多选配色、组合与锁定、画布副本、平移及总览缩放。红色状态提醒备份。'
  ]},
  {version:'V1.1.1',date:'2026-12-21',headline:'多站场、站台面编号与结构撤销',items:[
+ '站号可以使用字母和数字。同一换乘站在不同线路上可以分别编号，调整站序时保留手动站号。',
+ '岛式、侧式和通过线支持按楼层布置。站台两侧可指向不同线路，在车站页面可撤销拆分与合并。',
+ '画布右侧分为组件属性和画布设置，选中时显示实际格宽。总览新增归属说明，避免把调整分类误解为修改牌面。',
  '支持同站多站场、同线多站台和独立站台面，可分别选择线路、编号、正侧线与方向。',
  '车站结构支持撤销与重做，首页可设置线路内车站编号，留空自动编号。',
  '重新分组画布设置与组件属性，图层增加锁形按钮。新增操作指南与总览归属说明。'
+ ]},
+ {version:'V1.1.2',date:'2026-12-21',headline:'独立站台与线路图层，重新设计操作指南',items:[
+ '进入车站时生成初始图层。可以清空站场并从空白开始，重新打开会保留已清空的状态。',
+ '站台和线路分别新建、改名、排序和移动。线路可以自由放置，或贴附到站台 A 面或 B 面，随站台一起移动和旋转。',
+ '线路属性可选择服务线路、股道类型、股道编号、行车方向和目的地。站台编号使用完整的「站台」字样。',
+ '选中图层后可用 Delete 或 Backspace 删除。删除站台会保留线路，撤销可以恢复贴附关系。',
+ '楼层从高到低分区显示，地面为 G。操作指南按使用场景分栏，快捷键独立列出，首页按钮移除问号。'
  ]}
 ]
 function showChanges(){
@@ -2817,7 +3178,12 @@ function showStation(id) {
   if (index.has(id)) pick.value = id
   const links = index.get(pick.value)
   $('plan').hidden = !links
-  $('newYard').disabled = !links
+  for (const id of ['newYard', 'addDeck', 'addRail', 'floorView', 'yardPick']) $(id).disabled = !links
+  if (!links) {
+    for (const id of ['yardInfo', 'layerList', 'layerFields', 'layerCount']) $(id).replaceChildren()
+    $('yardStatus').textContent = '请先在首页保存线路及车站。'
+    $('stationMeta').open = true
+  }
   if (!links) {
     $('yardPick').replaceChildren()
     $('floorView').replaceChildren()
@@ -2962,29 +3328,38 @@ function yardsFor(sid, links) {
 }
 function updateYardLines(old, next) {
   for (const areas of Object.values(d.yards || {}))
-    for (const area of areas)
+    for (const area of areas) {
+      if (area.layers) {
+        for (const v of area.layers) if (v.kind === 'rail' && v.num === old) v.num = next
+        continue
+      }
       for (const p of area.platforms) for (const f of [...p.faces, p.spare]) if (f?.num === old) f.num = next
+    }
 }
 function splitYards(sid, next, num) {
   const areas = d.yards?.[sid]
   if (!areas) return
   const subset = (keep) =>
-    areas.map((area) => ({
-      name: area.name,
-      platforms: area.platforms.flatMap((p) => {
-        const faces = p.faces.filter(keep)
-        return faces.length
-          ? [
-              {
-                ...p,
-                spare: p.spare && keep(p.spare) ? p.spare : undefined,
-                faces,
-                type: faces.length === 1 ? '单侧' : p.type,
-              },
-            ]
-          : []
-      }),
-    }))
+    areas.map((area) =>
+      area.layers
+        ? subsetLayers(area, keep, keep({ num: null }))
+        : {
+            name: area.name,
+            platforms: area.platforms.flatMap((p) => {
+              const faces = p.faces.filter(keep)
+              return faces.length
+                ? [
+                    {
+                      ...p,
+                      spare: p.spare && keep(p.spare) ? p.spare : undefined,
+                      faces,
+                      type: faces.length === 1 ? '单侧' : p.type,
+                    },
+                  ]
+                : []
+            }),
+          },
+    )
   d.yards[next] = subset((f) => f.num === num)
   d.yards[sid] = subset((f) => f.num !== num)
 }
@@ -2995,365 +3370,558 @@ function mergeYards(sid, other) {
   for (const a of extra) dest.push({ ...a, name: a.name + ' · ' + other })
   delete d.yards[other]
 }
-function editYards(sid, links, panel) {
-  const areas = yardsFor(sid, links),
-    pick = $('yardPick'),
-    floor = $('floorView'),
-    canvas = $('plan')
-  if (yardFocus.sid !== sid) {
-    yardFocus = { sid, area: 0, at: 0 }
-    floor.value = 'all'
-  }
-  const state = yardFocus
-  state.area = Math.max(0, Math.min(state.area, areas.length - 1))
-  const area = areas[state.area],
-    ps = area.platforms
-  state.at = Math.max(0, Math.min(state.at, ps.length - 1))
-  const p = ps[state.at]
-  const refresh = () => {
-    persist()
-    showStation(sid)
-  }
-  const act = (fn) => {
-    checkpoint()
-    fn()
-    refresh()
-  }
-  const select = (el, opts, val) => {
-    el.replaceChildren()
-    options(el, opts)
-    el.value = String(val)
-  }
-  select(
-    pick,
-    areas.map((a, i) => [i, a.name]),
-    state.area,
-  )
-  pick.onchange = () => {
-    state.area = +pick.value
-    state.at = 0
-    floor.value = 'all'
-    showStation(sid)
-  }
-  $('newYard').onclick = () =>
-    act(() => {
-      state.area = areas.length
-      state.at = 0
-      areas.push({ name: '站场 ' + (areas.length + 1), platforms: [] })
-      floor.value = 'all'
-    })
-  const levels = [...new Set(ps.map((a) => a.level))].sort((a, b) => b - a)
-  select(
-    floor,
-    [['all', '全部楼层'], ...levels.map((v) => [v, v + ' 层'])],
-    levels.map(String).includes(floor.value) ? floor.value : 'all',
-  )
-  floor.onchange = () => {
-    const i = ps.findIndex((a) => String(a.level) === floor.value)
-    if (i >= 0) state.at = i
-    showStation(sid)
-  }
-  const head = document.createElement('h3')
-  head.textContent = '站场与站台'
-  panel.append(head)
-  control(panel, '站场名称', area.name, null, (v) => {
-    if (v.trim()) {
-      checkpoint()
-      area.name = v.trim()
-      select(
-        pick,
-        areas.map((a, i) => [i, a.name]),
-        state.area,
-      )
-      persist()
-    } else refresh()
-  })
-  if (areas.length > 1)
-    button(panel, '删除此站场', () => {
-      if (confirm('删除「' + area.name + '」及其中 ' + ps.length + ' 个站台？'))
-        act(() => areas.splice(state.area, 1))
-    })
-  const tools = bar(panel)
-  button(tools, '＋ 新建站台', () =>
-    act(() => {
-      const i = ps.length,
-        a = makePlatform(links[0].l.num, i)
-      a.level = floor.value === 'all' ? (p?.level ?? 0) : +floor.value
-      const used = new Set(areas.flatMap((y) => y.platforms.flatMap((b) => b.faces.map((f) => f.no))))
-      let n = 1
-      for (const f of a.faces) {
-        while (used.has(String(n))) n++
-        f.no = String(n++)
-      }
-      state.at = i
-      ps.push(a)
-    }),
-  )
-  if (p) {
-    button(tools, '删除站台', () => {
-      if (confirm('删除选中的站台及各侧股道？')) act(() => ps.splice(state.at, 1))
-    })
-    const platformLabel = (a, i) =>
-      i +
-      1 +
-      ' · ' +
-      a.type +
-      '　' +
-      (a.type === '通过线' ? '' : a.faces.map((f) => f.no || '—').join(' / ')) +
-      '　' +
-      a.level +
-      ' 层'
-    const platformPick = control(
-      panel,
-      '选择站台',
-      state.at,
-      ps.map((a, i) => [i, platformLabel(a, i)]),
-      (v) => {
-        state.at = +v
-        floor.value = 'all'
-        showStation(sid)
-      },
-    )
-    const field = (box, obj, k, label, opts, after) =>
-      control(box, label, obj[k], opts, (v) => {
-        if (!opts) {
-          checkpoint()
-          obj[k] = v.trim()
-          persist()
-          drawYard(canvas, ps, state, floor, refresh)
-          if (k === 'no') {
-            box.firstChild.textContent =
-              (p.faces[0] === obj ? 'A 面' : 'B 面') + ' · ' + (obj.no || '未编号') + ' 号站台'
-            platformPick.options[state.at].textContent = platformLabel(p, state.at)
-          }
-          return
-        }
-        act(() => {
-          obj[k] = ['angle', 'level'].includes(k) ? +v : v.trim()
-          after?.()
-        })
-      })
-    field(
-      panel,
-      p,
-      'type',
-      '布局',
-      ['岛式', '侧式', '单侧', '通过线'].map((v) => [v, v]),
-      () => {
-        if (['单侧', '通过线'].includes(p.type)) {
-          p.spare = p.faces[1] || p.spare
-          p.faces.length = 1
-        } else if (p.faces.length === 1) p.faces.push(p.spare || face111(p.faces[0].num, '', true))
-      },
-    )
-    field(
-      panel,
-      p,
-      'level',
-      '楼层',
-      Array.from({ length: 31 }, (_, i) => [i - 15, i - 15]),
-      () => (floor.value = 'all'),
-    )
-    field(
-      panel,
-      p,
-      'angle',
-      '旋转',
-      Array.from({ length: 8 }, (_, i) => [i * 45, i * 45 + '°']),
-      () => {
-        const t = (p.angle * Math.PI) / 180,
-          dx = Math.abs(Math.cos(t)) * 200 + Math.abs(Math.sin(t)) * 66,
-          dy = Math.abs(Math.sin(t)) * 200 + Math.abs(Math.cos(t)) * 66
-        p.x = Math.max(dx, Math.min(800 - dx, p.x))
-        p.y = Math.max(dy, p.y)
-      },
-    )
-    if (areas.length > 1)
-      control(
-        panel,
-        '移动站台到',
-        state.area,
-        areas.map((a, i) => [i, a.name]),
-        (v) => {
-          if (+v === state.area) return
-          act(() => {
-            ps.splice(state.at, 1)
-            state.area = +v
-            const target = areas[state.area].platforms
-            state.at = target.length
-            p.y = 215 + 135 * state.at
-            target.push(p)
-            floor.value = 'all'
-          })
-        },
-      )
-    p.faces.forEach((f, i) => {
-      const b = document.createElement('details'),
-        h = document.createElement('summary')
-      b.open = true
-      h.textContent =
-        p.type === '通过线' ? '无站台股道' : (i ? 'B 面' : 'A 面') + ' · ' + (f.no || '未编号') + ' 号站台'
-      h.style.borderLeft = '5px solid ' + (d.colors[f.num] || '#8292a6')
-      b.append(h)
-      panel.append(b)
-      if (p.type !== '通过线') field(b, f, 'no', '站台面编号')
-      field(
-        b,
-        f,
-        'num',
-        '服务线路',
-        [['', '未分配'], ...links.map(({ l }) => [l.num, titleCN(l)])],
-        () => (f.dest = ''),
-      )
-      field(b, f, 'trackNo', '股道编号')
-      field(
-        b,
-        f,
-        'track',
-        '股道类型',
-        ['正线', '侧线', '到发线', '存车线'].map((v) => [v, v]),
-      )
-      field(b, f, 'dir', '行车方向', [
-        ['right', '向右 →'],
-        ['left', '向左 ←'],
-        ['both', '双向 ↔'],
-      ])
-      const line = find(f.num)
-      if (line) field(b, f, 'dest', '方向标注', [['', '跟随行车方向'], ...directions(line)])
-    })
-  } else {
-    const note = document.createElement('p')
-    note.textContent = '此站场为空。新建站台后可分别设置每侧的线路和编号。'
-    panel.append(note)
-  }
-  drawYard(canvas, ps, state, floor, refresh)
+// Positions are local to a floor. Attachments are resolved from stable layer IDs.
+const floor112 = (n) => (+n === 0 ? 'G' : n > 0 ? n + 'F' : 'B' + Math.abs(n))
+const yardLevels = (layers) => [...new Set(layers.map((v) => v.level))].sort((a, b) => b - a)
+const deckNo = (n) => String(n || '').replace(/站台$/, '') + '站台'
+const deckTitle = (v) => [v.a, v.b].filter(Boolean).map(deckNo).join(' / ') || '未编号站台'
+function dockTitle(layers, v) {
+  const p = layers.find((x) => x.id === v.dock)
+  if (!p) return ''
+  const n = v.side < 0 ? p.a : p.b
+  return n ? deckNo(n) : p.name
 }
-function drawYard(canvas, ps, state, floor, refresh) {
-  canvas.height = Math.max(
-    600,
-    ...ps.map((a) => Math.ceil(a.y + Math.abs(Math.sin((a.angle * Math.PI) / 180)) * 200 + 90)),
+function layer112(area, kind, level, x, y) {
+  const id = 'y' + ++area.serial
+  const v = { id, kind, level, x, y, angle: 0, name: '' }
+  if (kind === 'rail') Object.assign(v, face111('', '', false), { dock: '', side: 1 })
+  else Object.assign(v, { a: '', b: '', shape: '岛式' })
+  area.layers.push(v)
+  return v
+}
+function followDeck(layers, v) {
+  const deck = layers.find((p) => p.kind === 'deck' && p.id === v.dock)
+  if (!deck) return
+  const t = (deck.angle * Math.PI) / 180
+  v.x = deck.x - Math.sin(t) * v.side * 46
+  v.y = deck.y + Math.cos(t) * v.side * 46
+  v.angle = deck.angle
+  v.level = deck.level
+}
+function moveDeck(layers, v) {
+  for (const track of layers) if (track.dock === v.id) followDeck(layers, track)
+}
+function migrateArea(area) {
+  if (Array.isArray(area.layers)) return area.layers
+  area.layers = []
+  area.serial = 0
+  for (const p of area.platforms || []) {
+    const pair = p.type === '侧式'
+    const createDeck = (offset, faces, i) => {
+      const t = (p.angle * Math.PI) / 180
+      const deck = layer112(area, 'deck', p.level, p.x - Math.sin(t) * offset, p.y + Math.cos(t) * offset)
+      Object.assign(deck, {
+        angle: p.angle,
+        shape: faces.length > 1 ? '岛式' : p.type,
+        a: pair && i === 0 ? '' : faces[0].no,
+        b: pair && i === 0 ? faces[0].no : faces[1]?.no || '',
+        name: faces.map((f) => deckNo(f.no)).join(' / '),
+      })
+      return deck
+    }
+    const shared = pair || p.type === '通过线' ? null : createDeck(0, p.faces)
+    p.faces.forEach((face, i) => {
+      const deck = pair ? createDeck(i ? 92 : -92, [face], i) : shared
+      const rail = layer112(area, 'rail', p.level, p.x, p.y)
+      Object.assign(rail, face, {
+        angle: p.angle,
+        name: face.trackNo ? face.trackNo + ' 道' : deck ? deckNo(face.no) + '线路' : '通过线',
+        dock: deck?.id || '',
+        side: (i ? 1 : -1) * (pair ? -1 : 1),
+      })
+      followDeck(area.layers, rail)
+    })
+  }
+  delete area.platforms
+  return area.layers
+}
+function subsetLayers(area, keep, retain) {
+  const rails = area.layers.filter((v) => v.kind === 'rail' && keep(v))
+  const layers = area.layers.filter((v) =>
+    v.kind === 'rail'
+      ? rails.includes(v)
+      : rails.some((r) => r.dock === v.id) || (retain && !area.layers.some((r) => r.dock === v.id)),
   )
-  const visible = () =>
-    ps
-      .filter((a) => floor.value === 'all' || String(a.level) === floor.value)
-      .sort((a, b) => a.level - b.level)
+  return { ...area, layers: clone(layers) }
+}
+function removeLayer(area, v) {
+  area.layers = area.layers.filter((x) => x !== v)
+  for (const x of area.layers)
+    if (x.dock === v.id) {
+      x.dock = ''
+      if (!x.customName) x.name = '线路 ' + x.id.slice(1)
+    }
+}
+function yardScene(area, state, select, finished) {
+  const canvas = $('plan'),
+    layers = area.layers,
+    all = state.floor === 'all'
+  const levels = all ? yardLevels(layers) : [+state.floor]
+  const offsets = new Map()
+  let height = 0
+  for (const n of levels) {
+    const items = layers.filter((v) => v.level === n)
+    const pad = (v) => Math.abs(Math.sin((v.angle * Math.PI) / 180)) * 212 + 42
+    const top = Math.min(0, ...items.map((v) => v.y - pad(v)))
+    offsets.set(n, height + 44 - top)
+    height +=
+      Math.max(all && levels.length > 1 ? 230 : 460, ...items.map((v) => v.y + pad(v) + 55)) - top + 44
+  }
+  height = Math.max(440, height)
+  const scale = Math.min(2, 12000 / height)
+  canvas.width = 800 * scale
+  canvas.height = height * scale
   const c = canvas.getContext('2d')
+  c.scale(scale, scale)
+  const visible = layers.filter((v) => offsets.has(v.level))
+  const dark = document.documentElement.dataset.theme === 'dark'
+  const text = dark ? '#dce6f8' : '#475a74',
+    blue = dark ? '#80b8ff' : '#1768d5'
   function paint() {
-    c.clearRect(0, 0, 800, canvas.height)
-    for (const a of visible()) {
-      c.save()
-      c.translate(a.x, a.y)
-      c.rotate((a.angle * Math.PI) / 180)
-      const side = a.type === '侧式',
-        pass = a.type === '通过线'
+    c.clearRect(0, 0, 800, height)
+    c.textBaseline = 'middle'
+    for (const n of levels) {
+      const y =
+        offsets.get(n) +
+        Math.min(
+          0,
+          ...visible
+            .filter((v) => v.level === n)
+            .map((v) => v.y - Math.abs(Math.sin((v.angle * Math.PI) / 180)) * 212 - 42),
+        ) -
+        22
+      c.fillStyle = dark ? '#263346' : '#ecf1f8'
+      c.fillRect(0, y - 22, 800, 40)
+      c.fillStyle = text
+      c.font = font(15, 600)
+      c.textAlign = 'left'
+      c.fillText(floor112(n) + (n === 0 ? '    地面层' : ''), 18, y)
+    }
+    if (!visible.length) {
       c.textAlign = 'center'
-      c.textBaseline = 'middle'
-      c.font = font(14, 600)
-      const deck = (y, label) => {
-        c.fillStyle = '#dce4ef'
-        c.fillRect(-180, y - 15, 360, 30)
-        c.fillStyle = '#17243b'
-        c.fillText(label, 0, y, 350)
-      }
-      const ids = a.faces.map((f) => f.no || '—')
-      if (side) {
-        deck(-47, ids[0] + ' 站台 · ' + a.level + ' 层')
-        deck(47, ids[1] + ' 站台 · ' + a.level + ' 层')
-      } else if (!pass) deck(0, ids.join(' / ') + '　' + a.type + ' · ' + a.level + ' 层')
-      a.faces.forEach((f, i) => {
-        const line = find(f.num),
-          y = pass ? 0 : (i ? 1 : -1) * (side ? 15 : 34),
-          color = d.colors[f.num] || '#52627b'
-        const dest = f.dest || (f.dir === 'both' ? 'none' : f.dir === 'left' ? 'first' : 'last')
+      c.font = font(17, 500)
+      c.fillStyle = text
+      c.fillText('从上方新建站台或线路，开始布置站场', 400, 215)
+    }
+    for (const v of visible) {
+      const rail = v.kind === 'rail',
+        w = rail ? 416 : 362,
+        h = rail ? 32 : 54
+      c.save()
+      c.translate(v.x, v.y + offsets.get(v.level))
+      c.rotate((v.angle * Math.PI) / 180)
+      const color = rail ? d.colors[v.num] || '#526781' : dark ? '#394b65' : '#e0e8f3'
+      c.fillStyle = color
+      c.fillRect(-w / 2, -h / 2, w, h)
+      c.fillStyle = rail ? contrast(color) : dark ? 'white' : '#20334b'
+      c.font = font(15, 600)
+      c.textAlign = 'center'
+      if (rail) {
+        const l = find(v.num),
+          dest = v.dest || (v.dir === 'both' ? 'none' : v.dir === 'left' ? 'first' : 'last')
         const end =
-          line?.loop && ['first', 'last'].includes(dest)
+          l?.loop && ['first', 'last'].includes(dest)
             ? dest === 'first'
               ? '内环'
               : '外环'
-            : endStop(line, dest)?.[0] || ''
-        c.fillStyle = color
-        c.fillRect(-195, y - 12, 390, 24)
-        c.fillStyle = contrast(color)
-        c.fillText(
-          [
-            f.dir === 'right' ? '' : '◀',
-            pass ? '' : (f.no || '—') + '台',
-            line ? titleCN(line) : '未分配',
-            f.trackNo,
-            f.track,
-            end,
-            f.dir === 'left' ? '' : '▶',
-          ]
-            .filter(Boolean)
-            .join('  '),
-          0,
-          y,
-          376,
-        )
-        if (f.track !== '正线') {
+            : endStop(l, dest)?.[0]
+        const linkedName = dockTitle(layers, v)
+        const label = [
+          v.name,
+          linkedName && !v.name.includes(linkedName) ? linkedName : '',
+          l ? titleCN(l) : '未分配',
+          v.trackNo ? v.trackNo + ' 道' : '',
+          v.track,
+          end,
+        ]
+          .filter(Boolean)
+          .join('  ·  ')
+        c.fillText(label, 0, 0, 356)
+        if (v.dir !== 'right') c.fillText('◀', -190, 0)
+        if (v.dir !== 'left') c.fillText('▶', 190, 0)
+        if (v.track !== '正线') {
           c.strokeStyle = c.fillStyle
           c.setLineDash([8, 6])
           c.beginPath()
-          c.moveTo(-194, y + 10)
-          c.lineTo(194, y + 10)
+          c.moveTo(-205, 13)
+          c.lineTo(205, 13)
           c.stroke()
           c.setLineDash([])
         }
-      })
-      if (ps[state.at] === a) {
-        c.strokeStyle = '#2385fa'
-        c.lineWidth = 2
-        c.strokeRect(-201, -66, 402, 132)
+      } else {
+        c.fillText(v.name, 0, -8, 335)
+        c.font = font(13, 500)
+        c.fillText(
+          [v.shape, v.a && 'A 面 ' + deckNo(v.a), v.b && 'B 面 ' + deckNo(v.b)].filter(Boolean).join('    '),
+          0,
+          12,
+          335,
+        )
+      }
+      if (state.id === v.id) {
+        c.strokeStyle = blue
+        c.lineWidth = 2.5
+        c.strokeRect(-w / 2 - 3, -h / 2 - 3, w + 6, h + 6)
       }
       c.restore()
     }
   }
   const point = (e) => {
     const r = canvas.getBoundingClientRect()
-    return [((e.clientX - r.left) * 800) / r.width, ((e.clientY - r.top) * canvas.height) / r.height]
+    return [((e.clientX - r.left) * 800) / r.width, ((e.clientY - r.top) * height) / r.height]
   }
   let drag
   canvas.onpointerdown = (e) => {
-    const [x, y] = point(e),
-      a = visible()
-        .reverse()
-        .find((a) => {
-          const t = (a.angle * Math.PI) / 180,
-            u = x - a.x,
-            v = y - a.y
-          return (
-            Math.abs(u * Math.cos(t) + v * Math.sin(t)) < 200 &&
-            Math.abs(v * Math.cos(t) - u * Math.sin(t)) < (a.type === '通过线' ? 15 : 65)
-          )
-        })
-    if (!a) return
-    state.at = ps.indexOf(a)
-    drag = { a, x: x - a.x, y: y - a.y }
+    if (e.button !== 0) return
+    const [x, y] = point(e)
+    const hit = visible
+      .slice()
+      .reverse()
+      .find((v) => {
+        const t = (v.angle * Math.PI) / 180,
+          u = x - v.x,
+          b = y - v.y - offsets.get(v.level),
+          rail = v.kind === 'rail'
+        return (
+          Math.abs(u * Math.cos(t) + b * Math.sin(t)) < (rail ? 208 : 181) &&
+          Math.abs(b * Math.cos(t) - u * Math.sin(t)) < (rail ? 17 : 28)
+        )
+      })
+    canvas.focus({ preventScroll: true })
+    if (!hit) {
+      select('')
+      return
+    }
+    state.id = hit.id
+    drag = { x, y, hit, ox: hit.x, oy: hit.y }
     canvas.setPointerCapture(e.pointerId)
     paint()
   }
   canvas.onpointermove = (e) => {
     if (!drag) return
     const [x, y] = point(e),
-      { a } = drag
+      { hit: v, ox, oy } = drag
     if (!drag.started) {
+      if (Math.hypot(x - drag.x, y - drag.y) < 4) return
       checkpoint()
       drag.started = true
+      v.dock = ''
+      if (v.kind === 'rail' && !v.customName) v.name = '线路 ' + v.id.slice(1)
     }
-    const t = (a.angle * Math.PI) / 180,
-      dx = Math.abs(Math.cos(t)) * 200 + Math.abs(Math.sin(t)) * 66,
-      dy = Math.abs(Math.sin(t)) * 200 + Math.abs(Math.cos(t)) * 66
-    a.x = Math.max(dx, Math.min(800 - dx, x - drag.x))
-    a.y = Math.max(dy, Math.min(canvas.height - dy, y - drag.y))
+    const t = (v.angle * Math.PI) / 180,
+      limit = Math.abs(Math.cos(t)) * 210 + Math.abs(Math.sin(t)) * 65
+    v.x = Math.max(limit, Math.min(800 - limit, ox + x - drag.x))
+    v.y = Math.max(70, Math.min(Math.max(oy, 460), oy + y - drag.y))
+    if (v.kind === 'deck') moveDeck(layers, v)
     paint()
   }
-  canvas.onpointerup = canvas.onpointercancel = () => {
-    if (drag) {
-      drag = null
-      refresh()
+  canvas.onpointerup =
+    canvas.onpointercancel =
+    canvas.onlostpointercapture =
+      () => {
+        if (!drag) return
+        const moved = drag.started
+        drag = null
+        if (moved) finished()
+        else select(state.id)
+      }
+  paint()
+}
+function editYards(sid, links) {
+  const areas = yardsFor(sid, links)
+  if (yardFocus.sid !== sid) yardFocus = { sid, area: 0, id: null, floor: 'all' }
+  const state = yardFocus
+  state.area = Math.max(0, Math.min(areas.length - 1, state.area))
+  const area = areas[state.area],
+    layers = migrateArea(area)
+  const levels = yardLevels(layers)
+  if (!levels.map(String).includes(state.floor)) state.floor = 'all'
+  const shown = layers.filter((v) => state.floor === 'all' || v.level === +state.floor)
+  if (state.id == null) state.id = shown[0]?.id || ''
+  const v = shown.find((x) => x.id === state.id)
+  const panel = $('layerFields'),
+    tree = $('layerList'),
+    info = $('yardInfo'),
+    pick = $('yardPick'),
+    floor = $('floorView')
+  const redraw = () => editYards(sid, links)
+  const select = (id) => {
+    state.id = id
+    redraw()
+  }
+  const save = () => {
+    persist()
+    redraw()
+  }
+  const act = (fn) => {
+    checkpoint()
+    fn()
+    save()
+  }
+  const choose = (el, items, value) => {
+    el.replaceChildren()
+    options(el, items)
+    el.value = String(value)
+  }
+  const label = (box, txt) => {
+    let b = document.createElement('small')
+    b.textContent = txt
+    box.append(b)
+  }
+  const status = $('yardStatus')
+  const names = areas.map((a, i) => [i, a.name])
+  choose(pick, names, state.area)
+  choose(floor, [['all', '全部楼层'], ...levels.map((z) => [z, floor112(z)])], state.floor)
+  pick.onchange = () => {
+    state.area = +pick.value
+    state.id = null
+    state.floor = 'all'
+    redraw()
+  }
+  floor.onchange = () => {
+    state.floor = floor.value
+    select(null)
+  }
+  $('newYard').onclick = () =>
+    act(() => {
+      state.area = areas.length
+      areas.push({ name: '站场 ' + (state.area + 1), layers: [], serial: 0 })
+      state.floor = 'all'
+      state.id = ''
+    })
+  info.replaceChildren()
+  panel.replaceChildren()
+  tree.replaceChildren()
+  function rename(box, key, obj, title) {
+    const input = control(box, title, obj[key], null, (s) => {
+      const name = s.trim()
+      if (!name || obj[key] === name) {
+        input.value = obj[key]
+        return
+      }
+      checkpoint()
+      obj[key] = name
+      if (key === 'name' && obj !== area) obj.customName = true
+      persist()
+      if (obj === area) pick.options[state.area].textContent = name
+      else {
+        const b = tree.querySelector('[aria-pressed=true] strong')
+        if (b) b.textContent = name
+        draw()
+      }
+    })
+    input.maxLength = 48
+  }
+  rename(info, 'name', area, '站场名称')
+  if (areas.length > 1)
+    button(info, '删除此站场', () => {
+      if (confirm('删除「' + area.name + '」及其中的 ' + layers.length + ' 个图层？'))
+        act(() => {
+          areas.splice(state.area, 1)
+          state.id = null
+          state.floor = 'all'
+        })
+    }).className = 'danger112'
+  function add(kind) {
+    act(() => {
+      const n = state.floor === 'all' ? (v?.level ?? 0) : +state.floor
+      const group = layers.filter((p) => p.level === n)
+      let y = 110
+      while (group.some((p) => Math.abs(p.y - y) < 80)) y += 110
+      const item = layer112(area, kind, n, 400, y)
+      let id = 1
+      if (kind === 'deck') {
+        const nums = new Set(layers.flatMap((q) => [q.a, q.b]))
+        while (nums.has(String(id)) || nums.has(String(id + 1))) id += 2
+        item.a = String(id)
+        item.b = String(id + 1)
+        item.name = deckNo(id) + ' / ' + deckNo(id + 1)
+      } else {
+        while (layers.some((p) => p.name === '线路 ' + id)) id++
+        item.name = '线路 ' + id
+        item.num = links[0].l.num
+      }
+      state.id = item.id
+    })
+    $('plan').focus({ preventScroll: true })
+  }
+  $('addDeck').onclick = () => add('deck')
+  $('addRail').onclick = () => add('rail')
+  $('layerCount').textContent = shown.length + ' 个'
+  for (const z of yardLevels(shown)) {
+    label(tree, floor112(z))
+    for (const item of shown.filter((p) => p.level === z).reverse()) {
+      const b = button(tree, '', () => {
+        select(item.id)
+        $('plan').focus({ preventScroll: true })
+      })
+      b.setAttribute('aria-pressed', String(item === v))
+      const dot = document.createElement('i'),
+        name = document.createElement('strong')
+      dot.style.background = item.kind === 'deck' ? '#90a4bd' : d.colors[item.num] || '#697a90'
+      name.textContent = item.name
+      b.append(dot, name)
+      label(b, item.kind === 'deck' ? '站台' : item.dock ? '已贴附' : '线路')
     }
   }
-  paint()
+  const draw = () => yardScene(area, state, select, save)
+  draw()
+  status.textContent = '选中图层后按 Delete 或 Backspace 删除　·　⌘ / Ctrl Z 撤销'
+  if (!v) {
+    label(panel, '选择图层以编辑名称、楼层和方向。')
+    return
+  }
+  const rail = v.kind === 'rail',
+    attached = rail && !!v.dock
+  const title = document.createElement('h3')
+  title.textContent = rail ? '线路' : '站台'
+  panel.append(title)
+  rename(panel, 'name', v, rail ? '线路图层名称' : '站台名称')
+  function field(key, title, opts, after) {
+    const el = control(panel, title, v[key] ?? '', opts, (val) => {
+      const result = ['angle', 'level', 'side'].includes(key) ? Number(val) : val.trim()
+      if (v[key] === result) return
+      const mutate = () => {
+        const prev = deckTitle(v)
+        v[key] = result
+        if (!rail && ['a', 'b'].includes(key) && !v.customName && v.name === prev) {
+          v.name = deckTitle(v)
+          panel.querySelector('input').value = v.name
+          tree.querySelector('[aria-pressed=true] strong').textContent = v.name
+        }
+        after?.()
+        if (!rail) {
+          moveDeck(layers, v)
+          for (const line of layers)
+            if (line.dock === v.id && !line.customName && !line.trackNo)
+              line.name = dockTitle(layers, line) + '线路'
+        } else followDeck(layers, v)
+      }
+      if (opts) act(mutate)
+      else {
+        checkpoint()
+        mutate()
+        persist()
+        draw()
+      }
+    })
+    if (!opts) el.maxLength = 32
+    return el
+  }
+  const deck = layers.find((p) => p.id === v.dock)
+  if (rail) {
+    const slots = [['', '自由放置']]
+    for (const p of layers.filter((p) => p.kind === 'deck'))
+      for (const side of [-1, 1]) {
+        const clash = layers.some((r) => r !== v && r.dock === p.id && r.side === side)
+        if (!clash)
+          slots.push([
+            p.id + ':' + side,
+            p.name + ' · ' + (side < 0 ? 'A 面' : 'B 面') + ' · ' + floor112(p.level),
+          ])
+      }
+    control(panel, '贴附站台', deck ? v.dock + ':' + v.side : '', slots, (val) =>
+      act(() => {
+        const [id, side] = val.split(':')
+        v.dock = id
+        if (id) {
+          v.side = +side
+          followDeck(layers, v)
+          state.floor = 'all'
+        }
+        if (!v.customName) v.name = id ? dockTitle(layers, v) + '线路' : '线路 ' + v.id.slice(1)
+      }),
+    )
+    if (deck) label(panel, '跟随站台移动和旋转。直接拖动线路可解除贴附。')
+    else label(panel, '可选择空闲站台面，也可保留为独立线路。')
+    field(
+      'num',
+      '服务线路',
+      [['', '未分配'], ...links.map(({ l }) => [l.num, titleCN(l)])],
+      () => (v.dest = ''),
+    )
+    field(
+      'track',
+      '股道类型',
+      ['正线', '侧线', '到发线', '存车线', '通过线'].map((k) => [k, k]),
+    )
+    field('trackNo', '股道编号')
+    field('dir', '行车方向', [
+      ['right', '向右 →'],
+      ['left', '向左 ←'],
+      ['both', '双向 ↔'],
+    ])
+    const l = find(v.num)
+    if (l) field('dest', '方向标注', [['', '跟随行车方向'], ...directions(l)])
+  } else {
+    field(
+      'shape',
+      '站台类型',
+      ['岛式', '侧式', '单侧'].map((k) => [k, k]),
+    )
+    for (const [key, side] of [
+      ['a', -1],
+      ['b', 1],
+    ]) {
+      field(key, key.toUpperCase() + ' 面站台编号')
+      const track = layers.find((p) => p.dock === v.id && p.side === side)
+      if (track) button(panel, '编辑 ' + track.name + ' ↗', () => select(track.id))
+    }
+  }
+  if (!attached) {
+    field(
+      'level',
+      '楼层',
+      Array.from({ length: 31 }, (_, i) => [15 - i, floor112(15 - i)]),
+      () => (state.floor = 'all'),
+    )
+    field(
+      'angle',
+      '旋转',
+      Array.from({ length: 8 }, (_, i) => [45 * i, 45 * i + '°']),
+      () => (v.x = Math.min(580, Math.max(220, v.x))),
+    )
+    if (areas.length > 1)
+      control(panel, '移至站场', state.area, names, (val) =>
+        act(() => {
+          const target = areas[+val],
+            to = migrateArea(target),
+            bundle = layers.filter((p) => p === v || p.dock === v.id)
+          area.layers = layers.filter((p) => !bundle.includes(p))
+          const id = 'y' + ++target.serial
+          v.id = id
+          for (const p of bundle) {
+            if (p !== v) {
+              p.id = 'y' + ++target.serial
+              p.dock = id
+            }
+            to.push(p)
+          }
+          state.area = +val
+          state.id = id
+          state.floor = 'all'
+        }),
+      )
+  }
+  const tools = bar(panel)
+  function shift(by) {
+    act(() => {
+      const i = layers.indexOf(v)
+      layers.splice(i, 1)
+      layers.splice(i + by, 0, v)
+    })
+  }
+  button(tools, '上移一层', () => shift(1)).disabled = v === layers.at(-1)
+  button(tools, '下移一层', () => shift(-1)).disabled = v === layers[0]
+  const del = button(panel, rail ? '删除线路图层' : '删除站台', () =>
+    act(() => {
+      removeLayer(area, v)
+      state.id = ''
+    }),
+  )
+  del.id = 'deleteLayer112'
+  del.className = 'danger112'
+  if (!rail) label(panel, '删除站台后，已贴附的线路保留在原位。')
 }
 function inspectorTab(component) {
   $('partPanel').hidden = !component
@@ -3363,7 +3931,127 @@ function inspectorTab(component) {
 }
 $('partTab').onclick = () => inspectorTab(true)
 $('boardTab').onclick = () => inspectorTab(false)
-$('help111').onclick = $('helpCanvas').onclick = () => $('manual111').showModal()
+const guide112 = [
+  [
+    '快速上手',
+    [
+      [
+        '建立线路',
+        '首页填写线路和中英文站名，点击「保存线路」。站号留空会按站序生成，手填的站号会随车站移动。',
+      ],
+      [
+        '制作第一张导视',
+        '在「本站」选择车站，再选择模板生成导视。点击牌面上的文字、图标或左侧图层，即可修改属性。',
+      ],
+      [
+        '导出与备份',
+        '导出 PNG 用于游戏内展示。点击「保存工程」下载可继续编辑的 JSON，换设备或更新版本前请先备份。',
+      ],
+    ],
+  ],
+  [
+    '车站结构',
+    [
+      ['按站场布置', '首次打开车站时会生成基础布局。可以删除所有图层从空白开始，也可以为其他区域新建站场。'],
+      [
+        '站台和线路分别编辑',
+        '新建站台，设置站台名称和两侧编号。再新建线路，在属性中选择服务线路、正线或侧线、股道编号与方向。此操作不会新建首页的运营线路。',
+      ],
+      [
+        '贴附或自由放置',
+        '选择线路的「贴附站台」，指定空闲的 A 面或 B 面。站台移动时线路跟随，拖开线路即可分离。两侧分配给不同运营线路可表示同台换乘。',
+      ],
+      [
+        '撤销与拆分',
+        '在「站名与换乘关系」中拆分同名车站。车站页可撤销最近 40 步，离开后再进入会开始新的撤销记录。',
+      ],
+    ],
+  ],
+  [
+    '画布排版',
+    [
+      [
+        '七格牌面示例',
+        '在「画布设置」选择七格。把图标固定为一格，出口选择「填满剩余空间」，它会占据其余六格。',
+      ],
+      [
+        '长文字处理',
+        '默认等比缩小。保持字高可选横向压缩，想保留字形可选择优先扩宽。安全线与背景预览不会导出。',
+      ],
+      ['调整图层', '点选图层可直接编辑细分隔线或留白。点击锁形图标防止误改。多选后可批量调整颜色和宽度。'],
+    ],
+  ],
+  [
+    '项目与导出',
+    [
+      ['整理项目', '在「项目」中按车站或线路建立文件夹，拖动画布调整分类，双击画布打开。'],
+      [
+        '将画布加入本站总览',
+        '把已有画布纳入当前车站的动线预览与批量导出。画布的车站文件夹可能变化，牌面文字保持原样。',
+      ],
+      ['批量导出', '在总览选择车站并下载该站的全部导视。首页的线路批量导出则根据站序生成站名牌和站序图。'],
+    ],
+  ],
+  [
+    '快捷键',
+    [
+      ['撤销 / 重做', '⌘ Z|⌘ Shift Z'],
+      ['删除所选图层', 'Delete|Backspace'],
+      ['缩放 / 平移', '滚轮|空格拖动'],
+      ['多选 / 连选', '⌘ 点击|Shift 点击'],
+      ['全选 / 取消选择', '⌘ A|Esc'],
+      ['复制 / 粘贴 / 剪切', '⌘ C|⌘ V|⌘ X'],
+      ['制作副本', '⌘ D'],
+      ['组合 / 解组', '⌘ G|⌘ Shift G'],
+      ['锁定 / 解锁', '⌘ L'],
+      ['画布复位', '⌘ 0'],
+      ['保存工程', '⌘ S'],
+    ],
+  ],
+]
+function guideShow(i) {
+  const tabs = $('guideTabs'),
+    page = $('guidePage')
+  tabs.replaceChildren()
+  page.replaceChildren()
+  guide112.forEach(([name], j) =>
+    button(tabs, name, () => guideShow(j)).setAttribute('aria-pressed', String(i === j)),
+  )
+  const keyboard = i === guide112.length - 1
+  if (keyboard) {
+    const note = document.createElement('p')
+    note.textContent = 'Windows 用 Ctrl 代替 ⌘。输入框内优先编辑文字。'
+    page.append(note)
+  }
+  guide112[i][1].forEach(([name, body], j) => {
+    const row = document.createElement('div'),
+      title = document.createElement('strong')
+    title.textContent = name
+    row.append(title)
+    if (keyboard) {
+      row.className = 'shortcut112'
+      for (const key of body.split('|')) {
+        const cap = document.createElement('kbd')
+        cap.textContent = key
+        row.append(cap)
+      }
+    } else {
+      row.className = 'step112'
+      row.dataset.step = String(j + 1).padStart(2, '0')
+      const desc = document.createElement('p')
+      desc.textContent = body
+      row.append(desc)
+    }
+    page.append(row)
+  })
+  page.scrollTop = 0
+}
+function openGuide112() {
+  guideShow(!$('structure').hidden ? 1 : document.body.classList.contains('hub') ? 0 : 2)
+  $('manual111').showModal()
+}
+$('help111').onclick = $('helpCanvas').onclick = $('yardHelp').onclick = openGuide112
+
 $('closeManual').onclick = () => $('manual111').close()
 window.addEventListener(
   'keydown',
@@ -3374,9 +4062,15 @@ window.addEventListener(
     }
     if (e.target.matches('input,textarea,[contenteditable=true]') || document.querySelector('dialog[open]'))
       return
+    if (!$('structure').hidden && ['Backspace', 'Delete'].includes(e.key) && !e.target.matches('select')) {
+      e.preventDefault()
+      e.stopImmediatePropagation()
+      if (!e.repeat) $('deleteLayer112')?.click()
+      return
+    }
     if (e.key === '?') {
       e.preventDefault()
-      $('manual111').showModal()
+      openGuide112()
       return
     }
     if (!$('structure').hidden && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
