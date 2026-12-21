@@ -12,7 +12,7 @@
 - [查看最新版本与更新记录](https://github.com/juzipiqaq/JR-GK-Signmaker/releases/latest)
 - [下载最新正式版离线包](https://github.com/juzipiqaq/JR-GK-Signmaker/releases/latest)
 
-## V1.1.3 本地测试
+## V1.1.3 使用要点
 
 车站页可切换按楼层和叠层显示。拖动线路至同层空闲的站台面，出现绿色边线时松开即可贴附。按住 Option 或 Alt 拖动可绕过吸附。选中站台按 ⌘ D 或 Ctrl D 建立独立副本，也可以在属性中选择「连同线路复制」。站台号按面显示，垂直方向的文字正向排列。
 
