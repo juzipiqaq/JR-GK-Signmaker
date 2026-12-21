@@ -85,19 +85,7 @@ function studioPanel() {
   box.replaceChildren()
   layers.replaceChildren()
   button(layers, '复制整张画布', clonePage)
-  d.a.forEach((v, i) => {
-    let b = button(
-      layers,
-      (v.locked ? '锁 ' : '') +
-        (v.hidden ? '隐 ' : '') +
-        (v.group ? '组 ' : '') +
-        (i + 1) +
-        ' · ' +
-        (v.cn || names[v.t]),
-      (e) => selectAt(i, e),
-    )
-    b.className = ids.includes(i) ? 'picked' : ''
-  })
+  d.a.forEach((v,i)=>layerButton(layers,v,i,ids))
   const list = ids.map((i) => d.a[i]),
     locked = list.some((v) => v.locked)
   $('fields').hidden = locked

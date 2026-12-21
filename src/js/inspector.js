@@ -46,7 +46,7 @@ let linked=o.detached?null:find(o.num)
 if((linkTypes.includes(o.t)||o.wayfinding)&&o.part!=='exit'){
 let b=document.createElement('select');b.setAttribute('aria-label','关联线路');options(b,[...(!linked?[['','首页添加或选择线路']]:[]),...d.network.map(v=>[v.num,titleCN(v)+' · '+v.list.length+' 站'])]);b.value=linked?o.num:''
 b.onchange=()=>{if(b.value)change(()=>{d.active=b.value;sync(o,active())})};f.append(b)
-if(linked&&localTypes.includes(o.t)&&linked.list.length){let pick=document.createElement('select');pick.setAttribute('aria-label','本站');options(pick,linked.list.map(([n,e],i)=>[i,(i+1)+' · '+n+' / '+e]));pick.value=o.at??linked.at;pick.onchange=()=>change(()=>{linked.at=+pick.value;sync(o,linked)});f.append(pick)}
+if(linked&&localTypes.includes(o.t)&&linked.list.length){let pick=document.createElement('select');pick.setAttribute('aria-label','本站');options(pick,linked.list.map(([n,e],i)=>[i,stationNo(linked.list[i],i)+' · '+n+' / '+e]));pick.value=o.at??linked.at;pick.onchange=()=>change(()=>{linked.at=+pick.value;sync(o,linked)});f.append(pick)}
 }
 if(o.t===7){o.bg=o.bg||'white';o.span=o.span||'40';field('留白底色','bg',[['white','白色'],['yellow','出口黄'],['gray','JR 深灰'],['green','入口绿'],['line','线路色']]);if(o.bg==='line'){if(!find(o.fillLine)&&!o.fillColor)o.fillLine=active()?.num||'';field('取色线路','fillLine',d.network.length?d.network.map(l=>[l.num,titleCN(l)]):[['','请先在首页创建线路']])}field('宽度 · 相对牌高','span',[10,20,30,40,50,75,100,150,200].map(n=>[n,n+'%']))}
 if(o.t===16)field('站台号 · 如 1·2','track')
@@ -101,7 +101,7 @@ if([2,3,5,13].includes(o.t)&&!o.numbered){o.align=o.align||'left';field('对齐�
 }
 if(o&&tall(d)){field('最小高度','rows',Array.from({length:30},(_,i)=>[i+2,(i+2)+' 格']))}
 if(o&&!tall(d)){o.dock=o.dock||'flow';field('组件贴边','dock',[['flow','随画布排列'],['left','移到最左端'],['right','移到最右端']])}
-let p=document.createElement('p');p.textContent=o?(o.part?names[18+partNames.indexOf(o.part)]:names[o.t])+' · 宽度及间距自动计算':'';f.append(p);clipStatus();studioPanel();draw()
+clipStatus();studioPanel();draw()
 }
 options($('widths'),[[0,'自动适配'],...Array.from({length:32},(_,i)=>[i+1,i+1+' 格'])])
 options($('heightSel'),[50,60,65,70,75,80,90,100].map(x=>[x,x+'%']))

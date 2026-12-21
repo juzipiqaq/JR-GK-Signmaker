@@ -40,7 +40,7 @@ function drawTall(model,canvas,c){
    list.forEach((v,i)=>{
     const closed=unfinished(line?.list[i]),cy=y(i),here=i===current&&!closed,past=closed||!line?.loop&&(rev?i>current:i<current),col=here?red:past?'#858c93':ink
     if(closed)rect(8,cy-step/2,14,step,gray);disc(15,cy,6.6,'white');if(here)disc(15,cy,6,red)
-    text(code,15,cy-.4,5.3,9,here?'white':col,600,'center');text(String(i+1).padStart(2,'0'),15,cy+4.8,6.1,10,here?'white':col,700,'center')
+    text(code,15,cy-.4,5.3,9,here?'white':col,600,'center');text(stationNo(line?.list[i],i),15,cy+4.8,6.1,10,here?'white':col,700,'center')
     text(v+(closed?'（未完工）':''),27,cy-1,9.3,48,col,here?700:500);text(o.english?.[i],27,cy+6.6,6,48,col)
     const time=line?.list[i]?.[2],base=line?.list[current]?.[2]
     if(!here&&time!=null&&time!==''&&base!=null&&base!==''&&Number.isFinite(time-base))text(Math.abs(time-base),98,cy+2,6,10,col,500,'right')

@@ -14,6 +14,8 @@ if(en&&!/line$/i.test(en))en+=' Line'
 if(!n||!/^[-0-9A-Za-z一-鿿]+$/.test(n)||Object.hasOwn(Object.prototype,n))return showError('请输入线路编号，例如 2 或 A。')
 if(n!==original&&find(n))return showError('该线路号已存在，请换一个编号。')
 let list=draft.list.map(pair=>pair.map(t=>String(t??'').trim())).filter(a=>a[0]||a[1])
+if(list.some(r=>r[5]&&!/^[a-zA-Z0-9-]{1,6}$/.test(r[5])))return showError('站号请填 1–6 位字母、数字或短横线。')
+if(new Set(list.map((r,i)=>stationNo(r,i).toUpperCase())).size!==list.length)return showError('本线路的站号重复，请检查自定义站号和自动站号。')
 if(list.some(v=>!v[0]||!v[1]||/[,，、；;]/.test(v[0])))return showError('请补齐每个车站的中英文名，中文名中请勿使用分隔符。')
 if(!list.length&&allItems().some(o=>o.num===original&&[11,12,17].includes(o.t)))return showError('当前站牌正在使用此线路，请保留至少一站。');if(list.length>100)return showError('每条线路最多 100 站。')
 if(!/^#[a-f0-9]{6}$/i.test($('hex').value))return showError('色号格式应为 #0075BF。')
@@ -27,6 +29,7 @@ if(old)for(const row of list){
 if(old)d.network[d.network.indexOf(old)]=v;else d.network.push(v)
 stationIndex();d.colors[n]=$('tint').value
 if(old&&original!==n){
+ updateYardLines(original,n)
  for(const map of Object.values(d.structures||{})){
  if(map[original]){map[n]=map[original];delete map[original]}
  for(const a of Object.values(map))if(a.partner===original)a.partner=n
@@ -57,7 +60,7 @@ function lineList(){autoOrder();
 let box=$('lineList');box.replaceChildren()
 for(let [i,l] of d.network.entries()){let row=document.createElement('div');box.append(row);let handle=button(row,'⠿',()=>{});handle.className='handle';handle.title='拖动线路';handle.onpointerdown=e=>grabStation(e,i,row,true);let b=button(row,titleCN(l)+' · '+l.list.length+' 站',()=>{if(!dirty||saveLine())editLine(l.num)});b.style.setProperty('--line',d.colors[l.num]);if(l.num===original)b.className='selected'}
 }
-function stationOptions(){let p=$('stationPick');p.replaceChildren();options(p,draft.list.map(([cn,en],i)=>[i,(i+1)+' · '+(cn||'未命名')+'  '+en]));p.value=draft.at}
+function stationOptions(){let p=$('stationPick');p.replaceChildren();options(p,draft.list.map(([cn,en],i)=>[i,stationNo(draft.list[i],i)+' · '+(cn||'未命名')+'  '+en]));p.value=draft.at}
 function reorder(from,to){
 let arr=draft.list,selected=arr[draft.at]
 if(from===to||from<0||to<0||to>=arr.length)return

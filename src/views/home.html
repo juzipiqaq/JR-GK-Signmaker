@@ -1,16 +1,26 @@
-<div id=home><div id=hub><div class=row><h1 class=grow>线路与车站</h1><button id=resetAll>清除所有</button><button class=primary id=blank>＋ 新建空白导视</button></div><small>按行车顺序维护中英文站名。选择本站，即可生成双语站名牌或 JR 式站序图。</small>
+<div id=home><div id=hub><div class=row><h1 class=grow>线路与车站</h1><button id=help111>操作指南　?</button><button id=resetAll>清除所有</button><button class=primary id=blank>＋ 新建空白导视</button></div><small>按行车顺序维护中英文站名。选择本站，即可生成双语站名牌或 JR 式站序图。</small>
 <div id=cards><div class=panel><div class=row><h2 class=grow>线路</h2><button id=autoLines>按编号排序</button></div><div id=lineList></div><button id=newLine>＋ 新建线路</button> <button id=deleteLine style="color:#b93232">删除线路</button><hr><p>本机自动保存。换设备或移动 HTML 前，请保存工程 JSON，内含所有线路和所有画布。</p></div>
 <div class=panel><div class=row><h2 class=grow id=lineTitle>线路资料</h2><button id=commit>保存线路</button></div>
 <div class=generate><div class=row><strong>本站</strong><select id=stationPick></select><select id=genType><option value=12>站名牌A</option><option value=17>站名牌B</option><option value=18>站序图</option><option value=26>纵向站序图</option><option value=21>车站标牌A</option><option value=22>车站标牌B</option></select><button id=sign>生成导视</button><button id=batchHome class=primary>批量导出</button></div><p id=msg>生成后可在画布中切换车站。修改或命名后自动保留，未编辑的预览会被替换。</p></div>
 <label><input type=checkbox id=loop110 style="width:auto"> 环线 · 试验</label><div class=lineForm><select id=lineKind><option value=number>编号线路</option><option value=name>命名线路</option></select><span id=named hidden><input id=lineCn placeholder="大江户线" aria-label="线路中文名"><input id=lineEn placeholder="Oedo Line" aria-label="线路英文名"></span><strong id=numLabel>线路号</strong><input id=no maxlength=8 placeholder="输入编号"><input id=abbr placeholder="缩写（可选）" maxlength=5 aria-label="线路缩写"><strong>线路色</strong><button id=choose></button><output id=hexRead></output><input hidden id=tint></div><div hidden id=palette><select id=cityPick></select><div id=chips></div><input id=hex hidden maxlength=7 placeholder="#0075BF"></div>
 <hr><div class=row><b>站序</b><small class=grow>拖动左侧把手调整顺序</small><button id=reverseStations title="将当前线路所有车站从末站到首站反向排列">⇅ 反转站序</button><button id=pasteBtn>批量粘贴</button><button id=add>＋ 车站</button></div>
 <div hidden id=batch><textarea rows=5 id=bulk placeholder="每行一站，中文、英文、可选的累计分钟用 Tab 或逗号分隔"></textarea><button id=append>追加到站序</button></div>
-<div class=columns><span></span><span>序号</span><span>中文站名</span><span>English</span><span title="从首站起算的累计分钟数，选填">累计分</span><span>未完工</span></div><div id=rows></div>
+<small>站号可填 01、A2 等，留空按站序自动编号。换乘站各线路可分别编号。</small><div class=columns><span></span><span>序号</span><span title="留空按顺序自动编号">站号</span><span>中文站名</span><span>English</span><span title="从首站起算的累计分钟数，选填">累计分</span><span>未完工</span></div><div id=rows></div>
 </div></div><div id=fontPanel class=panel>
 <div class=row><h2 class=grow>全局字体</h2><button class=primary id=fontSave>保存全局字体</button></div>
 <div class=fontFields><div><label for=zh>中文</label><select id=zh><option value="Source Han Sans SC">思源黑体 SC</option><option value="PingFang SC">苹方 SC</option></select></div><div><label for=en>英文与数字</label><select id=en><option>Frutiger</option><option>Helvetica Neue</option><option>Arial</option></select></div><div id=fontDemo>车站东口<br>East Exit · B5 0123</div></div>
 <small id=actual></small><small id=fontMsg role=status></small>
 <p>保存后应用到所有画布和后续工程。</p></div>
 <div id=changes aria-label="更新概要"></div></div></div>
-<div id=structure hidden><div class=row><h1 class=grow>车站结构</h1><select id=stationId></select><select id=floorView></select></div>
-<div class=mapGrid><div id=platforms></div><div><canvas id=plan width=800 height=600></canvas><p>拖动站台调整位置，选择楼层可单独编辑交叉站台。示意图随 JSON 工程保存。</p></div></div></div>
+<div id=structure hidden><div class=row><h1 class=grow>车站结构</h1><select id=stationId></select><button id=yardUndo>↶ 撤销</button><button id=yardRedo>↷ 重做</button></div>
+<div class=mapGrid><div id=platforms></div><div><div class=yardBar><select id=yardPick aria-label="当前站场"></select><select id=floorView aria-label="显示楼层"></select><button id=newYard>＋ 新建站场</button></div><canvas id=plan width=800 height=600></canvas><p>点击站台编辑，拖动调整位置。实线代表正线，虚线代表侧线。站场随工程保存，离开车站页后清空本次撤销记录。</p></div></div></div>
+<dialog id=manual111 aria-labelledby=manualTitle><div class=row><h2 class=grow id=manualTitle>操作指南</h2><button id=closeManual>关闭</button></div>
+<h3>从车站到导视</h3>
+<p>首页维护线路。站号留空会自动按顺序编号，填写后固定在该站。ST 开头的内部 ID 用于识别换乘关系，独立于站号。</p>
+<p>在「车站」中选择车站，按区域新建站场，再添加站台。岛式站台两面可以选择不同线路，也可以选择同一线路并分别设置方向。侧式表示一对侧站台，单侧只保留一个站台面。通过线不设站台。各站场独立绘制，结构图不自动修改牌面。</p>
+<p>拆分会解除线路的同站换乘关系。留在车站页可连续撤销最近 40 步。离开后仍可合并同名车站，站场将分别保留。重大修改前建议下载工程备份。</p>
+<h3>编辑与导出</h3><p>在画布右侧切换「组件属性」和「画布设置」。例如七格画布可以让出口填满剩余空间，设施图标固定一格。点击左侧图层旁的锁可防止误改。</p>
+<p>「将画布加入本站总览」用于调整导视归属和本站 ZIP 导出范围，不会改写牌面。若画布原在其他车站文件夹，归属也会调整。</p>
+<h3>快捷键</h3><small>Mac 用 ⌘，Windows 用 Ctrl。输入框内优先编辑文字。</small>
+<dl><dt>打开指南</dt><dd>?</dd><dt>缩放 / 复位</dt><dd>滚轮 / ⌘ 0</dd><dt>平移</dt><dd>空格拖动 / 中键拖动</dd><dt>多选 / 连选</dt><dd>⌘ 点击 / Shift 点击</dd><dt>全选 / 取消选择</dt><dd>⌘ A / Esc</dd><dt>复制 / 粘贴 / 剪切</dt><dd>⌘ C / V / X</dd><dt>制作副本</dt><dd>⌘ D</dd><dt>组合 / 解组</dt><dd>⌘ G / ⌘ Shift G</dd><dt>锁定 / 解锁</dt><dd>⌘ L</dd><dt>撤销 / 重做</dt><dd>⌘ Z / ⌘ Shift Z</dd><dt>下载工程</dt><dd>⌘ S</dd></dl>
+<small>部分浏览器会先处理系统快捷键。纵向整牌不支持横向组件组合和粘贴。</small></dialog>

@@ -16,7 +16,7 @@ function selectAt(i,e){
   }
   sel=d.a.indexOf([...selectedItems].at(-1));anchor=sel
  }else{selectedItems=new Set([d.a[i]]);anchor=sel=i}
- groupPick();ui()
+ groupPick();inspectorTab(true);ui()
 }
 function clipStatus(){
  const n=indices().length

@@ -75,15 +75,18 @@ $('loop110').onchange = () => {
   updateSave()
 }
 $('stations110').onclick = () => {
+  if (!$('structure').hidden) return
   if (dirty && !saveLine()) return
   hideManager()
   $('home').hidden = true
   document.body.classList.add('hub')
   $('structure').hidden = false
+  clearYardHistory()
   showStation(active()?.list[active()?.at]?.[4])
 }
 $('stationId').onchange = (e) => showStation(e.target.value)
 function showStation(id) {
+  yardButtons()
   const index = stationIndex(),
     pick = $('stationId'),
     panel = $('platforms')
@@ -99,6 +102,11 @@ function showStation(id) {
   if (index.has(id)) pick.value = id
   const links = index.get(pick.value)
   $('plan').hidden = !links
+  $('newYard').disabled = !links
+  if (!links) {
+    $('yardPick').replaceChildren()
+    $('floorView').replaceChildren()
+  }
   if (!links) {
     panel.textContent = '请先在首页保存线路及车站。'
     return
@@ -110,6 +118,7 @@ function showStation(id) {
   button(panel, '同步站名到关联线路', () => {
     if (!cn.value.trim() || !en.value.trim() || /[,，、；;]/.test(cn.value))
       return alert('请填写有效的中英文站名')
+    checkpoint()
     renameStop(sid, cn.value.trim(), en.value.trim())
     structureChange()
   })
@@ -117,7 +126,9 @@ function showStation(id) {
     for (const e of links)
       button(panel, '拆分 ' + titleCN(e.l), () => {
         if (!confirm('将此线路的同名站拆成独立站点？')) return
+        checkpoint()
         const next = newStationId()
+        splitYards(sid, next, e.l.num)
         e.row[4] = next
         for (const o of allItems()) if (o.sid === sid && o.num === e.l.num) o.sid = next
         if (d.structures[sid]?.[e.l.num]) {
@@ -138,6 +149,8 @@ function showStation(id) {
       continue
     button(panel, '合并同名站 ' + other + ' · ' + entries.map((e) => titleCN(e.l)).join(' / '), () => {
       if (!confirm('确认将 ' + other + ' 合并到 ' + sid + ' 并使用本站中英文名称？')) return
+      checkpoint()
+      mergeYards(sid, other)
       for (const e of entries) {
         e.row[4] = sid
         e.row[1] = row[1]
@@ -150,191 +163,5 @@ function showStation(id) {
       structureChange()
     })
   }
-  const model = (d.structures[sid] ??= {})
-  const layers = links.map(({ l }, i) => {
-    const a = (model[l.num] ??= {
-      level: -1 - i,
-      angle: (i % 2) * 90,
-      type: '岛式',
-      x: 400,
-      y: 300,
-      flip: '0',
-      tag: String(i * 2 + 1) + ' / ' + (i * 2 + 2),
-    })
-    return { l, a }
-  })
-  const filter = $('floorView'),
-    old = filter.value
-  filter.replaceChildren()
-  options(filter, [
-    ['all', '全部楼层'],
-    ...[...new Set(layers.map((v) => v.a.level))].sort((a, b) => b - a).map((v) => [v, '楼层 ' + v]),
-  ])
-  filter.value = layers.some((v) => String(v.a.level) === old) ? old : 'all'
-  filter.onchange = paint
-  let chosen = 0
-  layers.forEach(({ l, a }, i) => {
-    const box = document.createElement('details'),
-      head = document.createElement('summary')
-    head.textContent = titleCN(l)
-    head.style.borderLeft = '6px solid ' + d.colors[l.num]
-    box.append(head)
-    panel.append(box)
-    box.open = i === 0
-    head.onclick = () => {
-      chosen = i
-      filter.value = 'all'
-      paint()
-    }
-    function prop(title, k, opts) {
-      control(box, title, a[k], opts, (v) => {
-        a[k] = ['level', 'angle'].includes(k) ? Number(v) : v
-        if (a.type === '同台换乘' && model[a.partner])
-          Object.assign(model[a.partner], { angle: a.angle, level: a.level, x: a.x, y: a.y })
-        if (k === 'level' || k === 'type') {
-          structureChange()
-          $('platforms').querySelectorAll('details')[i].open = true
-        } else {
-          chosen = i
-          paint()
-          persist()
-        }
-      })
-    }
-    prop(
-      '楼层',
-      'level',
-      Array.from({ length: 16 }, (_, j) => [j - 10, j - 10]),
-    )
-    prop(
-      '布局',
-      'type',
-      ['岛式', '侧式', '同台换乘', '单侧'].map((v) => [v, v]),
-    )
-    prop(
-      '旋转',
-      'angle',
-      Array.from({ length: 8 }, (_, j) => [45 * j, 45 * j + '°']),
-    )
-    prop('行车方向', 'flip', [
-      [0, '上轨向右 →'],
-      [1, '上轨向左 ←'],
-    ])
-    prop('站台编号', 'tag', null)
-    if (a.type === '同台换乘')
-      control(
-        box,
-        '另一侧线路',
-        a.partner || '',
-        [['', '选择换乘线路'], ...links.filter((e) => e.l !== l).map((e) => [e.l.num, titleCN(e.l)])],
-        (v) => {
-          a.partner = v
-          if (v) {
-            const other = model[v]
-            other.level = a.level
-            other.x = a.x
-            other.y = a.y
-            other.angle = a.angle
-          }
-          structureChange()
-        },
-      )
-  })
-  const canvas = $('plan'),
-    c = canvas.getContext('2d')
-  function visible() {
-    return layers
-      .filter(
-        ({ a }) =>
-          (filter.value === 'all' || a.level === +filter.value) &&
-          !layers.some(
-            (q) =>
-              q.a.type === '同台换乘' &&
-              q.a.partner &&
-              q.a.partner === layers.find((v) => v.a === a).l.num &&
-              q.a.level === a.level &&
-              q.a.x === a.x &&
-              q.a.y === a.y &&
-              q.a.partner !== q.l.num &&
-              a.type !== '同台换乘',
-          ),
-      )
-      .sort((u, v) => u.a.level - v.a.level)
-  }
-  function paint() {
-    c.clearRect(0, 0, 800, 600)
-    for (const { a, l } of visible()) {
-      c.save()
-      c.translate(a.x, a.y)
-      c.rotate((a.angle * Math.PI) / 180)
-      const side = a.type === '侧式',
-        single = a.type === '单侧'
-      c.fillStyle = '#cbd5e1'
-      if (side) {
-        c.fillRect(-173, -66, 346, 35)
-        c.fillRect(-173, 31, 346, 35)
-      } else c.fillRect(-173, -19, 346, 38)
-      c.font = font(15, 600)
-      c.textAlign = 'center'
-      c.fillStyle = '#14233a'
-      c.fillText(a.type + '   ' + a.tag + '   /   ' + a.level + ' 层', 0, side ? -43 : 5, 324)
-      for (const dir of single ? [-1] : [-1, 1]) {
-        const line = dir === 1 && a.type === '同台换乘' ? find(a.partner) || l : l
-        const y = dir * (side ? 14 : 36),
-          right = (dir === -1) !== (+a.flip === 1),
-          color = d.colors[line.num] || '#135ab7'
-        c.fillStyle = color
-        c.fillRect(-195, y - 12, 390, 24)
-        c.fillStyle = contrast(color)
-        const end = line.loop ? (right ? '外环' : '内环') : endStop(line, right ? 'last' : 'first')?.[0] || ''
-        c.fillText((right ? '' : '◀  ') + titleCN(line) + ' · ' + end + (right ? '  ▶' : ''), 0, y + 5, 374)
-      }
-      if (layers[chosen].a === a) {
-        c.strokeStyle = '#2283fb'
-        c.setLineDash([5, 5])
-        c.strokeRect(-202, -72, 404, 144)
-      }
-      c.restore()
-    }
-  }
-  const point = (e) => {
-    const b = canvas.getBoundingClientRect()
-    return [((e.clientX - b.left) * 800) / b.width, ((e.clientY - b.top) * 600) / b.height]
-  }
-  let dragPlan
-  canvas.onpointerdown = (e) => {
-    const [x, y] = point(e)
-    const hit = visible()
-      .reverse()
-      .find(({ a }) => {
-        const t = (a.angle * Math.PI) / 180,
-          X = x - a.x,
-          Y = y - a.y
-        return (
-          Math.abs(X * Math.cos(t) + Y * Math.sin(t)) < 203 &&
-          Math.abs(Y * Math.cos(t) - X * Math.sin(t)) < 73
-        )
-      })
-    if (!hit) return
-    chosen = layers.indexOf(hit)
-    dragPlan = [x - hit.a.x, y - hit.a.y]
-    canvas.setPointerCapture(e.pointerId)
-    paint()
-  }
-  canvas.onpointermove = (e) => {
-    if (!dragPlan) return
-    const [x, y] = point(e),
-      a = layers[chosen].a
-    a.x = Math.max(60, Math.min(740, Math.round((x - dragPlan[0]) / 10) * 10))
-    a.y = Math.max(60, Math.min(540, Math.round((y - dragPlan[1]) / 10) * 10))
-    if (a.partner && a.type === '同台换乘' && model[a.partner])
-      Object.assign(model[a.partner], { x: a.x, y: a.y })
-    paint()
-  }
-  canvas.onlostpointercapture = () => {
-    dragPlan = null
-    persist()
-  }
-  paint()
-  persist()
+  editYards(sid, links, panel)
 }

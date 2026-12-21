@@ -6,7 +6,7 @@ box.replaceChildren()
 line?.list.forEach(([cn,en],i)=>{
 let label=document.createElement('label'),check=document.createElement('input'),name=document.createElement('span')
 check.type='checkbox';check.value=i;check.checked=mode==='all'||mode==='one'&&i===line.at
-name.textContent=String(i+1).padStart(2,'0')+'　'+cn+' · '+en
+name.textContent=stationNo(line.list[i],i)+'　'+cn+' · '+en
 label.append(check,name);box.append(label)
 })
 previewBatch()
@@ -17,7 +17,7 @@ let dirs=[0,1,2,3].filter(i=>$('b'+i).checked),kinds=[12,17,18].filter((n,i)=>$(
 let directional=kinds.some(n=>n!==17),err=!line?'请先添加线路。':!indexes.length?'请选择车站。':!kinds.length?'请选择导出类型。':directional&&!dirs.length?'请选择至少一个方向。':''
 if(!err)for(let n of kinds)for(let at of indexes)for(let dir of n===17?[-1]:dirs){
 let reverse=dir>=2,leftward=dir%2===1,tag=dir<0?'':(reverse?'逆行':'顺行')+(leftward?'向左':'向右')
-let label=[String(at+1).padStart(line.list.length===100?3:2,'0'),titleCN(line).slice(0,22),line.list[at][0].slice(0,26),templates[n],tag].filter(Boolean).join('_')
+let label=[line.list[at][5]||String(at+1).padStart(line.list.length===100?3:2,'0'),titleCN(line).slice(0,22),line.list[at][0].slice(0,26),templates[n],tag].filter(Boolean).join('_')
 let dim=n===17?1:n===12?3:Math.ceil(Math.max(300,54+line.list.length*20)/100);let name=exportName('导视_'+dim+'x1.png',label,$('bSuffix').value)
 items.push({n,at,reverse,leftward,folder:templates[n],name})
 }

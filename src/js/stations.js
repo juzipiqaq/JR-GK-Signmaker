@@ -43,6 +43,9 @@ draft.list.forEach((pair,i)=>{
 let row=document.createElement('div'),n=document.createElement('span');n.textContent=String(i+1).padStart(2,'0');let grip=button(row,'⠿',()=>{});grip.className='handle';grip.title='按住拖动排序 · 键盘上下键也可移动';grip.onpointerdown=e=>grabStation(e,i,row)
 grip.onkeydown=e=>{if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();let j=i+(e.key==='ArrowUp'?-1:1);reorder(i,j);box.children[j]?.firstChild.focus()}}
 row.append(n)
+const id=document.createElement('input')
+id.value=pair[5]||'';id.placeholder=n.textContent;id.maxLength=6;id.setAttribute('aria-label',n.textContent+' 站号')
+id.oninput=()=>{pair[5]=id.value.trim();dirty=true;stationOptions()};row.append(id)
 for(let j=0;j<3;j++){let a=document.createElement('input');a.value=pair[j]||'';if(j===2){a.type='number';a.min=0}a.placeholder=['中文','English','选填'][j];a.maxLength=70;a.oninput=()=>{pair[j]=a.value;dirty=true;stationOptions()};row.append(a)}
 let pending=document.createElement('input');pending.type='checkbox';pending.checked=unfinished(pair);pending.setAttribute('aria-label',n.textContent+' 未完工')
 pending.onchange=()=>{pair[3]=pending.checked?'pending':'';dirty=true};row.append(pending)
@@ -72,7 +75,7 @@ for(const model of Object.values(d.structures||{})){
  delete model[l.num]
  for(const a of Object.values(model))if(a.partner===l.num){delete a.partner;a.type='岛式'}
 }
-delete d.colors[l.num];d.active=d.network[0]?.num||'';historyList=[];future=[];persist();editLine(d.active)
+updateYardLines(l.num,'');delete d.colors[l.num];d.active=d.network[0]?.num||'';historyList=[];future=[];persist();editLine(d.active)
 }
 function editLine(n){$('deleteLine').disabled=!find(n);
 stationIndex();$('loop110').checked=!!find(n)?.loop;original=n;draft=clone(find(n)||{num:'',list:[['','']],at:0});if(n)d.active=n
@@ -85,7 +88,7 @@ $('no').oninput=()=>dirty=true
 $('hex').oninput=e=>{dirty=true;if(/^#[a-f0-9]{6}$/i.test(e.target.value))tint(e.target.value)}
 $('choose').onclick=()=>{let box=$('palette');box.hidden=!box.hidden;if(!box.hidden)swatches()}
 $('newLine').onclick=()=>{if(!dirty||saveLine()){editLine('');$('no').focus()}}
-$('add').onclick=()=>{draft.list.push(['','']);dirty=true;rows();$('rows').lastChild.children[2].focus()}
+$('add').onclick=()=>{draft.list.push(['','']);dirty=true;rows();$('rows').lastChild.children[3].focus()}
 $('pasteBtn').onclick=()=>$('batch').hidden=!$('batch').hidden
 $('append').onclick=()=>{let data=$('bulk').value.trim().split(/\r?\n/).filter(Boolean).map(s=>{let r=s.split(/[\t,，]/);return [r[0].trim(),(r[1]||'').trim(),(r[2]||'').trim()]});draft.list=draft.list.filter(r=>r[0]||r[1]).concat(data);dirty=true;rows();$('bulk').value='';$('batch').hidden=true}
 $('commit').onclick=saveLine

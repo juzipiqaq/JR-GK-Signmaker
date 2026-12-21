@@ -93,7 +93,7 @@ big(o.code||'1',start,nw,'left');pair(o.inside?'出口':'入口',o.inside?'Exit'
 }else if(o.t===17){
  const primary=o.detached?null:d.network.find(l=>l.num===o.num)
  const matches=primary?[primary,...(o.part?[]:d.network.filter(l=>l!==primary&&l.list.some(row=>o.sid?row[4]===o.sid:row[0]===o.cn)))]:[]
- const badges=matches.map(l=>({cn:titleCN(l),en:titleEN(l),prefix:short(l),id:l===primary?o.at:l.list.findIndex(row=>o.sid?row[4]===o.sid:row[0]===o.cn),col:d.colors[l.num]||color}))
+ const badges=matches.map(l=>({line:l,cn:titleCN(l),en:titleEN(l),prefix:short(l),id:l===primary?o.at:l.list.findIndex(row=>o.sid?row[4]===o.sid:row[0]===o.cn),col:d.colors[l.num]||color}))
  if(!badges.length&&o.num)badges.push({cn:o.lineCN,en:o.lineEN,prefix:o.abbr||o.num,id:o.at,col:color})
  if(o.part&&o.part!=='circle')badges.length=0
  if(!badges.length&&(!o.part||o.part==='circle'))badges.push({cn:'线路',en:'Line',prefix:'—',id:-1,col:color})
@@ -115,7 +115,7 @@ big(o.code||'1',start,nw,'left');pair(o.inside?'出口':'入口',o.inside?'Exit'
    c.beginPath();c.arc(cx,cy,r,0,2*Math.PI);c.fillStyle=paint;c.fill()
   }
   txt(badge.prefix,cx,cy-2,radius*.65,radius*1.15,'center',700)
-  txt(badge.id>=0?String(badge.id+1).padStart(2,'0'):'—',cx,cy+radius*.59,radius*.65,radius*1.15,'center',700)
+  txt(badge.id>=0?stationNo(badge.line?.list[badge.id],badge.id):'—',cx,cy+radius*.59,radius*.65,radius*1.15,'center',700)
   pos+=step
  }
  if(nameW){
@@ -157,16 +157,16 @@ big(o.code||'1',start,nw,'left');pair(o.inside?'出口':'入口',o.inside?'Exit'
   pair(o.cn,o.en,dp,dw,align)
  }
 }else if(o.t===11){
-let rev=!!o.reverse,pointsLeft=o.leftward??rev,code=parseInt(o.code)||1,letter=o.prefix||o.abbr||o.num||''
+let rev=!!o.reverse,pointsLeft=o.leftward??rev,code=o.code||"01",letter=o.prefix||o.abbr||o.num||''
 function disc(cx,cy,r,id){
 for(let [rr,col] of [[r,'#ffffff'],[r-.75,'#cbd3d1'],[r-1.6,'white']]){c.fillStyle=col;c.beginPath();c.arc(cx,cy,rr,0,Math.PI*2);c.fill()}
-ink='#121619';txt(letter,cx,cy-r*.14,r*.67,r*1.4,'center',700);txt(String(id).padStart(2,'0'),cx,cy+r*.61,r*.88,r*1.55,'center',700)
+ink='#121619';txt(letter,cx,cy-r*.14,r*.67,r*1.4,'center',700);txt(String(id),cx,cy+r*.61,r*.88,r*1.55,'center',700)
 }
 if(o.square){
 rect(mid-47,3,94,31,color)
 c.fillStyle=color;c.beginPath();c.arc(mid,23.5,20.2,0,Math.PI*2);c.fill()
 c.fillStyle='white';c.beginPath();c.arc(mid,23.5,15.3,0,Math.PI*2);c.fill()
-ink='#0b0b0e';txt(letter,mid,21,13,23,'center',700);txt(String(code).padStart(2,'0'),mid,34,14,24,'center',700)
+ink='#0b0b0e';txt(letter,mid,21,13,23,'center',700);txt(String(code),mid,34,14,24,'center',700)
 txt(o.cn,mid,o.reading?66:70,21,88,'center',700)
 if(o.reading)txt(o.reading,mid,79,10,87,'center',600)
 txt(o.en,mid,o.reading?91:86,10,86,'center',700)
@@ -185,7 +185,7 @@ txt(n,px,forward?43:44,15,w*.225,align,forward?700:500)
 let reading=delta===1?o.nextRead:o.prevRead
 if(reading)txt(reading,px,54,8,w*.22,align)
 txt((delta===1?o.ae:o.be)||'',px,64,9,w*.225,align,forward?600:400)
-if(forward)disc(px-j*11,84,11,code+delta)
+if(forward)disc(px-j*11,84,11,(delta===1?o.afterCode:o.beforeCode)||String((Number(code)||1)+delta).padStart(2,'0'))
 }
 disc(mid,84,15,code)}
  }else if(o.t===12&&o.scheme){
@@ -214,7 +214,7 @@ c.beginPath();c.moveTo(u-6,40);c.lineTo(u+6,40);c.lineTo(u,49);c.closePath();c.f
 }
 let labelInk=ink
 ink=past?'#53595e':contrast(color)
-if(step>=30)txt(String(j+1).padStart(2,'0'),u+(left?-1:1)*Math.min(12,step*.31),53,9,14,'center',600)
+if(step>=30)txt(stationNo(o.detached?null:find(o.num)?.list[j],j),u+(left?-1:1)*Math.min(12,step*.31),53,9,14,'center',600)
 ink=labelInk
 let en=o.english?.[j]||''
 if(step<62){

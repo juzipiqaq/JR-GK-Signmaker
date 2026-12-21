@@ -31,7 +31,7 @@ textAt(o.english?.[i]||'',0,enSize+1.2,enSize,Math.min(47,step*1.35+10),ink,here
 c.restore()
 if(closed)rect(u-step/2,y-h,step,2*h,gray);circle(u,y,r,'white')
 if(here)circle(u,y,r-.65,red)
-textAt(code,u,y-.5,r*.77,r*1.4,here?'white':ink,600);textAt(String(i+1).padStart(2,'0'),u,y+r*.72,r*.94,r*1.67,here?'white':ink,700)
+textAt(code,u,y-.5,r*.77,r*1.4,here?'white':ink,600);textAt(stationNo(data[i],i),u,y+r*.72,r*.94,r*1.67,here?'white':ink,700)
 let time=data[i]?.[2],base=data[idx]?.[2],valid=t=>t!=null&&t!==''&&Number.isFinite(+t)
 let showTime=valid(base)&&valid(time)&&!here
 let links=d.network.filter(l=>l.num!==o.num).map(l=>({line:l,index:l.list.findIndex(st=>data[i]?sameStop(st,data[i]):st[0].trim()===v.trim())})).filter(t=>t.index>=0)
@@ -46,7 +46,7 @@ let cx=u+(k-(links.length-1)/2)*rad*2.25-(sideTime?4:0)
 circle(cx,cy,rad,d.colors[line.num])
 circle(cx,cy,rad*.82,'white')
 textAt(short(line),cx,cy-rad*.09,rad*.68,rad*1.18,'#15191e',700)
-textAt(String(index+1).padStart(2,'0'),cx,cy+rad*.56,rad*.76,rad*1.2,'#15191e',700)
+textAt(stationNo(line.list[index],index),cx,cy+rad*.56,rad*.76,rad*1.2,'#15191e',700)
 })
 })
 }

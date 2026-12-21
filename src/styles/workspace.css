@@ -1,0 +1,140 @@
+#rows > div,
+.columns {
+  grid-template-columns: 24px 24px minmax(46px, 0.45fr) minmax(65px, 1fr) minmax(75px, 1.3fr) 52px 42px 24px;
+  gap: 5px;
+}
+#rows input:nth-child(3) {
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--ui-accent, #1258c7);
+}
+#plan {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+#structure > .row {
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+#structure .row select {
+  width: auto;
+  max-width: 45%;
+}
+.yardBar,
+.propTabs,
+.layer111,
+#manual111 dl {
+  display: grid;
+  gap: 6px;
+  align-items: center;
+}
+.yardBar {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  margin-bottom: 12px;
+}
+#platforms .toolrow button {
+  width: auto;
+  flex: 1;
+}
+#platforms details,
+#tools110,
+#fields,
+#arrange,
+#boardPanel {
+  border: 1px solid var(--ui-border, #dce1e8);
+  padding: 10px;
+  border-radius: 12px;
+  margin: 10px 0;
+}
+#platforms details summary {
+  margin-top: 0;
+}
+#platforms details label,
+#properties label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ui-muted, #526073);
+}
+#properties input,
+#properties select {
+  min-height: 32px;
+}
+#properties input[type='checkbox'] {
+  min-height: auto;
+}
+#tools110:empty,
+#fields:empty {
+  display: none;
+}
+.propTabs {
+  grid-template-columns: 1fr 1fr;
+  position: sticky;
+  top: 0;
+  background: var(--ui-bg, #edf1f7);
+  padding: 4px;
+  border-radius: 11px;
+  z-index: 2;
+}
+.propTabs button {
+  padding: 8px 2px;
+  border: none;
+  background: transparent;
+  font-weight: 600;
+}
+#properties .propTabs [aria-pressed='true'],
+#layers110 .layer111 [aria-pressed='true'] {
+  background: #1262d2;
+  color: white;
+}
+#partInfo,
+#boardInfo {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+  padding: 10px 2px 5px;
+  overflow-wrap: anywhere;
+}
+#properties #out {
+  padding: 10px;
+  background: var(--ui-bg, #eef4fc);
+  border-radius: 8px;
+}
+.layer111 {
+  grid-template-columns: minmax(0, 1fr) 32px;
+  margin-top: 5px;
+}
+#layers110 .layer111 button {
+  width: 100%;
+  padding: 7px;
+  min-height: 33px;
+  margin: 0;
+  text-align: left;
+}
+#layers110 .layer111 button:last-child {
+  display: grid;
+  place-items: center;
+}
+#manual111 {
+  width: min(580px, 92vw);
+  max-height: 83vh;
+  overflow: auto;
+  line-height: 1.65;
+}
+#manual111 dl {
+  grid-template-columns: 1fr 1fr;
+}
+#manual111 dd {
+  margin: 0;
+  background: var(--ui-bg, #edf1f8);
+  border-radius: 6px;
+  padding: 4px 9px;
+}
+#manual111 h3 {
+  margin: 20px 0 6px;
+}
+#manual111 p {
+  font-size: 13px;
+}

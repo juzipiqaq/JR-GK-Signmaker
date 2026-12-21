@@ -88,6 +88,25 @@ assert(componentUnits({t:7,span:3.5},100)===3.5&&componentUnits({t:7,sizeMode:'f
 assert(contrast('#30363b')==='white'&&contrast('#ffda00')==='#000000','automatic foreground')
 }
 {
+adopt(clone(oldProject))
+const l=find('1'),row=l.list[0],sid=row[4]
+row[5]='A8'
+assert(stationNo(row,0)==='A8'&&stationNo(l.list[1],1)==='02','manual and automatic codes')
+assert(reverseStationData(l.list,0).list[1][5]==='A8','code survives reversal')
+l.loop=true;load(12)
+assert(d.a[0].code==='A8'&&d.a[0].beforeCode==='02','loop neighbor code')
+d.structures[sid]={'1':{type:'同台换乘',partner:'2',tag:'4 / 7',level:-1,angle:90,x:400,y:300}}
+const areas=yardsFor(sid,stationIndex().get(sid)),faces=areas[0].platforms[0].faces
+assert(areas[0].platforms.length===1&&faces[1].num==='2'&&faces[1].no==='7','migrate legacy platform')
+areas.push({name:'东',platforms:[makePlatform('1',0),makePlatform('1',1)]})
+const next=newStationId()
+splitYards(sid,next,'1')
+assert(d.yards[next][1].platforms.length===2&&d.yards[sid][0].platforms[0].faces[0].num==='2','separate line across yards')
+updateYardLines('1','8')
+adopt(JSON.parse(JSON.stringify(d)))
+assert(d.yards[next][1].platforms[1].faces[1].num==='8','save yard after renumbering')
+}
+{
 adopt(clone(oldProject));load(18);d.keep=true;load(25);overview()
 globalThis.TextEncoder=class{encode(s){return Uint8Array.from(unescape(encodeURIComponent(s)),x=>x.charCodeAt(0))}}
 globalThis.Blob=class{constructor(parts){this.parts=parts}}
