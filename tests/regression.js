@@ -68,6 +68,26 @@ $('resetAll').onclick();$('noReset').onclick();assert(d.network.length===2,'canc
 $('yesReset').onclick();assert(!d.network.length&&!d.saved.length&&!d.a.length,'reset')
 }
 {
+adopt(clone(oldProject))
+const [one,two]=d.network
+assert(one.list[0][4]&&sameStop(one.list[0],two.list[0]),'migrate shared station')
+two.list[0][4]=newStationId()
+assert(!sameStop(one.list[0],two.list[0])&&stationCaption(one.list[0])!==stationCaption(two.list[0]),'split namesakes')
+const id=one.list[0][4]
+renameStop(id,'新站','New')
+assert(one.list[0][0]==='新站'&&two.list[0][0]==='甲','rename separate station')
+one.loop=true
+d.structures[id]={'1':{type:'岛式',level:-2}}
+adopt(JSON.parse(JSON.stringify(d)))
+assert(find('1').loop&&find('1').list[0][4]===id&&d.structures[id]['1'].level===-2,'persist station layout and loop')
+load(4);d.w=7;d.a.push({...A(),sizeMode:'fixed',cells:1});ui()
+assert(Math.abs(layout[0].end-6/7)<1e-6&&layout[1].end===1&&cv.width===896,'fill six of seven cells')
+d.a[0].sizeMode='fixed';d.a[0].cells=6;ui()
+assert(Math.abs(layout[1].start-6/7)<1e-6&&cv.width===896,'explicit six plus one')
+assert(componentUnits({t:7,span:3.5},100)===3.5&&componentUnits({t:7,sizeMode:'fixed',cells:.25},100)===25,'fractional spacers')
+assert(contrast('#30363b')==='white'&&contrast('#ffda00')==='#000000','automatic foreground')
+}
+{
 adopt(clone(oldProject));load(18);d.keep=true;load(25);overview()
 globalThis.TextEncoder=class{encode(s){return Uint8Array.from(unescape(encodeURIComponent(s)),x=>x.charCodeAt(0))}}
 globalThis.Blob=class{constructor(parts){this.parts=parts}}

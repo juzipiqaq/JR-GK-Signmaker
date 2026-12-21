@@ -22,4 +22,3 @@ for(const [title,types] of [['方向与文字',[0,8,2,5]],['线路与站台',[1,
 })
 }}
 function options(el,arr){arr.forEach(([v,s])=>el.add(new Option(s,v)))}
-function contrast(hex){let [r,g,b]=hex.slice(1).match(/../g).map(x=>parseInt(x,16));return r*.299+g*.587+b*.114>155?'#111':'white'}

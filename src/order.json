@@ -4,7 +4,8 @@
     "theme",
     "projects",
     "editor",
-    "station"
+    "station",
+    "studio"
   ],
   "views": [
     "header",
@@ -16,6 +17,7 @@
   ],
   "js": [
     "core",
+    "design-tokens",
     "releases",
     "appearance",
     "components",
@@ -46,6 +48,8 @@
     "archive",
     "overview",
     "reset",
+    "studio",
+    "structure",
     "startup"
   ]
 }

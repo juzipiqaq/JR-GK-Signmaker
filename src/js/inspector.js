@@ -8,7 +8,7 @@ $('status').textContent=o?'已选择　'+(o.yellow?'出口箭头':o.part?names[1
 function field(label,key,choices){
 let l=document.createElement('label'),b=document.createElement(choices?'select':key==='stops'?'textarea':'input');l.textContent=label;b.setAttribute('aria-label',label);f.append(l,b)
 if(choices)options(b,choices);else b.maxLength=key==='num'?4:key==='stops'?800:64
-b.value=o[key]??'';b.onfocus=record;b.oninput=()=>{if(d.keep===false){d.keep=true;pageList()}o[key]=key==='dir'?+b.value:['compact','yellow','inside','numbered','dark','reverse','leftward'].includes(key)?b.value==='true':b.value;draw()}
+b.value=o[key]??'';b.onfocus=record;b.oninput=()=>{if(d.keep===false){d.keep=true;pageList()}if(key==='bg'||key==='dark')delete o.paint;o[key]=key==='dir'?+b.value:['compact','yellow','inside','numbered','dark','reverse','leftward'].includes(key)?b.value==='true':b.value;draw()}
 if(key==='station')b.onchange=pageList
 if(key==='num')b.onchange=()=>{o.num=o.num.trim()||'2';ui()}
 if(key==='end')b.onchange=()=>{
@@ -54,9 +54,9 @@ if(o.t===17){
  o.bg=o.bg||'white';field('标牌底色','bg',[['white','白色'],['gray','JR 深灰']])
  if(!o.part||o.part==='circle')field('圆标线路名','compact',[[false,'显示'],[true,'隐藏']])
  if(!o.part)button(f,'拆分为独立组件',()=>change(()=>{
-  const lines=[linked,...d.network.filter(l=>l!==linked&&l.list.some(row=>row[0]===o.cn))].filter(Boolean)
+  const lines=[linked,...d.network.filter(l=>l!==linked&&l.list.some(row=>o.sid?row[4]===o.sid:row[0]===o.cn))].filter(Boolean)
   const circles=lines.length?lines.map(l=>{
-   const item={...o,part:'circle'};sync(item,l,l===linked?o.at:l.list.findIndex(row=>row[0]===o.cn));return item
+   const item={...o,part:'circle'};sync(item,l,l===linked?o.at:l.list.findIndex(row=>o.sid?row[4]===o.sid:row[0]===o.cn));return item
   }):[{...o,part:'circle'}]
   d.a.splice(sel,1,...circles,{...o,part:'name'},{...o,part:'exit',num:''})
  }))
@@ -99,9 +99,9 @@ field('箭头方向','leftward',o.vertical?[[false,'向下 ↓'],[true,'向上 �
 if([3,5].includes(o.t)&&!o.wayfinding||o.t===9&&!o.numbered||o.t===11&&!linked){field(o.t===9?'出入口名称':'中文 / 日文','cn');field(o.t===9?'出入口英文':'English','en')}
 if([2,3,5,13].includes(o.t)&&!o.numbered){o.align=o.align||'left';field('对齐方式','align',[['left','左对齐'],['center','居中'],['right','右对齐']])}
 }
-if(o&&tall(d)){field('最小高度','rows',Array.from({length:30},(_,i)=>[i+3,(i+3)+' 格']))}
+if(o&&tall(d)){field('最小高度','rows',Array.from({length:30},(_,i)=>[i+2,(i+2)+' 格']))}
 if(o&&!tall(d)){o.dock=o.dock||'flow';field('组件贴边','dock',[['flow','随画布排列'],['left','移到最左端'],['right','移到最右端']])}
-let p=document.createElement('p');p.textContent=o?(o.part?names[18+partNames.indexOf(o.part)]:names[o.t])+' · 宽度及间距自动计算':'';f.append(p);clipStatus();draw()
+let p=document.createElement('p');p.textContent=o?(o.part?names[18+partNames.indexOf(o.part)]:names[o.t])+' · 宽度及间距自动计算':'';f.append(p);clipStatus();studioPanel();draw()
 }
 options($('widths'),[[0,'自动适配'],...Array.from({length:32},(_,i)=>[i+1,i+1+' 格'])])
 options($('heightSel'),[50,60,65,70,75,80,90,100].map(x=>[x,x+'%']))
@@ -109,6 +109,6 @@ for(let [id,k] of [['widths','w'],['heightSel','h'],['res','r']])$(id).onchange=
 $('packing').onchange=e=>change(()=>{d.packing=e.target.value;d.a.forEach(o=>delete o.dock)})
 $('grid').onchange=draw
 $('undo').onclick=()=>travel(historyList,future);$('redo').onclick=()=>travel(future,historyList)
-function move(j){if(d.a[j])change(()=>{d.a.splice(j,0,d.a.splice(sel,1)[0]);sel=j})}
+function move(j){const ids=indices();shiftSet(j<sel?ids[0]-1:ids.at(-1)+2)}
 $('prev').onclick=()=>move(sel-1);$('next').onclick=()=>move(sel+1)
 // Selection lives only in the editor. The clipboard survives canvas switches.

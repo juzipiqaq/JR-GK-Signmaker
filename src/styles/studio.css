@@ -1,0 +1,117 @@
+#structure {
+  position: fixed;
+  inset: 64px 0 0;
+  z-index: 10;
+  padding: 16px 5vw;
+  background: var(--ui-bg, #f3f5f8);
+  overflow: auto;
+}
+.mapGrid {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+.mapGrid > div {
+  background: var(--ui-surface, #fff);
+  padding: 18px;
+  border-radius: 16px;
+}
+.mapGrid > div + div {
+  position: sticky;
+  top: 0;
+}
+#plan {
+  background: radial-gradient(#a6afbd 1px, transparent 1px) 0 0/16px 16px;
+  touch-action: none;
+  cursor: grab;
+}
+#platforms summary {
+  margin: 14px 0 6px;
+  padding: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+#platforms input,
+#platforms button,
+#platforms select,
+#tools110 input,
+#tools110 select {
+  width: 100%;
+  margin: 4px 0;
+}
+#platforms label,
+#tools110 label {
+  display: block;
+  margin-top: 7px;
+  font-size: 12px;
+}
+.toolrow {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+.toolrow button {
+  padding: 6px;
+  font-size: 12px;
+}
+#layers110 button.picked {
+  background: #1767cd;
+  color: white;
+}
+#layers110 button {
+  overflow-wrap: anywhere;
+}
+#saved110 {
+  font-size: 11px;
+  white-space: nowrap;
+  color: #35866c;
+}
+#saved110.changed {
+  color: #dc4242;
+}
+#stage.grab,
+#stage.grab * {
+  cursor: grab !important;
+  user-select: none;
+}
+#stage.grab #hits {
+  pointer-events: none;
+}
+.quick110 {
+  position: fixed;
+  z-index: 100;
+  width: 132px;
+  padding: 6px;
+  border-radius: 10px;
+  background: var(--ui-surface, #fff);
+  box-shadow: 0 6px 24px #0003;
+}
+.quick110 button {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+header {
+  overflow-x: auto;
+}
+#tools110 input[type='color'] {
+  height: 34px;
+}
+
+#sheet.guides::after {
+  content: '';
+  position: absolute;
+  inset: var(--guide-y) var(--guide-x);
+  border: 1px dashed #eb4077;
+  pointer-events: none;
+}
+#previewBg {
+  width: auto;
+  max-width: 90px;
+}
+#work nav label {
+  white-space: nowrap;
+  margin: 0;
+}

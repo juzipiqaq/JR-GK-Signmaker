@@ -1,7 +1,7 @@
 let draft,original,dirty=false
 let preferences={}
 try{preferences=JSON.parse(localStorage.getItem('tangren.fonts')||'{}')}catch{}
-function adopt(v){checks.clear();lastClick=null;clipboard=[];selectedItems.clear();$('searchPages').value='';folded.clear();treePage=null;d=v;Object.assign(d,preferences);for(let o of d.a)if(o.t===9&&!o.num)sync(o,d.network?.find(l=>l.num===d.active)||d.network?.[0]);d.version=4;d.network=d.network||[];d.active=d.active||d.network[0]?.num||'';sel=-1;dirty=false;initPages();autoOrder();organize()
+function adopt(v){checks.clear();lastClick=null;clipboard=[];selectedItems.clear();$('searchPages').value='';folded.clear();treePage=null;d=v;Object.assign(d,preferences);for(let o of d.a)if(o.t===9&&!o.num)sync(o,d.network?.find(l=>l.num===d.active)||d.network?.[0]);d.version=4;d.network=d.network||[];d.active=d.active||d.network[0]?.num||'';sel=-1;dirty=false;stationIndex();initPages();autoOrder();organize()
 for(let o of allItems())if(o.t===10&&!o.end&&!o.detached&&find(o.num))sync(o,find(o.num),o.at??find(o.num).at)}
 function showError(s){$('msg').textContent=s;$('msg').className='error';return false}
 function saveLine(){
@@ -18,11 +18,19 @@ if(list.some(v=>!v[0]||!v[1]||/[,，、；;]/.test(v[0])))return showError('请�
 if(!list.length&&allItems().some(o=>o.num===original&&[11,12,17].includes(o.t)))return showError('当前站牌正在使用此线路，请保留至少一站。');if(list.length>100)return showError('每条线路最多 100 站。')
 if(!/^#[a-f0-9]{6}$/i.test($('hex').value))return showError('色号格式应为 #0075BF。')
 if(list.some(v=>v[2]&&(!Number.isFinite(+v[2])||+v[2]<0)))return showError('累计分钟请填写非负数字，或留空。')
-let old=find(original),at=Math.max(0,Math.min(list.length-1,draft.list.slice(0,draft.at).filter(a=>a[0].trim()||a[1].trim()).length)),v={num:n,list,at,abbr,cn,en}
+let old=find(original),at=Math.max(0,Math.min(list.length-1,draft.list.slice(0,draft.at).filter(a=>a[0].trim()||a[1].trim()).length)),v={num:n,list,at,abbr,cn,en,loop:!!$('loop110').checked}
 if(dirty||!old){historyList=[];future=[]
+if(old)for(const row of list){
+ const orig=old.list.find(a=>a[4]&&a[4]===row[4])
+ if(orig&&(orig[0]!==row[0]||orig[1]!==row[1]))renameStop(row[4],row[0],row[1])
+}
 if(old)d.network[d.network.indexOf(old)]=v;else d.network.push(v)
-d.colors[n]=$('tint').value
+stationIndex();d.colors[n]=$('tint').value
 if(old&&original!==n){
+ for(const map of Object.values(d.structures||{})){
+ if(map[original]){map[n]=map[original];delete map[original]}
+ for(const a of Object.values(map))if(a.partner===original)a.partner=n
+ }
  for(const item of allItems())if(item.t===21)for(const g of item.groups){g.routes=g.routes.map(k=>k===original?n:k);if(g.ends?.[original]){g.ends[n]=g.ends[original];delete g.ends[original]}}
  for(const item of allItems())if(item.fillLine===original)item.fillLine=n
  delete d.colors[original]
@@ -32,9 +40,10 @@ if(old&&original!==n){
  }
 }
 for(let o of allItems())if(!o.detached&&(o.num===original||o.num===n)){
-let index=v.list.findIndex(a=>a[0]===([9,10].includes(o.t)?o.station:o.cn))
+let index=o.sid?v.list.findIndex(a=>a[4]===o.sid):v.list.findIndex(a=>a[0]===([9,10].includes(o.t)?o.station:o.cn))
 sync(o,v,index<0?o.at??at:index)
 }
+refreshStationRefs()
 }else old.at=at
 $('deleteLine').disabled=false;d.active=n;dirty=false;original=n;draft=clone(find(n));lineList();persist();rows();$('msg').textContent='已保存 '+titleCN(v)+' · '+list.length+' 站';$('msg').className='';return true
 }

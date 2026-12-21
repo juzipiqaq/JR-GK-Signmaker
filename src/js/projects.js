@@ -13,8 +13,8 @@ $('delMany').onclick=()=>{
  }
  checks.clear();treeEditing=null;historyList=[];future=[];pageList();persist()
 }
-function hideManager(){$('overview').hidden=true;checks.clear();managing=false;$('manager').hidden=true}
-function openManager(){
+function hideManager(){$('structure').hidden=true;$('overview').hidden=true;checks.clear();managing=false;$('manager').hidden=true}
+function openManager(){$('structure').hidden=true;
  if(dirty&&!saveLine())return
  if(d.a.length)d.keep=true
  $('overview').hidden=true;treeEditing=null;managing=true;$('home').hidden=true;$('manager').hidden=false;document.body.classList.add('hub');$('back').hidden=false

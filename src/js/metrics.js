@@ -6,8 +6,6 @@ function numberWidth(s){return Math.max(54,measure(String(s),82)+4)}
 function measure(s,z){ctx.font=font(z);return ctx.measureText(s).width}
 function boldWidth(t,z=29){ctx.font=font(z,700);return ctx.measureText(t||'').width}
 function gateWidth(o){return 100+2*(26+Math.max(76,measure(o.cn||'',29),measure(o.station||'',29),measure(o.en,19),measure(o.stationEn||'',19)))}
-const BAND=30
-const fills={white:'#ffffff',yellow:'#ffda00',gray:'#30363b',green:'#16834c'}
 function exitWidth(o){
  return Math.min(136,Math.max(72,measure(o.exitMode==='text'?o.exitText||'出口':o.exitCode||'A',o.exitMode==='text'?17:20)+(o.exitMode==='text'?16:49)))
 }

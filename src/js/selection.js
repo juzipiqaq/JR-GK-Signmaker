@@ -10,17 +10,20 @@ function selectAt(i,e){
   selectedItems=new Set(d.a.slice(Math.min(i,anchor),Math.max(i,anchor)+1));sel=i
  }else if(e.ctrlKey||e.metaKey){
   selectedItems=new Set(indices().map(k=>d.a[k]))
-  if(selectedItems.has(d.a[i]))selectedItems.delete(d.a[i]);else selectedItems.add(d.a[i])
+  const v=d.a[i],remove=selectedItems.has(v)
+  for(const item of d.a)if(item===v||v.group&&item.group===v.group){
+   if(remove)selectedItems.delete(item);else selectedItems.add(item)
+  }
   sel=d.a.indexOf([...selectedItems].at(-1));anchor=sel
  }else{selectedItems=new Set([d.a[i]]);anchor=sel=i}
- ui()
+ groupPick();ui()
 }
 function clipStatus(){
  const n=indices().length
  $('copy').disabled=!n;$('paste').disabled=!clipboard.length
  $('paste').textContent=clipboard.length?'粘贴 ('+clipboard.length+')':'粘贴'
  $('copy').textContent=n>1?'复制 ('+n+')':'复制'
- if(n>1)$('status').textContent='已选 '+n+' 个组件 · 属性仅修改当前组件'
+ if(n>1)$('status').textContent='已选 '+n+' 个组件 · 可批量设置格宽与底色'
 }
 $('copy').onclick=()=>{
  const ids=indices();if(!ids.length)return
@@ -30,10 +33,11 @@ $('copy').onclick=()=>{
 $('paste').onclick=()=>{
  if(!clipboard.length||tall(d))return
  const at=(indices().at(-1)??(d.a.length-1))+1,items=clone(clipboard)
+ const groups=new Map();for(const v of items)if(v.group){if(!groups.has(v.group))groups.set(v.group,Date.now()+groups.size);v.group=groups.get(v.group)}
  change(()=>{d.a.splice(at,0,...items);selectedItems=new Set(items);anchor=at;sel=at+items.length-1})
 }
 $('duplicate').onclick=()=>{if(sel>=0){const old=clipboard;$('copy').onclick();$('paste').onclick();clipboard=old;clipStatus()}}
-$('remove').onclick=()=>{const ids=indices();if(ids.length)change(()=>{
+$('remove').onclick=()=>{const ids=indices();if(ids.length&&!ids.some(i=>d.a[i].locked))change(()=>{
  for(const i of ids.reverse())d.a.splice(i,1)
  selectedItems.clear();sel=Math.min(ids.at(-1),d.a.length-1);anchor=sel
 })}

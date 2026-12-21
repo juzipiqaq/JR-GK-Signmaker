@@ -1,4 +1,4 @@
-<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>导视工坊 V1.0.5</title>
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>导视工坊 V1.1.0</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font:13px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#20252c;min-width:920px}
@@ -359,13 +359,130 @@ header #current{min-width:55px}
 #manager .treeTools>button{padding:5px 8px}
 #home .generate select{width:auto;min-width:115px}
 #left #empty{width:auto;display:block;margin:0 auto 14px;padding:8px 14px}
+#structure {
+  position: fixed;
+  inset: 64px 0 0;
+  z-index: 10;
+  padding: 16px 5vw;
+  background: var(--ui-bg, #f3f5f8);
+  overflow: auto;
+}
+.mapGrid {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+.mapGrid > div {
+  background: var(--ui-surface, #fff);
+  padding: 18px;
+  border-radius: 16px;
+}
+.mapGrid > div + div {
+  position: sticky;
+  top: 0;
+}
+#plan {
+  background: radial-gradient(#a6afbd 1px, transparent 1px) 0 0/16px 16px;
+  touch-action: none;
+  cursor: grab;
+}
+#platforms summary {
+  margin: 14px 0 6px;
+  padding: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+#platforms input,
+#platforms button,
+#platforms select,
+#tools110 input,
+#tools110 select {
+  width: 100%;
+  margin: 4px 0;
+}
+#platforms label,
+#tools110 label {
+  display: block;
+  margin-top: 7px;
+  font-size: 12px;
+}
+.toolrow {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+.toolrow button {
+  padding: 6px;
+  font-size: 12px;
+}
+#layers110 button.picked {
+  background: #1767cd;
+  color: white;
+}
+#layers110 button {
+  overflow-wrap: anywhere;
+}
+#saved110 {
+  font-size: 11px;
+  white-space: nowrap;
+  color: #35866c;
+}
+#saved110.changed {
+  color: #dc4242;
+}
+#stage.grab,
+#stage.grab * {
+  cursor: grab !important;
+  user-select: none;
+}
+#stage.grab #hits {
+  pointer-events: none;
+}
+.quick110 {
+  position: fixed;
+  z-index: 100;
+  width: 132px;
+  padding: 6px;
+  border-radius: 10px;
+  background: var(--ui-surface, #fff);
+  box-shadow: 0 6px 24px #0003;
+}
+.quick110 button {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+header {
+  overflow-x: auto;
+}
+#tools110 input[type='color'] {
+  height: 34px;
+}
+
+#sheet.guides::after {
+  content: '';
+  position: absolute;
+  inset: var(--guide-y) var(--guide-x);
+  border: 1px dashed #eb4077;
+  pointer-events: none;
+}
+#previewBg {
+  width: auto;
+  max-width: 90px;
+}
+#work nav label {
+  white-space: nowrap;
+  margin: 0;
+}
 </style>
-<body class=hub><header><b>导视工坊</b><span id=appVersion></span><button id=homeBtn>首页</button><button id=manage>项目</button><button id=back>画布</button><button id=overviewBtn>总览</button><select class=editor id=current></select><div class=grow></div><span id=tip></span><button class=editor id=undo>↶ 撤销</button><button class=editor id=redo>↷ 重做</button><button id=openFile>打开</button><input hidden id=file type=file accept=".json"><button id=save>保存工程</button><button class=editor id=batchEditor>批量导出</button><button id=exportBtn class="editor primary">导出透明 PNG ↓</button><select id=appearance aria-label="外观模式" title="切换外观模式"><option value=system>跟随系统</option><option value=light>白昼模式</option><option value=dark>暗夜模式</option></select></header>
+<body class=hub><header><b>导视工坊</b><span id=appVersion></span><button id=homeBtn>首页</button><button id=stations110>车站</button><button id=manage>项目</button><button id=back>画布</button><button id=overviewBtn>总览</button><select class=editor id=current></select><div class=grow></div><small id=saved110></small><span id=tip></span><button class=editor id=undo>↶ 撤销</button><button class=editor id=redo>↷ 重做</button><button id=openFile>打开</button><input hidden id=file type=file accept=".json"><button id=save>保存工程</button><button class=editor id=batchEditor>批量导出</button><button id=exportBtn class="editor primary">导出透明 PNG ↓</button><select id=appearance aria-label="外观模式" title="切换外观模式"><option value=system>跟随系统</option><option value=light>白昼模式</option><option value=dark>暗夜模式</option></select></header>
 <div id=home><div id=hub><div class=row><h1 class=grow>线路与车站</h1><button id=resetAll>清除所有</button><button class=primary id=blank>＋ 新建空白导视</button></div><small>按行车顺序维护中英文站名。选择本站，即可生成双语站名牌或 JR 式站序图。</small>
 <div id=cards><div class=panel><div class=row><h2 class=grow>线路</h2><button id=autoLines>按编号排序</button></div><div id=lineList></div><button id=newLine>＋ 新建线路</button> <button id=deleteLine style="color:#b93232">删除线路</button><hr><p>本机自动保存。换设备或移动 HTML 前，请保存工程 JSON，内含所有线路和所有画布。</p></div>
 <div class=panel><div class=row><h2 class=grow id=lineTitle>线路资料</h2><button id=commit>保存线路</button></div>
 <div class=generate><div class=row><strong>本站</strong><select id=stationPick></select><select id=genType><option value=12>站名牌A</option><option value=17>站名牌B</option><option value=18>站序图</option><option value=26>纵向站序图</option><option value=21>车站标牌A</option><option value=22>车站标牌B</option></select><button id=sign>生成导视</button><button id=batchHome class=primary>批量导出</button></div><p id=msg>生成后可在画布中切换车站。修改或命名后自动保留，未编辑的预览会被替换。</p></div>
-<div class=lineForm><select id=lineKind><option value=number>编号线路</option><option value=name>命名线路</option></select><span id=named hidden><input id=lineCn placeholder="大江户线" aria-label="线路中文名"><input id=lineEn placeholder="Oedo Line" aria-label="线路英文名"></span><strong id=numLabel>线路号</strong><input id=no maxlength=8 placeholder="输入编号"><input id=abbr placeholder="缩写（可选）" maxlength=5 aria-label="线路缩写"><strong>线路色</strong><button id=choose></button><output id=hexRead></output><input hidden id=tint></div><div hidden id=palette><select id=cityPick></select><div id=chips></div><input id=hex hidden maxlength=7 placeholder="#0075BF"></div>
+<label><input type=checkbox id=loop110 style="width:auto"> 环线 · 试验</label><div class=lineForm><select id=lineKind><option value=number>编号线路</option><option value=name>命名线路</option></select><span id=named hidden><input id=lineCn placeholder="大江户线" aria-label="线路中文名"><input id=lineEn placeholder="Oedo Line" aria-label="线路英文名"></span><strong id=numLabel>线路号</strong><input id=no maxlength=8 placeholder="输入编号"><input id=abbr placeholder="缩写（可选）" maxlength=5 aria-label="线路缩写"><strong>线路色</strong><button id=choose></button><output id=hexRead></output><input hidden id=tint></div><div hidden id=palette><select id=cityPick></select><div id=chips></div><input id=hex hidden maxlength=7 placeholder="#0075BF"></div>
 <hr><div class=row><b>站序</b><small class=grow>拖动左侧把手调整顺序</small><button id=reverseStations title="将当前线路所有车站从末站到首站反向排列">⇅ 反转站序</button><button id=pasteBtn>批量粘贴</button><button id=add>＋ 车站</button></div>
 <div hidden id=batch><textarea rows=5 id=bulk placeholder="每行一站，中文、英文、可选的累计分钟用 Tab 或逗号分隔"></textarea><button id=append>追加到站序</button></div>
 <div class=columns><span></span><span>序号</span><span>中文站名</span><span>English</span><span title="从首站起算的累计分钟数，选填">累计分</span><span>未完工</span></div><div id=rows></div>
@@ -375,6 +492,8 @@ header #current{min-width:55px}
 <small id=actual></small><small id=fontMsg role=status></small>
 <p>保存后应用到所有画布和后续工程。</p></div>
 <div id=changes aria-label="更新概要"></div></div></div>
+<div id=structure hidden><div class=row><h1 class=grow>车站结构</h1><select id=stationId></select><select id=floorView></select></div>
+<div class=mapGrid><div id=platforms></div><div><canvas id=plan width=800 height=600></canvas><p>拖动站台调整位置，选择楼层可单独编辑交叉站台。示意图随 JSON 工程保存。</p></div></div></div>
 <dialog id=folderDlg aria-labelledby=folderHeading><form id=folderForm>
 <h2 id=folderHeading>新建项目文件夹</h2>
 <label for=folderType>归类方式</label><select id=folderType><option value=line>按线路</option><option value=station>按车站</option><option value=custom>自定义</option></select>
@@ -384,7 +503,7 @@ header #current{min-width:55px}
 <div class=folderActions><button type=button id=deleteFolder>删除文件夹</button><span class=grow></span><button type=button id=cancelFolder>取消</button><button class=primary id=folderSubmit>保存</button></div>
 </form></dialog>
 <div id=overview hidden><div class=ovWrap>
-<div class=row><h1 class=grow>车站总览</h1><select id=ovStation aria-label="预览车站"></select><button id=ovZip class=primary>批量导出本站 PNG</button></div>
+<div class=row><h1 class=grow>车站总览</h1><select id=ovStation aria-label="预览车站"></select><select id=ovZoom aria-label="总览缩放"><option value="40" >40%</option><option value="60" >60%</option><option value="75" >75%</option><option value="90" >90%</option><option value="100" selected>100%</option><option value="125" >125%</option><option value="150" >150%</option></select><button id=ovZip class=primary>批量导出本站 PNG</button></div>
 <div class=row><p id=ovCount class=grow></p><select id=ovAdd aria-label="添加已有画布"></select><button id=ovAssign>关联本站</button></div>
 <div class=train aria-hidden=true></div>
 <div class="flow title"><strong>↑ 乘车动线</strong><strong>降车动线 ↓</strong></div>
@@ -398,11 +517,11 @@ header #current{min-width:55px}
 <div id=folderTree aria-label="项目列表"></div>
 </div><div id=inspector><h2>画布详情</h2><canvas id=thumb></canvas><p id=meta></p><label for=pageFolder>移动当前画布至</label><select id=pageFolder></select>
 <label>导视名称</label><input id=pageName maxlength=60 placeholder="输入导视名称"><button id=keepPage>保留当前预览</button><button id=removePage>删除当前导视</button><button class=primary id=editCanvas>打开画布 →</button><p>选择画布即可重命名或更换文件夹。也可直接拖到左侧文件夹。</p></div></div></div></div>
-<main id=work><aside id=left><button id=empty>＋ 新建空白导视</button><label for=folderSelect>项目文件夹</label><select id=folderSelect></select><label for=pages>画布</label><select id=pages></select><hr><h3>模板</h3><details open><summary>乘车动线</summary><div id=inbound></div></details><details open><summary>降车动线</summary><div id=outbound></div></details><details open><summary>墙面指引</summary><div id=walls></div></details><hr><details open><summary>组件库</summary><div id=library></div></details><details open><summary>设施图标</summary><div id=facilities></div></details></aside>
-<section><nav><button id=collapse title="开合左栏">☰</button><button id=minus>−</button><button id=fit>100% · 适应</button><button id=plus>＋</button><span class=grow></span><input type=checkbox id=grid checked>方块网格</nav>
+<main id=work><aside id=left><button id=empty>＋ 新建空白导视</button><label for=folderSelect>项目文件夹</label><select id=folderSelect></select><label for=pages>画布</label><select id=pages></select><details open><summary>图层</summary><div id=layers110></div></details><hr><h3>模板</h3><details open><summary>乘车动线</summary><div id=inbound></div></details><details open><summary>降车动线</summary><div id=outbound></div></details><details open><summary>墙面指引</summary><div id=walls></div></details><hr><details open><summary>组件库</summary><div id=library></div></details><details open><summary>设施图标</summary><div id=facilities></div></details></aside>
+<section><nav><button id=collapse title="开合左栏">☰</button><button id=minus>−</button><button id=fit>100% · 适应</button><button id=plus>＋</button><span class=grow></span><select id=previewBg aria-label="透明区域预览"><option value="">透明格</option><option value="#fff">白底</option><option value="#272a30">深色底</option></select><label><input type=checkbox id=safe110>安全线</label><input type=checkbox id=grid checked>方块网格</nav>
 <div id=stage><article id=art><div id=top class=row><strong id=size></strong><span class=grow></span>紧凑吸附开启</div><div id=sheet><canvas id=cv></canvas><div id=grids></div><div id=hits></div><div id=cue hidden></div></div><div id=note></div></article></div>
 <footer><span id=status>点击牌面组件编辑内容</span><span class=grow></span>拖动换序　·　⌘ D 复制</footer></section>
-<aside><h3>组件属性</h3><div id=clipTools class=row><button id=copy>复制</button><button id=paste>粘贴</button></div><small>Shift 连选 · Ctrl / ⌘ 多选<br>Ctrl / ⌘ + C、V 跨画布复制粘贴</small><hr><div id=fields></div><div class=row id=ops><button id=prev>←</button><button id=next>→</button><button id=duplicate>副本</button><button id=remove>删除</button></div><hr><h3>画布设置</h3><div id=arrange><label for=packing>组件整体对齐</label><select id=packing><option value=center>居中</option><option value=left>左侧顶格</option><option value=right>右侧顶格</option><option value=edges>两端顶格</option></select><label>宽度（格）× 1 格高</label><select id=widths></select><label>牌面高度</label><select id=heightSel></select></div><label>输出精度</label><select id=res><option value=128>128 px / 格 · 地图画</option><option value=256>256 px / 格</option><option value=512>512 px / 格 · 高清</option></select><p id=out></p><hr><details><summary>排版依据与说明</summary><p>按原图 GK导视.png 的 1650 × 100 比例重建。以牌高为 100，画布按整格导出，组件按内容吸附。箭头 64，色条宽 30、高 80，出口通高。MC 留白独立计算。非官方施工规范。东京、港铁为屏幕参考色，重庆取自 RMG Palette #1588，含规划线路。</p><a href="https://www.gk-design.co.jp/sekkei/jr-east-sign.html" target=_blank>GK 新宿站案例 ↗</a><p>旧版自由工程请用同目录的自由排版.html 打开。</p></details></aside><div class=split id=dragL title="拖动调整左栏"></div><div class=split id=dragR title="拖动调整右栏"></div></main><dialog id=batchDlg aria-labelledby=batchTitle>
+<aside><h3>组件属性</h3><div id=clipTools class=row><button id=copy>复制</button><button id=paste>粘贴</button></div><small>Shift 连选 · Ctrl / ⌘ 多选<br>Ctrl / ⌘ + C、V 跨画布复制粘贴</small><hr><div id=tools110></div><div id=fields></div><div class=row id=ops><button id=prev>←</button><button id=next>→</button><button id=duplicate>副本</button><button id=remove>删除</button></div><hr><h3>画布设置</h3><div id=arrange><label for=packing>组件整体对齐</label><select id=packing><option value=center>居中</option><option value=left>左侧顶格</option><option value=right>右侧顶格</option><option value=edges>两端顶格</option></select><label>宽度（格）× 1 格高</label><select id=widths></select><label>牌面高度</label><select id=heightSel></select></div><label>输出精度</label><select id=res><option value=128>128 px / 格 · 地图画</option><option value=256>256 px / 格</option><option value=512>512 px / 格 · 高清</option></select><p id=out></p><hr><details><summary>排版依据与说明</summary><p>按原图 GK导视.png 的 1650 × 100 比例重建。以牌高为 100，画布按整格导出，组件按内容吸附。箭头 64，色条宽 30、高 80，出口通高。MC 留白独立计算。非官方施工规范。东京、港铁为屏幕参考色，重庆取自 RMG Palette #1588，含规划线路。</p><a href="https://www.gk-design.co.jp/sekkei/jr-east-sign.html" target=_blank>GK 新宿站案例 ↗</a><p>旧版自由工程请用同目录的自由排版.html 打开。</p></details></aside><div class=split id=dragL title="拖动调整左栏"></div><div class=split id=dragR title="拖动调整右栏"></div></main><dialog id=batchDlg aria-labelledby=batchTitle>
 <div class=row><h2 id=batchTitle class=grow>批量导出 PNG</h2><button id=bClose>关闭</button></div>
 <fieldset id=bForm>
 <div class=row><select id=bLine class=grow aria-label="线路"></select><select id=bRes aria-label="输出精度"><option value=128>128 px / 格</option><option value=256>256 px / 格</option><option value=512>512 px / 格</option></select></div>
@@ -446,6 +565,56 @@ SOFTWARE.
 <script>
 'use strict'
 const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d'),clone=x=>JSON.parse(JSON.stringify(x))
+const DESIGN = Object.freeze({
+  height: 100,
+  cn: 29,
+  en: 21.75,
+  baseCN: 46,
+  baseEN: 71,
+  number: 82,
+  arrow: 64,
+  band: 30,
+  pad: 12,
+  ring: 0.8,
+  wallCN: 9,
+  wallEN: 6.75,
+})
+const BAND = DESIGN.band
+const fills = Object.freeze({ white: '#ffffff', yellow: '#ffda00', gray: '#30363b', green: '#16834c' })
+function contrast(hex) {
+  const [r, g, b] = hex
+    .slice(1)
+    .match(/../g)
+    .map((x) => parseInt(x, 16) / 255)
+    .map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4))
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.179 ? '#000000' : 'white'
+}
+function fitLabel(c, s, x, y, max, mode) {
+  if (!s || max <= 0) return
+  const measured = c.measureText(String(s)).width
+  if (mode === 'compress' || measured <= max) return c.fillText(s, x, y, max)
+  const ratio = max / measured
+  c.save()
+  c.translate(x, y)
+  c.scale(ratio, ratio)
+  c.fillText(s, 0, 0, measured + 0.01)
+  c.restore()
+}
+function componentUnits(o, unit) {
+  if (o.hidden) return 0
+  if (o.sizeMode === 'fixed') return Math.min(32, Math.max(0.01, +o.cells || 1)) * unit
+  if (o.t === 7 && o.span) return +o.span
+  if (o.fit === 'expand' && [2, 3, 5, 10, 13, 17].includes(o.t)) {
+    const text = Math.max(measure(o.cn || '', 29), measure(o.en || '', DESIGN.en))
+    return Math.max(width(o), text + (o.t === 10 ? 220 : o.t === 17 ? 200 : 24))
+  }
+  return width(o)
+}
+function fillItem(o) {
+  if (o.hidden) return false
+  if (o.sizeMode) return o.sizeMode === 'fill'
+  return o.stretch || [3, 9, 10].includes(o.t)
+}
 const releases=[
  {version:'V1.0.0',date:'2026-12-16',headline:'首个正式版 · 支持整条线路批量导出',items:[
  '批量导出站名牌A、站名牌B和站序图。可选车站、运行方向和精度，按类型保存到指定文件夹或下载 ZIP。',
@@ -497,6 +666,12 @@ const releases=[
  {version:'V1.0.5',date:'2026-12-16',headline:'车站总览、整站导出与首页布局优化',items:[
  '线路列表完整展开，拖动排序时随首页滚动。全局字体独立显示在线路区和更新概要之间。',
  '首页、项目与总览的操作按钮按文字宽度排列。'
+ ]},
+ {version:'V1.1.0',date:'2026-12-21',headline:'车站结构、环线和画布精细排版',items:[
+ '新增车站 ID、全局站名管理、分层站台示意图和环线试验功能。',
+ '独立设置组件格宽、剩余空间填充及文字压缩方式。统一墙面字号，修正未完工站后的箭头。',
+ '新增安全线和透明区域底色预览，不影响 PNG 导出。',
+ '新增图层、多选配色、组合与锁定、画布副本、平移及总览缩放。红色状态提醒备份。'
  ]}
 ]
 function showChanges(){
@@ -573,16 +748,19 @@ function endStop(line,end){
 }
 function directions(line){
  const a=running(line)
+ if(line.loop)return [['first','内环'],['last','外环'],...a.map(([n,en])=>['s:'+n,n+' / '+en]),['none','不显示']]
  return [['first','首站 · '+(a[0]?.[0]||'暂无开通站')],['last','末站 · '+(a.at(-1)?.[0]||'暂无开通站')],...a.map(([n,en])=>['s:'+n,n+' / '+en]),['none','不显示']]
 }
 function platformText(o,line){
  if(o.end==='custom')return
+ if(line.loop&&['first','last'].includes(o.end)){o.cn=o.end==='first'?'内环':'外环';o.en=o.end==='first'?'Inner Loop':'Outer Loop';return}
  if(o.end?.startsWith('s:')&&!line.list.some(a=>a[0]===o.end.slice(2)))o.end='last'
  const dest=endStop(line,o.end)
  o.cn=dest?dest[0]+' 方向':'';o.en=dest?'For '+dest[1]:''
 }
 function sync(o,line,at=line?.at||0){
 if(!line){o.num='';if(o.t===17){o.cn='本站';o.en='Station'}if(o.t===11||o.t===12)Object.assign(o,{cn:'请在首页新建线路',en:'',code:'',before:'',after:'',stops:'',english:[]});return}
+if([9,10,11,12,17].includes(o.t))o.sid=line.list[at]?.[4]
 delete o.detached;delete o.frozen;o.num=line.num;o.lineCN=titleCN(line);o.lineEN=titleEN(line);o.abbr=short(line);o.named=!!line.cn
 if(o.t===2||o.wayfinding){o.end=o.end||'custom';platformText(o,line);return}
 if(o.t===17){o.at=Math.max(0,Math.min(at,line.list.length-1));const st=line.list[o.at];o.cn=st?.[0]||'本站';o.en=st?.[1]||'Station';o.code=String(o.at+1).padStart(2,'0');return}
@@ -590,9 +768,9 @@ if(o.t===10){o.end=o.end||(o.side==='left'?'first':'last');o.at=Math.max(0,Math.
 if(o.t===9){o.at=Math.min(at,Math.max(0,line.list.length-1));o.station=line.list[o.at]?.[0]||'';o.stationEn=line.list[o.at]?.[1]||'';return}
 if(!line.list.length){if([11,12].includes(o.t))Object.assign(o,{cn:'待添加车站',en:'',stops:'',before:'',after:'',be:'',ae:'',code:'',english:[]});return}
 at=Math.max(0,Math.min(line.list.length-1,at))
-let list=line.list
+let list=line.list,prev=list[at-1]||(line.loop?list.at(-1):null),next=list[at+1]||(line.loop?list[0]:null)
 if(o.t===11&&o.at!==at){o.reading=o.prevRead=o.nextRead=''}
-if(o.t===11||o.t===12)Object.assign(o,{at,cn:list[at][0],en:list[at][1],code:String(at+1).padStart(2,'0'),before:list[at-1]?.[0]||'',after:list[at+1]?.[0]||'',be:list[at-1]?.[1]||'',ae:list[at+1]?.[1]||'',stops:list.map(v=>v[0]).join(','),english:list.map(v=>v[1]),current:String(at+1)})
+if(o.t===11||o.t===12)Object.assign(o,{at,cn:list[at][0],en:list[at][1],code:String(at+1).padStart(2,'0'),before:prev?.[0]||'',after:next?.[0]||'',be:prev?.[1]||'',ae:next?.[1]||'',stops:list.map(v=>v[0]).join(','),english:list.map(v=>v[1]),current:String(at+1)})
 }
 const artData=[["洗手间", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF81MF8yMzQpIj4KPHBhdGggZD0iTTM2MCAwQzM4Mi4wOTEgMCA0MDAgMTcuOTA4NiA0MDAgNDBWMzYwQzQwMCAzODIuMDkxIDM4Mi4wOTEgNDAwIDM2MCA0MDBINDBDMTcuOTA4NiA0MDAgMCAzODIuMDkxIDAgMzYwVjQwQzAgMTcuOTA4NiAxNy45MDg2IDAgNDAgMEgzNjBaTTY0IDg2QzU4LjY5NiA4NiA1My42MDk0IDg4LjEwNzQgNDkuODU4NCA5MS44NTg0QzQ2LjEwNzQgOTUuNjA5NCA0NCAxMDAuNjk2IDQ0IDEwNlYyMTUuOTZDNDQgMjIxLjQ3OSA0OC40ODEgMjI1Ljk2IDU0IDIyNS45NkM1OS41MTkgMjI1Ljk2IDY0IDIyMS40NzkgNjQgMjE1Ljk2VjEyNEM2NCAxMjEuNzkyIDY1Ljc5MiAxMjAgNjggMTIwQzcwLjIwOCAxMjAgNzIgMTIxLjc5MiA3MiAxMjRWMzU2QzcyIDM2My43MjcgNzguMjczIDM3MCA4NiAzNzBDOTMuNzI3IDM3MCAxMDAgMzYzLjcyNyAxMDAgMzU2VjIyMEMxMDAgMjE3Ljc5MiAxMDEuNzkyIDIxNiAxMDQgMjE2QzEwNi4yMDggMjE2IDEwOCAyMTcuNzkyIDEwOCAyMjBWMzU2QzEwOCAzNjMuNzI3IDExNC4yNzMgMzcwIDEyMiAzNzBDMTI5LjcyNyAzNzAgMTM2IDM2My43MjcgMTM2IDM1NlYxMjRDMTM2IDEyMS43OTIgMTM3Ljc5MiAxMjAgMTQwIDEyMEMxNDIuMjA4IDEyMCAxNDQgMTIxLjc5MiAxNDQgMTI0VjIxNS45NkMxNDQgMjIxLjQ3OSAxNDguNDgxIDIyNS45NiAxNTQgMjI1Ljk2QzE1OS41MTkgMjI1Ljk2IDE2NCAyMjEuNDc5IDE2NCAyMTUuOTZWMTA2QzE2NCAxMDAuNjk2IDE2MS44OTMgOTUuNjA5NCAxNTguMTQyIDkxLjg1ODRDMTU0LjM5MSA4OC4xMDc0IDE0OS4zMDQgODYgMTQ0IDg2SDY0Wk0yMDAgMzBDMTk2LjY4NiAzMCAxOTQgMzIuNjg2MyAxOTQgMzZWMzY0QzE5NCAzNjcuMzE0IDE5Ni42ODYgMzcwIDIwMCAzNzBDMjAzLjMxNCAzNzAgMjA2IDM2Ny4zMTQgMjA2IDM2NFYzNkMyMDYgMzIuNjg2MyAyMDMuMzE0IDMwIDIwMCAzMFpNMjcyIDg2QzI1NC4zMjcgODYgMjQwIDEwMC4zMjcgMjQwIDExOFYxNTkuNDk2TDIyMy4wMzQgMjEwLjg2NEMyMjEuMzA0IDIxNi4xMDUgMjI0LjE1MyAyMjEuNzY1IDIyOS4zOTQgMjIzLjQ5NkMyMzQuNjM0IDIyNS4yMjYgMjQwLjI5NSAyMjIuMzc3IDI0Mi4wMjUgMjE3LjEzNkwyNTguOTkxIDE2NS43NjhDMjU5LjY1OSAxNjMuNzQ0IDI2MCAxNjEuNjI3IDI2MCAxNTkuNDk2VjEyNEMyNjAgMTIxLjc5MiAyNjEuNzkyIDEyMCAyNjQgMTIwQzI2Ni4yMDggMTIwIDI2OCAxMjEuNzkyIDI2OCAxMjRWMTU5LjQ5NkMyNjggMTYyLjQ3OSAyNjcuNTIzIDE2NS40NDQgMjY2LjU4NyAxNjguMjc3TDIzMiAyNzNIMjY0VjM1N0MyNjQgMzY0LjE3NSAyNjkuODI1IDM3MCAyNzcgMzcwQzI4NC4xNzUgMzcwIDI5MCAzNjQuMTc1IDI5MCAzNTdWMjczSDI5OFYzNTdDMjk4IDM2NC4xNzUgMzAzLjgyNSAzNzAgMzExIDM3MEMzMTguMTc1IDM3MCAzMjQgMzY0LjE3NSAzMjQgMzU3VjI3M0gzNTZMMzIxLjQxMyAxNjguMjc3QzMyMC40NzcgMTY1LjQ0NCAzMjAgMTYyLjQ3OSAzMjAgMTU5LjQ5NlYxMjRDMzIwIDEyMS43OTIgMzIxLjc5MiAxMjAgMzI0IDEyMEMzMjYuMjA4IDEyMCAzMjggMTIxLjc5MiAzMjggMTI0VjE1OS40OTZDMzI4IDE2MS42MjcgMzI4LjM0MSAxNjMuNzQ0IDMyOS4wMDkgMTY1Ljc2OEwzNDUuOTc1IDIxNy4xMzZDMzQ3LjcwNSAyMjIuMzc3IDM1My4zNjYgMjI1LjIyNiAzNTguNjA2IDIyMy40OTZDMzYzLjg0NyAyMjEuNzY1IDM2Ni42OTYgMjE2LjEwNSAzNjQuOTY2IDIxMC44NjRMMzQ4IDE1OS40OTZWMTE4QzM0OCAxMDAuMzI3IDMzMy42NzMgODYgMzE2IDg2SDI3MlpNMTA0IDMwQzkwLjc0NTIgMzAgODAgNDAuNzQ1MiA4MCA1NEM4MCA2Ny4yNTQ4IDkwLjc0NTIgNzggMTA0IDc4QzExNy4yNTUgNzggMTI4IDY3LjI1NDggMTI4IDU0QzEyOCA0MC43NDUyIDExNy4yNTUgMzAgMTA0IDMwWk0yOTQgMzBDMjgwLjc0NSAzMCAyNzAgNDAuNzQ1MiAyNzAgNTRDMjcwIDY3LjI1NDggMjgwLjc0NSA3OCAyOTQgNzhDMzA3LjI1NSA3OCAzMTggNjcuMjU0OCAzMTggNTRDMzE4IDQwLjc0NTIgMzA3LjI1NSAzMCAyOTQgMzBaIiBmaWxsPSJibGFjayIvPgo8L2c+CjxkZWZzPgo8Y2xpcFBhdGggaWQ9ImNsaXAwXzUwXzIzNCI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ3aGl0ZSIvPgo8L2NsaXBQYXRoPgo8L2RlZnM+Cjwvc3ZnPgo="], ["无障碍", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF81MF8yMjkpIj4KPHBhdGggZD0iTTM2MCAwQzM4Mi4wOTEgMCA0MDAgMTcuOTA4NiA0MDAgNDBWMzYwQzQwMCAzODIuMDkxIDM4Mi4wOTEgNDAwIDM2MCA0MDBINDBDMTcuOTA4NiA0MDAgMCAzODIuMDkxIDAgMzYwVjQwQzAgMTcuOTA4NiAxNy45MDg2IDAgNDAgMEgzNjBaTTEzNS41MDggMTczLjQ2Qzk3LjQyMDkgMTg3LjU5IDcwLjI1IDIyNC4yNzIgNzAuMjUgMjY3LjI1QzcwLjI1IDMyMi40NDIgMTE1LjA1OCAzNjcuMjUgMTcwLjI1IDM2Ny4yNUMyMjEuMzgxIDM2Ny4yNSAyNjMuNiAzMjguNzkzIDI2OS41MzYgMjc5LjI1SDI0OS4zNTRDMjQzLjU1NyAzMTcuNzE5IDIxMC4zMjUgMzQ3LjI1IDE3MC4yNSAzNDcuMjVDMTI2LjA5NyAzNDcuMjUgOTAuMjUgMzExLjQwMyA5MC4yNSAyNjcuMjVDOTAuMjUgMjM0LjAyNCAxMTAuNTQ5IDIwNS41MDIgMTM5LjQxMiAxOTMuNDE5TDEzNS41MDggMTczLjQ2Wk0xNzAuMjUgMTAyLjI1QzE1My42OTMgMTAyLjI1IDE0MC4yNSAxMTUuNjkzIDE0MC4yNSAxMzIuMjVDMTQwLjI1IDEzNC4yMzQgMTQwLjQ0MyAxMzYuMTczIDE0MC44MTEgMTM4LjA0OUwxNDAuODA4IDEzOC4wNUwxNjEuMzQxIDI0My4wMUMxNjQuMDk1IDI1Ny4wOTEgMTc2LjQzNSAyNjcuMjUgMTkwLjc4MyAyNjcuMjVIMjc3LjQxOEwzMDkuNjIxIDM0MS4xNjhDMzEyLjMzIDM0Ny42ODQgMzE4Ljc1OSAzNTIuMjcgMzI2LjI1IDM1Mi4yN0MzMzYuMTg0IDM1Mi4yNyAzNDQuMjUgMzQ0LjIwNCAzNDQuMjUgMzM0LjI3QzM0NC4yNSAzMzEuNjEzIDM0My42NzMgMzI5LjA5IDM0Mi42MzggMzI2LjgxOUwzMDEuNzkyIDIzMy4wNjFDMjk4LjkzMSAyMjYuNDk1IDI5Mi40NTEgMjIyLjI1IDI4NS4yOSAyMjIuMjVIMjE4LjQxN0wyMTIuNjQ2IDE5Mi43NUgyNTkuNzVDMjY2LjkyNSAxOTIuNzUgMjcyLjc1IDE4Ni45MjUgMjcyLjc1IDE3OS43NUMyNzIuNzUgMTcyLjU3NSAyNjYuOTI1IDE2Ni43NSAyNTkuNzUgMTY2Ljc1SDIwNy41NkwxOTkuODQ1IDEyNy4zMTFDMTk3LjQ4NiAxMTMuMSAxODUuMTI1IDEwMi4yNSAxNzAuMjUgMTAyLjI1Wk0xNzAgMzVDMTU0LjUzNiAzNSAxNDIgNDcuNTM2IDE0MiA2M0MxNDIgNzguNDY0IDE1NC41MzYgOTEgMTcwIDkxQzE4NS40NjQgOTEgMTk4IDc4LjQ2NCAxOTggNjNDMTk4IDQ3LjUzNiAxODUuNDY0IDM1IDE3MCAzNVoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfNTBfMjI5Ij4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg=="], ["无障碍厕所", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF81MF8yMjIpIj4KPHBhdGggZD0iTTM2MCAwQzM4Mi4wOTEgMCA0MDAgMTcuOTA4NiA0MDAgNDBWMzYwQzQwMCAzODIuMDkxIDM4Mi4wOTEgNDAwIDM2MCA0MDBINDBDMTcuOTA4NiA0MDAgMCAzODIuMDkxIDAgMzYwVjQwQzAgMTcuOTA4NiAxNy45MDg2IDAgNDAgMEgzNjBaTTMxNC43IDIzOC41NzhDMzM1LjY5MSAyNDcuMzY1IDM1MC40NTUgMjY4LjEwOSAzNTAuNDU1IDI5Mi4yNzNDMzUwLjQ1NSAzMjQuMzg0IDMyNC4zODQgMzUwLjQ1NSAyOTIuMjczIDM1MC40NTVDMjYzLjEyNyAzNTAuNDU1IDIzOC45NTggMzI4Ljk3OCAyMzQuNzQyIDMwMUgyMjAuMDY1QzIyNC4zODIgMzM3LjAzMSAyNTUuMDg3IDM2NSAyOTIuMjczIDM2NUMzMzIuNDEyIDM2NSAzNjUgMzMyLjQxMiAzNjUgMjkyLjI3M0MzNjUgMjYxLjAxNiAzNDUuMjM5IDIzNC4zMzggMzE3LjU0IDIyNC4wNjJMMzE0LjcgMjM4LjU3OFpNMjkyLjI3MyAxNzIuMjczQzI4MS40NTQgMTcyLjI3MyAyNzIuNDY1IDE4MC4xNjMgMjcwLjc0OSAxOTAuNDk5TDI2NS4xMzggMjE5LjE4MkgyMjcuMTgyQzIyMS45NjQgMjE5LjE4MiAyMTcuNzI3IDIyMy40MTggMjE3LjcyNyAyMjguNjM2QzIxNy43MjcgMjMzLjg1NCAyMjEuOTY0IDIzOC4wOTEgMjI3LjE4MiAyMzguMDkxSDI2MS40MzlMMjU3LjI0MiAyNTkuNTQ1SDIwOC42MDhDMjAzLjM5OSAyNTkuNTQ1IDE5OC42ODYgMjYyLjYzMyAxOTYuNjA2IDI2Ny40MDhMMTY2LjkgMzM1LjU5NkMxNjYuMTQ3IDMzNy4yNDcgMTY1LjcyNyAzMzkuMDgyIDE2NS43MjcgMzQxLjAxNUMxNjUuNzI3IDM0OC4yNCAxNzEuNTkzIDM1NC4xMDUgMTc4LjgxOCAzNTQuMTA1QzE4NC4yNjYgMzU0LjEwNSAxODguOTQyIDM1MC43NyAxOTAuOTEyIDM0Ni4wMzJMMjE0LjMzMiAyOTIuMjczSDI3Ny4zNEMyODcuNzc1IDI5Mi4yNzMgMjk2Ljc0OSAyODQuODg0IDI5OC43NTIgMjc0LjY0M0wzMTMuNjg1IDE5OC4zMDlMMzEzLjY4MyAxOTguMzA4QzMxMy45NTEgMTk2Ljk0NCAzMTQuMDkxIDE5NS41MzQgMzE0LjA5MSAxOTQuMDkxQzMxNC4wOTEgMTgyLjA0OSAzMDQuMzE1IDE3Mi4yNzQgMjkyLjI3MyAxNzIuMjczWk0xMTcuNSAzMEMxMTUuMjkxIDMwIDExMy41IDMxLjc5MDkgMTEzLjUgMzRWMjIxQzExMy41IDIyMy4yMDkgMTE1LjI5MSAyMjUgMTE3LjUgMjI1QzExOS43MDkgMjI1IDEyMS41IDIyMy4yMDkgMTIxLjUgMjIxVjM0QzEyMS41IDMxLjc5MDkgMTE5LjcwOSAzMCAxMTcuNSAzMFpNNDUuODgxOCA2NS40NzA3QzQyLjk5NTkgNjUuNDcwNyA0MC4yMjc1IDY2LjYxNzIgMzguMTg2NSA2OC42NTgyQzM2LjE0NjggNzAuNjk5MSAzNS4wMDAxIDczLjQ2NjkgMzUgNzYuMzUyNVYxMzYuMTg0QzM1IDEzOS4xODcgMzcuNDM4NCAxNDEuNjI1IDQwLjQ0MTQgMTQxLjYyNUM0My40NDQyIDE0MS42MjUgNDUuODgxOCAxMzkuMTg2IDQ1Ljg4MTggMTM2LjE4NFY4Ni4xNDc1QzQ1Ljg4MTggODQuOTQ2NiA0Ni44NTc4IDgzLjk3MDkgNDguMDU4NiA4My45NzA3QzQ5LjI1OTYgODMuOTcwNyA1MC4yMzU0IDg0Ljk0NjUgNTAuMjM1NCA4Ni4xNDc1VjIxMi4zODJDNTAuMjM1NCAyMTYuNTg3IDUzLjY0ODggMjIwIDU3Ljg1MjUgMjIwQzYyLjA1NjUgMjIwIDY1LjQ3MDcgMjE2LjU4NyA2NS40NzA3IDIxMi4zODJWMTM4LjM4MkM2NS40NzA4IDEzNy4xODEgNjYuNDQ2NSAxMzYuMjA2IDY3LjY0NzUgMTM2LjIwNkM2OC44NDgyIDEzNi4yMDYgNjkuODI0MSAxMzcuMTgxIDY5LjgyNDIgMTM4LjM4MlYyMTIuMzgyQzY5LjgyNDIgMjE2LjU4NyA3My4yMzc0IDIyMCA3Ny40NDE0IDIyMEM4MS42NDUyIDIyMCA4NS4wNTg2IDIxNi41ODcgODUuMDU4NiAyMTIuMzgyVjg2LjE0NzVDODUuMDU4NiA4NC45NDY1IDg2LjAzNDQgODMuOTcwNyA4Ny4yMzU0IDgzLjk3MDdDODguNDM3MiA4My45NzA5IDg5LjQxMjEgODQuOTQ2NiA4OS40MTIxIDg2LjE0NzVWMTM2LjE4NEM4OS40MTIxIDEzOS4xODYgOTEuODQ5OCAxNDEuNjI1IDk0Ljg1MjUgMTQxLjYyNUM5Ny44NTU1IDE0MS42MjUgMTAwLjI5NCAxMzkuMTg3IDEwMC4yOTQgMTM2LjE4NFY3Ni4zNTI1QzEwMC4yOTQgNzMuNDY2OCA5OS4xNDgxIDcwLjY5OTEgOTcuMTA3NCA2OC42NTgyQzk1LjA2NjQgNjYuNjE3MiA5Mi4yOTgxIDY1LjQ3MDcgODkuNDEyMSA2NS40NzA3SDQ1Ljg4MThaTTE1Ni42NCA2NS40NzA3QzE0Ny4wMjQgNjUuNDcwOSAxMzkuMjI4IDczLjI2NiAxMzkuMjI4IDgyLjg4MThWMTA1LjQ2MUwxMjkuOTk3IDEzMy40MTFDMTI5LjA1NSAxMzYuMjYzIDEzMC42MDYgMTM5LjM0MyAxMzMuNDU3IDE0MC4yODRDMTM2LjMwOSAxNDEuMjI2IDEzOS4zODkgMTM5LjY3NiAxNDAuMzMxIDEzNi44MjRMMTQ5LjU2MiAxMDguODc0QzE0OS45MjUgMTA3Ljc3MyAxNTAuMTExIDEwNi42MjEgMTUwLjExMSAxMDUuNDYxVjg2LjE0NzVDMTUwLjExMSA4NC45NDY1IDE1MS4wODYgODMuOTcwNyAxNTIuMjg3IDgzLjk3MDdDMTUzLjQ4OSA4My45NzA4IDE1NC40NjQgODQuOTQ2NSAxNTQuNDY0IDg2LjE0NzVWMTA1LjQ2MUMxNTQuNDY0IDEwNy4wODQgMTU0LjIwNCAxMDguNjk3IDE1My42OTUgMTEwLjIzOUwxMzQuODc2IDE2Ny4yMjFIMTUyLjI4N1YyMTIuOTI2QzE1Mi4yODcgMjE2LjgzIDE1NS40NTcgMjIwIDE1OS4zNjEgMjIwQzE2My4yNjUgMjIwIDE2Ni40MzQgMjE2LjgzIDE2Ni40MzQgMjEyLjkyNlYxNjcuMjIxSDE3MC43ODdWMjEyLjkyNkMxNzAuNzg3IDIxNi44MyAxNzMuOTU3IDIyMCAxNzcuODYxIDIyMEMxODEuNzY1IDIyMCAxODQuOTM0IDIxNi44MyAxODQuOTM0IDIxMi45MjZWMTY3LjIyMUgyMDIuMzQ2TDE4My41MjYgMTEwLjIzOUMxODMuMDE3IDEwOC42OTcgMTgyLjc1OCAxMDcuMDg0IDE4Mi43NTggMTA1LjQ2MVY4Ni4xNDc1QzE4Mi43NTggODQuOTQ2NiAxODMuNzMzIDgzLjk3MDkgMTg0LjkzNCA4My45NzA3QzE4Ni4xMzYgODMuOTcwNyAxODcuMTExIDg0Ljk0NjUgMTg3LjExMSA4Ni4xNDc1VjEwNS40NjFDMTg3LjExMSAxMDYuNjIxIDE4Ny4yOTYgMTA3Ljc3MyAxODcuNjYgMTA4Ljg3NEwxOTYuODkxIDEzNi44MjRDMTk3LjgzMyAxMzkuNjc2IDIwMC45MTMgMTQxLjIyNiAyMDMuNzY0IDE0MC4yODRDMjA2LjYxNiAxMzkuMzQzIDIwOC4xNjYgMTM2LjI2MyAyMDcuMjI0IDEzMy40MTFMMTk3Ljk5MyAxMDUuNDYxVjgyLjg4MThDMTk3Ljk5MyA3My4yNjU5IDE5MC4xOTggNjUuNDcwNyAxODAuNTgxIDY1LjQ3MDdIMTU2LjY0Wk0yOTAuODE4IDEyNUMyNzkuNTc5IDEyNSAyNzAuNDU1IDEzNC4xMjUgMjcwLjQ1NSAxNDUuMzY0QzI3MC40NTUgMTU2LjYwMyAyNzkuNTc5IDE2NS43MjcgMjkwLjgxOCAxNjUuNzI3QzMwMi4wNTcgMTY1LjcyNiAzMTEuMTgyIDE1Ni42MDMgMzExLjE4MiAxNDUuMzY0QzMxMS4xODIgMTM0LjEyNSAzMDIuMDU3IDEyNSAyOTAuODE4IDEyNVpNNjcuNjQ3NSAzNUM2MC40NDA2IDM1IDU0LjU4ODEgNDAuODUwOCA1NC41ODc5IDQ4LjA1ODZDNTQuNTg3OSA1NS4yNjU2IDYwLjQ0MDUgNjEuMTE4MiA2Ny42NDc1IDYxLjExODJDNzQuODU0MyA2MS4xMTc5IDgwLjcwNjEgNTUuMjY1NCA4MC43MDYxIDQ4LjA1ODZDODAuNzA1OCA0MC44NTA5IDc0Ljg1NDEgMzUuMDAwMiA2Ny42NDc1IDM1Wk0xNjguNjExIDM1QzE2MS40MDMgMzUgMTU1LjU1MiA0MC44NTA4IDE1NS41NTIgNDguMDU4NkMxNTUuNTUyIDU1LjI2NTYgMTYxLjQwMyA2MS4xMTgyIDE2OC42MTEgNjEuMTE4MkMxNzUuODE4IDYxLjExOCAxODEuNjcgNTUuMjY1NSAxODEuNjcgNDguMDU4NkMxODEuNjcgNDAuODUwOSAxNzUuODE4IDM1LjAwMDIgMTY4LjYxMSAzNVoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfNTBfMjIyIj4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg=="], ["电梯", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF81MF8yMDcpIj4KPHBhdGggZD0iTTM2MCAwQzM4Mi4wOTEgMCA0MDAgMTcuOTA4NiA0MDAgNDBWMzYwQzQwMCAzODIuMDkxIDM4Mi4wOTEgNDAwIDM2MCA0MDBINDBDMTcuOTA4NiA0MDAgMCAzODIuMDkxIDAgMzYwVjQwQzAgMTcuOTA4NiAxNy45MDg2IDAgNDAgMEgzNjBaTTMyMCAzNjZIMzU1VjM2SDMyMFYzNjZaTTQ1IDM2NUg4MFYzNUg0NVYzNjVaTTE5MyAzMTVWMzM3LjgwMUwxNzggMzIzVjM0MkwyMDAgMzY1TDIyMiAzNDNWMzIzTDIwNyAzMzhWMzE1SDE5M1pNMTE4LjUgMTAyLjVDMTA5LjY2OSAxMDIuNSAxMDIuNSAxMDkuNjY5IDEwMi41IDExOC41VjI4MS41QzEwMi41IDI5MC4zMzEgMTA5LjY2OSAyOTcuNSAxMTguNSAyOTcuNUgyODEuNUMyOTAuMzMxIDI5Ny41IDI5Ny41IDI5MC4zMzEgMjk3LjUgMjgxLjVWMTE4LjVDMjk3LjUgMTA5LjY2OSAyOTAuMzMxIDEwMi41IDI4MS41IDEwMi41SDExOC41Wk0yNzcuNSAxMTcuNUMyODAuMjYgMTE3LjUgMjgyLjUgMTE5Ljc0IDI4Mi41IDEyMi41VjI3Ny41QzI4Mi41IDI4MC4yNiAyODAuMjYgMjgyLjUgMjc3LjUgMjgyLjVIMTIyLjVDMTE5Ljc0IDI4Mi41IDExNy41IDI4MC4yNiAxMTcuNSAyNzcuNVYxMjIuNUMxMTcuNSAxMTkuNzQgMTE5Ljc0IDExNy41IDEyMi41IDExNy41SDI3Ny41Wk0xNjIuNjg1IDE5MC4yODZDMTQ2LjUyNyAxOTYuMjgxIDEzNSAyMTEuODQzIDEzNSAyMzAuMDc2QzEzNSAyNTMuNDkgMTU0LjAxIDI3Mi41IDE3Ny40MjQgMjcyLjVDMTk5LjExNiAyNzIuNSAyMTcuMDI3IDI1Ni4xODUgMjE5LjU0NiAyMzUuMTY3SDIxMC45ODRDMjA4LjUyNCAyNTEuNDg3IDE5NC40MjYgMjY0LjAxNSAxNzcuNDI0IDI2NC4wMTVDMTU4LjY5MyAyNjQuMDE1IDE0My40ODUgMjQ4LjgwNyAxNDMuNDg1IDIzMC4wNzZDMTQzLjQ4NSAyMTUuOTggMTUyLjA5NyAyMDMuODc5IDE2NC4zNDIgMTk4Ljc1NEwxNjIuNjg1IDE5MC4yODZaTTE3Ny40MjQgMTYwLjA3NkMxNzAuNCAxNjAuMDc2IDE2NC42OTcgMTY1Ljc3OSAxNjQuNjk3IDE3Mi44MDNDMTY0LjY5NyAxNzMuNjQ1IDE2NC43NzkgMTc0LjQ2NyAxNjQuOTM1IDE3NS4yNjNMMTczLjY0NSAyMTkuNzkyQzE3NC44MTMgMjI1Ljc2NiAxODAuMDQ4IDIzMC4wNzYgMTg2LjEzNSAyMzAuMDc2SDIyMi44OUwyMzYuNTUxIDI2MS40MzVDMjM3LjcwMSAyNjQuMTk5IDI0MC40MjggMjY2LjE0NSAyNDMuNjA2IDI2Ni4xNDVDMjQ3LjgyMSAyNjYuMTQ0IDI1MS4yNDIgMjYyLjcyMyAyNTEuMjQyIDI1OC41MDhDMjUxLjI0MiAyNTcuMzgxIDI1MC45OTggMjU2LjMxMSAyNTAuNTU5IDI1NS4zNDhMMjMzLjIzIDIxNS41NzFDMjMyLjAxNyAyMTIuNzg2IDIyOS4yNjcgMjEwLjk4NiAyMjYuMjI5IDIxMC45ODVIMTk3Ljg1OUwxOTUuNDEgMTk4LjQ3SDIxNS4zOTRDMjE4LjQzOCAxOTguNDcgMjIwLjkwOSAxOTUuOTk4IDIyMC45MDkgMTkyLjk1NUMyMjAuOTA5IDE4OS45MTEgMjE4LjQzOCAxODcuNDM5IDIxNS4zOTQgMTg3LjQzOUgxOTMuMjUzTDE4OS45NzkgMTcwLjcwN0MxODguOTc5IDE2NC42NzkgMTgzLjczNSAxNjAuMDc2IDE3Ny40MjQgMTYwLjA3NlpNMjUyIDE3Ny45NkMyNDcuNTgyIDE3Ny45NiAyNDQgMTgxLjU0MiAyNDQgMTg1Ljk2QzI0NCAxOTAuMzc4IDI0Ny41ODIgMTkzLjk2IDI1MiAxOTMuOTZDMjU2LjQxOCAxOTMuOTYgMjYwIDE5MC4zNzggMjYwIDE4NS45NkMyNjAgMTgxLjU0MiAyNTYuNDE4IDE3Ny45NiAyNTIgMTc3Ljk2Wk0yNTIgMTU2LjQ4QzI0Ny41ODIgMTU2LjQ4IDI0NCAxNjAuMDYyIDI0NCAxNjQuNDhDMjQ0IDE2OC44OTkgMjQ3LjU4MiAxNzIuNDggMjUyIDE3Mi40OEMyNTYuNDE4IDE3Mi40OCAyNjAgMTY4Ljg5OSAyNjAgMTY0LjQ4QzI2MCAxNjAuMDYyIDI1Ni40MTggMTU2LjQ4IDI1MiAxNTYuNDhaTTE3OC4yNzMgMTMyLjVDMTcxLjcxMyAxMzIuNSAxNjYuMzk0IDEzNy44MTggMTY2LjM5NCAxNDQuMzc5QzE2Ni4zOTQgMTUwLjkzOSAxNzEuNzEzIDE1Ni4yNTggMTc4LjI3MyAxNTYuMjU4QzE4NC44MzQgMTU2LjI1OCAxOTAuMTUyIDE1MC45MzkgMTkwLjE1MiAxNDQuMzc5QzE5MC4xNTIgMTM3LjgxOSAxODQuODM0IDEzMi41IDE3OC4yNzMgMTMyLjVaTTI1MiAxMzVDMjQ3LjU4MiAxMzUgMjQ0IDEzOC41ODIgMjQ0IDE0M0MyNDQgMTQ3LjQxOCAyNDcuNTgyIDE1MSAyNTIgMTUxQzI1Ni40MTggMTUxIDI2MCAxNDcuNDE4IDI2MCAxNDNDMjYwIDEzOC41ODIgMjU2LjQxOCAxMzUgMjUyIDEzNVpNMTc4IDYyVjgyTDE5MyA2N1Y5MEgyMDdWNjcuMTk5MkwyMjIgODJWNjNMMjAwIDQwTDE3OCA2MloiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfNTBfMjA3Ij4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg=="], ["升降平台", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF81MF8yNDkpIj4KPHBhdGggZD0iTTM2MCAwQzM4Mi4wOTEgMCA0MDAgMTcuOTA4NiA0MDAgNDBWMzYwQzQwMCAzODIuMDkxIDM4Mi4wOTEgNDAwIDM2MCA0MDBINDBDMTcuOTA4NiA0MDAgMCAzODIuMDkxIDAgMzYwVjQwQzAgMTcuOTA4NiAxNy45MDg2IDAgNDAgMEgzNjBaTTMxNSAyNzVIMjcwVjMwMi41SDIyNVYzMzBIMTgwVjM2MEgzNjVWMjQ3LjVIMzE1VjI3NVpNNDUuNDA0MyAyNzYuNzMzTDM1LjIwNTEgMzEyLjA2N0w3MS40MDQzIDMyMS43NjdMOTAuODkwNiAzMTAuNTE3TDY2LjMwMTggMzAzLjkyOEwxMDguNzM3IDI3OS40MjhMMTAwLjczNyAyNjUuNTcyTDU4LjMwMTggMjkwLjA3Mkw2NC44OTA2IDI2NS40ODNMNDUuNDA0MyAyNzYuNzMzWk0xMTUgMjM1QzEwOS40NzcgMjM1IDEwNSAyMzkuNDc3IDEwNSAyNDVDMTA1IDI1MC41MjMgMTA5LjQ3NyAyNTUgMTE1IDI1NUgyODVDMjkwLjUyMyAyNTUgMjk1IDI1MC41MjMgMjk1IDI0NUMyOTUgMjM5LjQ3NyAyOTAuNTIzIDIzNSAyODUgMjM1SDExNVpNMTU3LjU3MyAxMTMuNDI0QzEzNS42NDQgMTIxLjU2IDEyMCAxNDIuNjc5IDEyMCAxNjcuNDI0QzEyMCAxOTkuMjAxIDE0NS43OTkgMjI1IDE3Ny41NzYgMjI1QzIwNy4wMTUgMjI1IDIzMS4zMjMgMjAyLjg1OCAyMzQuNzQgMTc0LjMzM0gyMjMuMTIxQzIxOS43ODMgMTk2LjQ4MiAyMDAuNjQ5IDIxMy40ODUgMTc3LjU3NiAyMTMuNDg1QzE1Mi4xNTQgMjEzLjQ4NSAxMzEuNTE1IDE5Mi44NDYgMTMxLjUxNSAxNjcuNDI0QzEzMS41MTUgMTQ4LjI5NCAxNDMuMjAzIDEzMS44NzIgMTU5LjgyMSAxMjQuOTE2TDE1Ny41NzMgMTEzLjQyNFpNMTc3LjU3NiA3Mi40MjM4QzE2OC4wNDMgNzIuNDIzOCAxNjAuMzAzIDgwLjE2NDMgMTYwLjMwMyA4OS42OTczQzE2MC4zMDMgOTAuODM5MiAxNjAuNDE0IDkxLjk1NTIgMTYwLjYyNiA5My4wMzYxSDE2MC42MjRMMTcyLjQ0NiAxNTMuNDY4QzE3NC4wMzIgMTYxLjU3NSAxODEuMTM3IDE2Ny40MjQgMTg5LjM5NyAxNjcuNDI0SDIzOS4yNzlMMjU3LjgyIDIwOS45ODNDMjU5LjM4IDIxMy43MzUgMjYzLjA4MSAyMTYuMzc1IDI2Ny4zOTQgMjE2LjM3NUMyNzMuMTE0IDIxNi4zNzUgMjc3Ljc1OCAyMTEuNzMxIDI3Ny43NTggMjA2LjAxMkMyNzcuNzU4IDIwNC40ODIgMjc3LjQyNSAyMDMuMDI5IDI3Ni44MjkgMjAxLjcyMkwyNTMuMzEyIDE0Ny43NEMyNTEuNjY1IDE0My45NTkgMjQ3LjkzNCAxNDEuNTE1IDI0My44MTEgMTQxLjUxNUgyMDUuMzA4TDIwMS45ODYgMTI0LjUzSDIyOS4xMDVDMjMzLjIzNiAxMjQuNTMgMjM2LjU5MSAxMjEuMTc2IDIzNi41OTEgMTE3LjA0NUMyMzYuNTkxIDExMi45MTQgMjMzLjIzNiAxMDkuNTYxIDIyOS4xMDUgMTA5LjU2MUgxOTkuMDU3TDE5NC42MTUgODYuODUyNUMxOTMuMjU3IDc4LjY3MDggMTg2LjE0IDcyLjQyNCAxNzcuNTc2IDcyLjQyMzhaTTMwOS4xMDkgMTI0LjQ4M0wzMzMuNjk4IDEzMS4wNzJMMjkxLjI2MyAxNTUuNTcyTDI5OS4yNjMgMTY5LjQyOEwzNDEuNjk4IDE0NC45MjhMMzM1LjEwOSAxNjkuNTE3TDM1NC41OTUgMTU4LjI2N0wzNjQuNzk1IDEyMi45MzNMMzI4LjU5NSAxMTMuMjMzTDMwOS4xMDkgMTI0LjQ4M1pNMTc4LjcyNyAzNUMxNjkuODIzIDM1LjAwMDIgMTYyLjYwNSA0Mi4yMTc4IDE2Mi42MDUgNTEuMTIxMUMxNjIuNjA2IDYwLjAyNDMgMTY5LjgyMyA2Ny4yNDIgMTc4LjcyNyA2Ny4yNDIyQzE4Ny42MyA2Ny4yNDIyIDE5NC44NDggNjAuMDI0NCAxOTQuODQ4IDUxLjEyMTFDMTk0Ljg0OCA0Mi4yMTc3IDE4Ny42MyAzNSAxNzguNzI3IDM1WiIgZmlsbD0iYmxhY2siLz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF81MF8yNDkiPgo8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K"], ["无障碍通道", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF81MF8yMDApIj4KPHBhdGggZD0iTTM2MCAwQzM4Mi4wOTEgMCA0MDAgMTcuOTA4NiA0MDAgNDBWMzYwQzQwMCAzODIuMDkxIDM4Mi4wOTEgNDAwIDM2MCA0MDBINDBDMTcuOTA4NiA0MDAgMCAzODIuMDkxIDAgMzYwVjQwQzAgMTcuOTA4NiAxNy45MDg2IDAgNDAgMEgzNjBaTTMwIDM1NUgzNzBWMzM1SDMwVjM1NVpNMTQ3LjkyMSAxNTQuODExQzExNC45NjQgMTY3LjAzOCA5MS40NTIzIDE5OC43NzkgOTEuNDUyMSAyMzUuOTY5QzkxLjQ1MjEgMjgzLjcyNyAxMzAuMjI1IDMyMi41IDE3Ny45ODMgMzIyLjVDMjIyLjIyOCAzMjIuNSAyNTguNzYgMjg5LjIyMiAyNjMuODk3IDI0Ni4zNTNIMjQ2LjQzM0MyNDEuNDE3IDI3OS42MzkgMjEyLjY2MSAzMDUuMTk0IDE3Ny45ODMgMzA1LjE5NEMxMzkuNzc3IDMwNS4xOTQgMTA4Ljc1OCAyNzQuMTc1IDEwOC43NTggMjM1Ljk2OUMxMDguNzU4IDIwNy4yMTggMTI2LjMyMyAxODIuNTM3IDE1MS4yOTkgMTcyLjA4MkwxNDcuOTIxIDE1NC44MTFaTTE3Ny45ODMgOTMuMTkyNEMxNjMuNjU2IDkzLjE5MjQgMTUyLjAyNCAxMDQuODI1IDE1Mi4wMjQgMTE5LjE1MkMxNTIuMDI0IDEyMC44NjggMTUyLjE5MSAxMjIuNTQ2IDE1Mi41MSAxMjQuMTdIMTUyLjUwN0wxNzAuMjc0IDIxNC45OTRDMTcyLjY1NyAyMjcuMTc4IDE4My4zMzUgMjM1Ljk2OSAxOTUuNzUxIDIzNS45NjlIMjcwLjcxN0wyOTguNTgzIDI5OS45MzFDMzAwLjkyNyAzMDUuNTY5IDMwNi40OSAzMDkuNTM4IDMxMi45NzIgMzA5LjUzOEMzMjEuNTY4IDMwOS41MzggMzI4LjU0OCAzMDIuNTU4IDMyOC41NDggMjkzLjk2MkMzMjguNTQ4IDI5MS42NjMgMzI4LjA0OCAyODkuNDggMzI3LjE1MyAyODcuNTE1TDI5MS44MDggMjA2LjM4NUMyODkuMzMzIDIwMC43MDMgMjgzLjcyNSAxOTcuMDMgMjc3LjUyOSAxOTcuMDNIMjE5LjY2M0wyMTQuNjY5IDE3MS41MDNIMjU1LjQyOUMyNjEuNjM4IDE3MS41MDMgMjY2LjY3OCAxNjYuNDYzIDI2Ni42NzggMTYwLjI1NEMyNjYuNjc4IDE1NC4wNDUgMjYxLjYzOCAxNDkuMDA1IDI1NS40MjkgMTQ5LjAwNUgyMTAuMjY4TDIwMy41OTIgMTE0Ljg3OEMyMDEuNTUxIDEwMi41ODEgMTkwLjg1NSA5My4xOTI2IDE3Ny45ODMgOTMuMTkyNFpNMTc3Ljc2NyAzNUMxNjQuMzg2IDM1LjAwMDIgMTUzLjUzOCA0NS44NDc2IDE1My41MzggNTkuMjI4NUMxNTMuNTM4IDcyLjYwOTcgMTY0LjM4NSA4My40NTc4IDE3Ny43NjcgODMuNDU4QzE5MS4xNDggODMuNDU4IDIwMS45OTYgNzIuNjA5OCAyMDEuOTk2IDU5LjIyODVDMjAxLjk5NiA0NS44NDc0IDE5MS4xNDggMzUgMTc3Ljc2NyAzNVoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfNTBfMjAwIj4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg=="], ["坡道", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF81MF8yNDIpIj4KPHBhdGggZD0iTTM2MCAwQzM4Mi4wOTEgMCA0MDAgMTcuOTA4NiA0MDAgNDBWMzYwQzQwMCAzODIuMDkxIDM4Mi4wOTEgNDAwIDM2MCA0MDBINDBDMTcuOTA4NiA0MDAgMCAzODIuMDkxIDAgMzYwVjQwQzAgMTcuOTA4NiAxNy45MDg2IDAgNDAgMEgzNjBaTTI1IDM1NUgzNjVWMjgwTDI1IDM1NVpNMTE3LjczNyAxNDUuNjE5Qzg2LjgwNjMgMTU3LjA5NCA2NC43MzkzIDE4Ni44ODUgNjQuNzM5MyAyMjEuNzg4QzY0LjczOTMgMjY2LjYxIDEwMS4xMjkgMzAzIDE0NS45NTIgMzAzQzE4Ny40NzYgMzAzIDIyMS43NjMgMjcxLjc2OCAyMjYuNTg0IDIzMS41MzNIMjEwLjE5NEMyMDUuNDg2IDI2Mi43NzUgMTc4LjQ5NyAyODYuNzU4IDE0NS45NTIgMjg2Ljc1OEMxMTAuMDk0IDI4Ni43NTggODAuOTgyNSAyNTcuNjQ2IDgwLjk4MjQgMjIxLjc4OEM4MC45ODI0IDE5NC44MDQgOTcuNDY3MiAxNzEuNjQxIDEyMC45MDggMTYxLjgyOEwxMTcuNzM3IDE0NS42MTlaTTE0NS45NTIgODcuNzg4MUMxMzIuNTA1IDg3Ljc4ODEgMTIxLjU4OCA5OC43MDUzIDEyMS41ODggMTEyLjE1MkMxMjEuNTg4IDExMy43NjIgMTIxLjc0NSAxMTUuMzM3IDEyMi4wNDQgMTE2Ljg2MUgxMjIuMDQxTDEzOC43MTYgMjAyLjEwMkMxNDAuOTUzIDIxMy41MzcgMTUwLjk3NCAyMjEuNzg4IDE2Mi42MjcgMjIxLjc4OEgyMzIuOTg1TDI1OS4xMzggMjgxLjgxOUMyNjEuMzM4IDI4Ny4xMSAyNjYuNTU5IDI5MC44MzQgMjcyLjY0MiAyOTAuODM0QzI4MC43MSAyOTAuODM0IDI4Ny4yNjEgMjg0LjI4NCAyODcuMjYxIDI3Ni4yMTZDMjg3LjI2MSAyNzQuMDU5IDI4Ni43OTIgMjcyLjAxIDI4NS45NTEgMjcwLjE2NUwyNTIuNzc5IDE5NC4wMjJDMjUwLjQ1NiAxODguNjkgMjQ1LjE5NCAxODUuMjQyIDIzOS4zNzggMTg1LjI0MkgxODUuMDY5TDE4MC4zODIgMTYxLjI4NUgyMTguNjM2QzIyNC40NjMgMTYxLjI4NSAyMjkuMTk0IDE1Ni41NTQgMjI5LjE5NCAxNTAuNzI3QzIyOS4xOTQgMTQ0LjkgMjI0LjQ2MyAxNDAuMTcgMjE4LjYzNiAxNDAuMTdIMTc2LjI1MkwxNjkuOTg2IDEwOC4xNEMxNjguMDcxIDk2LjU5ODggMTU4LjAzMiA4Ny43ODgyIDE0NS45NTIgODcuNzg4MVpNMTQ3LjU3NiAzNUMxMzUuMDE4IDM1IDEyNC44MzcgNDUuMTgwOSAxMjQuODM3IDU3LjczOTNDMTI0LjgzNyA3MC4yOTc1IDEzNS4wMTggODAuNDc3NSAxNDcuNTc2IDgwLjQ3NzVDMTYwLjEzNCA4MC40Nzc0IDE3MC4zMTUgNzAuMjk3NSAxNzAuMzE1IDU3LjczOTNDMTcwLjMxNSA0NS4xODA5IDE2MC4xMzQgMzUuMDAwMSAxNDcuNTc2IDM1WiIgZmlsbD0iYmxhY2siLz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF81MF8yNDIiPgo8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K"], ["楼梯", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF81MF8xOTIpIj4KPHBhdGggZD0iTTM2MCAwQzM4Mi4wOTEgMCA0MDAgMTcuOTA4NiA0MDAgNDBWMzYwQzQwMCAzODIuMDkxIDM4Mi4wOTEgNDAwIDM2MCA0MDBINDBDMTcuOTA4NiA0MDAgMCAzODIuMDkxIDAgMzYwVjQwQzAgMTcuOTA4NiAxNy45MDg2IDAgNDAgMEgzNjBaTTMwNSAyMDIuNUMzMDMuMDExIDIwMi41IDMwMS4xMDMgMjAzLjI5IDI5OS42OTcgMjA0LjY5N0MyOTguMjkgMjA2LjEwMyAyOTcuNSAyMDguMDExIDI5Ny41IDIxMFYyMzFDMjk3LjUgMjMxIDI2Ni4wMyAyMzEgMjUxLjI1IDIzMUMyNDkuMjYxIDIzMSAyNDcuMzUzIDIzMS43OSAyNDUuOTQ3IDIzMy4xOTdDMjQ0LjU0IDIzNC42MDMgMjQzLjc1IDIzNi41MTEgMjQzLjc1IDIzOC41VjI1OS41QzI0My43NSAyNTkuNSAyMTIuMjggMjU5LjUgMTk3LjUgMjU5LjVDMTk1LjUxMSAyNTkuNSAxOTMuNjAzIDI2MC4yOSAxOTIuMTk3IDI2MS42OTdDMTkwLjc5IDI2My4xMDMgMTkwIDI2NS4wMTEgMTkwIDI2N1YyODhDMTkwIDI4OCAxNTguNTMgMjg4IDE0My43NSAyODhDMTQxLjc2MSAyODggMTM5Ljg1MyAyODguNzkgMTM4LjQ0NyAyOTAuMTk3QzEzNy4wNCAyOTEuNjAzIDEzNi4yNSAyOTMuNTExIDEzNi4yNSAyOTUuNVYzMTYuNUMxMzYuMjUgMzE2LjUgMTA0Ljc4IDMxNi41IDkwIDMxNi41Qzg4LjAxMSAzMTYuNSA4Ni4xMDMzIDMxNy4yOSA4NC42OTczIDMxOC42OTdDODMuMjkwMyAzMjAuMTAzIDgyLjUgMzIyLjAxMSA4Mi41IDMyNFYzNDVIMzBWMzY1SDk1Qzk2Ljk4OSAzNjUgOTguODk2NyAzNjQuMjEgMTAwLjMwMyAzNjIuODAzQzEwMS43MSAzNjEuMzk3IDEwMi41IDM1OS40ODkgMTAyLjUgMzU3LjVWMzM2LjVIMTQ4Ljc1QzE1MC43MzkgMzM2LjUgMTUyLjY0NyAzMzUuNzEgMTU0LjA1MyAzMzQuMzAzQzE1NS40NiAzMzIuODk3IDE1Ni4yNSAzMzAuOTg5IDE1Ni4yNSAzMjlWMzA4SDIwMi41QzIwNC40ODkgMzA4IDIwNi4zOTcgMzA3LjIxIDIwNy44MDMgMzA1LjgwM0MyMDkuMjEgMzA0LjM5NyAyMTAgMzAyLjQ4OSAyMTAgMzAwLjVWMjc5LjVIMjU2LjI1QzI1OC4yMzkgMjc5LjUgMjYwLjE0NyAyNzguNzEgMjYxLjU1MyAyNzcuMzAzQzI2Mi45NiAyNzUuODk3IDI2My43NSAyNzMuOTg5IDI2My43NSAyNzJWMjUxSDMxMEMzMTEuOTg5IDI1MSAzMTMuODk3IDI1MC4yMSAzMTUuMzAzIDI0OC44MDNDMzE2LjcxIDI0Ny4zOTcgMzE3LjUgMjQ1LjQ4OSAzMTcuNSAyNDMuNVYyMjIuNUgzNzBWMjAyLjVIMzA1Wk0xMzAgMTI4QzExOS42NTIgMTI4IDExMS4yNSAxMzYuNDAyIDExMS4yNSAxNDYuNzVWMTUzLjkzM0w4Ni40MzE2IDE4OC4wOTJDODMuOTk4NyAxOTEuNDQgODQuNzQyOCAxOTYuMTM1IDg4LjA5MTggMTk4LjU2OEM5MS40Mzk4IDIwMS4wMDEgOTYuMTM1NCAyMDAuMjU3IDk4LjU2ODQgMTk2LjkwOEwxMTEuMjUgMTc5LjQ1M1YzMDEuMjVIMTExLjI3MUMxMTEuNTk0IDMwNi4xMzMgMTE1LjY2MSAzMTAgMTIwLjYyNSAzMTBDMTI1LjU4OSAzMTAgMTI5LjY1NyAzMDYuMTMzIDEyOS45NzkgMzAxLjI1SDEzMFYyNTIuOTc2TDE1Ni45OSAyNzIuNTg1QzE2MS4xNzYgMjc1LjYyNiAxNjcuMDQzIDI3NC42OTcgMTcwLjA4NSAyNzAuNTFDMTczLjEyNiAyNjYuMzI0IDE3Mi4xOTcgMjYwLjQ1NyAxNjguMDEgMjU3LjQxNUwxMzEuNzAyIDIzMS4wMzZDMTMwLjgxNiAyMzAuMzkyIDEzMC4yMjIgMjI5LjQyMyAxMzAuMDUxIDIyOC4zNDFDMTMwLjAxNyAyMjguMTMgMTMwLjAwMSAyMjcuOTE4IDEzMCAyMjcuNzA3VjIyNy42ODNDMTMwLjAwMyAyMjYuODIxIDEzMC4yNzUgMjI1Ljk3MyAxMzAuNzg5IDIyNS4yNjhMMTQ1LjE2OSAyMDUuNDc1QzE0Ny40OTYgMjAyLjI3MSAxNDguNzUgMTk4LjQxMyAxNDguNzUgMTk0LjQ1NFYxNDYuNzVDMTQ4Ljc1IDEzNi40MDIgMTQwLjM0OCAxMjggMTMwIDEyOFpNMjMxLjI1IDcwQzIyMC45MDIgNzAgMjEyLjUgNzguNDAyIDIxMi41IDg4Ljc1VjE0Ny41SDIxMi41MDFDMjEyLjUwNCAxNTAuMzk4IDIxMy44NDYgMTUzLjI1NSAyMTYuMzY1IDE1NS4wODVDMjE2LjM3OCAxNTUuMDk0IDIxNi4zOTEgMTU1LjEwNCAyMTYuNDA0IDE1NS4xMTNMMjE5LjM3NSAxNTcuMjcyVjI0My4xMjVDMjE5LjM3NSAyNDguMjk5IDIyMy41NzYgMjUyLjUgMjI4Ljc1IDI1Mi41QzIzMy45MjQgMjUyLjUgMjM4LjEyNSAyNDguMjk5IDIzOC4xMjUgMjQzLjEyNVYxNjEuMjcxTDI2MS44NzUgMTc4LjUyN1YyMTMuMTI1QzI2MS44NzUgMjE4LjI5OSAyNjYuMDc2IDIyMi41IDI3MS4yNSAyMjIuNUMyNzYuNDI0IDIyMi41IDI4MC42MjUgMjE4LjI5OSAyODAuNjI1IDIxMy4xMjVWMTc4LjUyN0MyODAuNjI1IDE3Mi41MjYgMjc3Ljc1MiAxNjYuODg2IDI3Mi44OTYgMTYzLjM1OEwyNTAgMTQ2LjcyM1YxMjIuMjRMMjY1LjU5MiAxMzMuNTY4QzI2OC45NCAxMzYuMDAxIDI3My42MzUgMTM1LjI1NyAyNzYuMDY4IDEzMS45MDhDMjc4LjUwMSAxMjguNTYgMjc3Ljc1NyAxMjMuODY1IDI3NC40MDggMTIxLjQzMkwyNTAgMTAzLjY5OVY4OC43NUMyNTAgNzguNDAyIDI0MS41OTggNzAgMjMxLjI1IDcwWk0xMjguMTI1IDg4QzExOC40NiA4OCAxMTAuNjI1IDk1LjgzNSAxMTAuNjI1IDEwNS41QzExMC42MjUgMTE1LjE2NSAxMTguNDYgMTIzIDEyOC4xMjUgMTIzQzEzNy43OSAxMjMgMTQ1LjYyNSAxMTUuMTY1IDE0NS42MjUgMTA1LjVDMTQ1LjYyNSA5NS44MzUgMTM3Ljc5IDg4IDEyOC4xMjUgODhaTTIyOS41IDMwQzIxOS44MzUgMzAgMjEyIDM3LjgzNSAyMTIgNDcuNUMyMTIgNTcuMTY1IDIxOS44MzUgNjUgMjI5LjUgNjVDMjM5LjE2NSA2NSAyNDcgNTcuMTY1IDI0NyA0Ny41QzI0NyAzNy44MzUgMjM5LjE2NSAzMCAyMjkuNSAzMFoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfNTBfMTkyIj4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg=="], ["母婴室", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF81MF8xODMpIj4KPHBhdGggZD0iTTM2MCAwQzM4Mi4wOTEgMCA0MDAgMTcuOTA4NiA0MDAgNDBWMzYwQzQwMCAzODIuMDkxIDM4Mi4wOTEgNDAwIDM2MCA0MDBINDBDMTcuOTA4NiA0MDAgMCAzODIuMDkxIDAgMzYwVjQwQzAgMTcuOTA4NiAxNy45MDg2IDAgNDAgMEgzNjBaTTE5Ny42NTIgMjk3LjM0OEMxODkuODQ2IDMwNS4xNTQgMTg5Ljg0NiAzMTcuODI3IDE5Ny42NTIgMzI1LjYzM0wyMzIuMjYgMzYwLjI0QzIzOC42MDEgMzY2LjU4MiAyNDguODk5IDM2Ni41ODIgMjU1LjI0IDM2MC4yNEMyNjEuNTgyIDM1My44OTkgMjYxLjU4MiAzNDMuNjAxIDI1NS4yNCAzMzcuMjZMMjM0Ljc3NSAzMTYuNzk0TDI1OC4yODQgMjkzLjI4NEwyMzAgMjY1TDE5Ny42NTIgMjk3LjM0OFpNMjg2LjcxNiAyOTMuMjg0TDMxMC4yMjYgMzE2Ljc5NEwyODkuNzYgMzM3LjI2QzI4My40MTggMzQzLjYwMSAyODMuNDE4IDM1My44OTkgMjg5Ljc2IDM2MC4yNEMyOTYuMTAxIDM2Ni41ODIgMzA2LjM5OSAzNjYuNTgyIDMxMi43NCAzNjAuMjRMMzQ3LjM0OCAzMjUuNjMzQzM1NS4xNTQgMzE3LjgyNyAzNTUuMTU0IDMwNS4xNTQgMzQ3LjM0OCAyOTcuMzQ4TDMxNSAyNjVMMjg2LjcxNiAyOTMuMjg0Wk0zMDYuOTI2IDE4NS4yNkMyODcuMTI4IDE2OC4yNDcgMjU3Ljg3MiAxNjguMjQ3IDIzOC4wNzQgMTg1LjI2TDE4MS4wOTQgMjM0LjIyOEMxNzMuNzY5IDI0MC41MjMgMTcyLjkzNCAyNTEuNTgxIDE3OS4yMjkgMjU4LjkwNkMxODUuNTI0IDI2Ni4yMzEgMTk2LjU4MSAyNjcuMDY3IDIwMy45MDYgMjYwLjc3MkwyMzAgMjM4LjM0OFYyNTIuNUgzMTVWMjM4LjM0OEwzNDEuMDk0IDI2MC43NzJDMzQ4LjQxOSAyNjcuMDY3IDM1OS40NzcgMjY2LjIzMSAzNjUuNzcyIDI1OC45MDZDMzcyLjA2NyAyNTEuNTgxIDM3MS4yMzEgMjQwLjUyMyAzNjMuOTA2IDIzNC4yMjhMMzA2LjkyNiAxODUuMjZaTTYwIDEwNUM0OC45NTQzIDEwNSA0MCAxMTMuOTU0IDQwIDEyNVYyMzNDNDAgMjQ0LjA0NiA0OC45NTQzIDI1MyA2MCAyNTNIMTIwQzEzMS4wNDYgMjUzIDE0MCAyNDQuMDQ2IDE0MCAyMzNWMTI1QzE0MCAxMTMuOTU0IDEzMS4wNDYgMTA1IDEyMCAxMDVINjBaTTEyMCAxMTcuNUMxMjQuMTQyIDExNy41IDEyNy41IDEyMC44NTggMTI3LjUgMTI1VjIzM0MxMjcuNSAyMzcuMTQyIDEyNC4xNDIgMjQwLjUgMTIwIDI0MC41SDYwQzU1Ljg1NzkgMjQwLjUgNTIuNSAyMzcuMTQyIDUyLjUgMjMzVjIxNy4yNUg4NVYyMDcuMjVINTIuNVYxODRIODVWMTc0SDUyLjVWMTUwLjc1SDg1VjE0MC43NUg1Mi41VjEyNUM1Mi41IDEyMC44NTggNTUuODU3OSAxMTcuNSA2MCAxMTcuNUgxMjBaTTI3Mi41IDkyLjVDMjUxLjc4OSA5Mi41IDIzNSAxMDkuMjg5IDIzNSAxMzBDMjM1IDE1MC43MTEgMjUxLjc4OSAxNjcuNSAyNzIuNSAxNjcuNUMyOTMuMjExIDE2Ny41IDMxMCAxNTAuNzExIDMxMCAxMzBDMzEwIDEwOS4yODkgMjkzLjIxMSA5Mi41IDI3Mi41IDkyLjVaTTkwIDMwQzgxLjAzMSAzMCA3My43NSAzNy4yODEgNzMuNzUgNDYuMjVDNzMuNzUgNTUuMjE5IDc3LjUgNTYuOTgxIDc3LjUgNjIuNUM3Ny41IDY4LjAxOSA3My4wMTkgNzIuNSA2Ny41IDcyLjVINTVDNDguMTAxIDcyLjUgNDIuNSA3OC4xMDEgNDIuNSA4NUM0Mi41IDkxLjg5OSA0OC4xMDEgOTcuNSA1NSA5Ny41SDEyNUMxMzEuODk5IDk3LjUgMTM3LjUgOTEuODk5IDEzNy41IDg1QzEzNy41IDc4LjEwMSAxMzEuODk5IDcyLjUgMTI1IDcyLjVIMTEyLjVDMTA2Ljk4MSA3Mi41IDEwMi41IDY4LjAxOSAxMDIuNSA2Mi41QzEwMi41IDU2Ljk4MSAxMDYuMjUgNTUuMjE5IDEwNi4yNSA0Ni4yNUMxMDYuMjUgMzcuMjgxIDk4Ljk2OSAzMCA5MCAzMFoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfNTBfMTgzIj4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg=="], ["售票", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF81MF8xNjApIj4KPHBhdGggZD0iTTM2MCAwQzM4Mi4wOTEgMCA0MDAgMTcuOTA4NiA0MDAgNDBWMzYwQzQwMCAzODIuMDkxIDM4Mi4wOTEgNDAwIDM2MCA0MDBINDBDMTcuOTA4NiA0MDAgMCAzODIuMDkxIDAgMzYwVjQwQzAgMTcuOTA4NiAxNy45MDg2IDAgNDAgMEgzNjBaTTI4OC4wNDkgNDAuODA2NkMyODUuNzMzIDM5LjMwMyAyODIuNjM3IDM5Ljk2MDggMjgxLjEzMyA0Mi4yNzY0TDI0NC4xODMgOTkuMTczOEwyMTAuMDY4IDkyLjU0M0MyMDcuMzU4IDkyLjAxNjIgMjA0LjczMyA5My43ODY5IDIwNC4yMDYgOTYuNDk3MUwxOTEuMTA1IDE2My44OTJMMTA0LjY0NCAxNTEuNzRDMTAxLjM1MiAxNTEuMjc3IDk4LjA0NTIgMTUyLjQ4MSA5NS44MjEzIDE1NC45NTFMMzUgMjIyLjQ5OVYzNjQuOTk5QzczLjQ3OTkgMzU4LjIxNCAxMDQuNzQxIDMzNC40NTggMTIyLjQzOCAzMDIuNzg4QzEyNy4wNTMgMjk0LjUzOSAxMzMuOTExIDI4Ny43NjcgMTQyLjIxNyAyODMuMjU3TDE3Ni45NzMgMjY0LjM4NUwxODQuMTcxIDI2NS43ODRMMTgxLjU3MiAyNzkuMTZDMTc5LjcyOSAyODguNjQxIDE4NS45MyAyOTcuODM2IDE5NS40MTEgMjk5LjY3OEMyMDIuOTg0IDMwMS4xNTEgMjEwLjM3NSAyOTcuNDg5IDIxMy45ODEgMjkxLjEyNEMyMTYuMTMzIDI5NC4xODYgMjE5LjQyNyAyOTYuNDU0IDIyMy4zODggMjk3LjIyNEMyMzEuNTE0IDI5OC44MDQgMjM5LjM5NSAyOTMuNDg4IDI0MC45NzQgMjg1LjM2MUwyNDIuNTcyIDI3Ny4xMzdMMjY5LjkzMSAyODIuNDU1QzI3Mi42NDEgMjgyLjk4MiAyNzUuMjY2IDI4MS4yMTIgMjc1Ljc5MyAyNzguNTAxTDI4NS41NjIgMjI4LjI0MkwzNjkuMTkzIDk5LjQ2MzlDMzcwLjY5NyA5Ny4xNDggMzcwLjAzOCA5NC4wNTA4IDM2Ny43MjMgOTIuNTQ2OUwyODguMDQ5IDQwLjgwNjZaTTIzOC4zMDkgMTA4LjIyTDI0OC44OTYgMTEwLjI3N0wyOTYuNTA3IDExOS41MzJMMjc2LjExNyAyMjQuNDI4TDI3My4xNDYgMjM5LjcxTDI2Ni45MzEgMjcxLjY4NUwxOTAuNzg4IDI1Ni44ODRMMjIyLjU4MyAyMzkuNjIxQzIzNC4xMDIgMjMzLjM2NiAyMzguMzc2IDIxOC45MzYgMjMyLjEyMiAyMDcuNDE2QzIyNS44NjcgMTk1Ljg5OCAyMTEuNDM3IDE5MS42MjMgMTk5LjkxNyAxOTcuODc3TDE5NC4wNjkgMjAxLjA1MkwxOTYuMjQ3IDE4OS44NTNMMjAwLjkyNSAxNjUuNzg1TDIxMy4wNjggMTAzLjMxM0wyMzguMzA5IDEwOC4yMlpNMTMwLjA5MyAyMTguNzIxQzEzOS4xNzQgMjEzLjc5IDE1OS45NDEgMjE5LjUzNSAxNjAgMjE5LjU1MkwxMjAuNzczIDI0MC44NUMxMTYuODIzIDIzMy41NzUgMTIwLjk5OSAyMjMuNjU5IDEzMC4wOTMgMjE4LjcyMVpNMzU4LjA4MyA5OC4yMUwyOTAuNjU0IDIwMi4wNEwzMDcuMjc2IDExNi41MzJDMzA3LjgwMyAxMTMuODIyIDMwNi4wMzMgMTExLjE5NyAzMDMuMzIyIDExMC42N0wyNTQuNzcgMTAxLjIzMUwyODYuNzk2IDUxLjkxNkwzNTguMDgzIDk4LjIxWk0yNzUuOTg5IDEzMy4zNzJDMjcyLjYwMSAxMzIuNzE0IDI2OS4zMiAxMzQuOTI2IDI2OC42NjEgMTM4LjMxNEMyNjguMDAzIDE0MS43MDMgMjcwLjIxNSAxNDQuOTgzIDI3My42MDQgMTQ1LjY0MkMyNzYuOTkyIDE0Ni4zIDI4MC4yNzMgMTQ0LjA4OCAyODAuOTMyIDE0MC42OTlDMjgxLjU5IDEzNy4zMTEgMjc5LjM3NyAxMzQuMDMxIDI3NS45ODkgMTMzLjM3MlpNMjUxLjQ0OCAxMjguNjAyQzI0OC4wNiAxMjcuOTQzIDI0NC43NzkgMTMwLjE1NiAyNDQuMTIgMTMzLjU0NEMyNDMuNDYyIDEzNi45MzIgMjQ1LjY3NCAxNDAuMjEzIDI0OS4wNjIgMTQwLjg3MkMyNTIuNDUxIDE0MS41MzEgMjU1LjczMiAxMzkuMzE3IDI1Ni4zOTEgMTM1LjkyOUMyNTcuMDQ5IDEzMi41NDEgMjU0LjgzNiAxMjkuMjYgMjUxLjQ0OCAxMjguNjAyWk0yMjYuOTA3IDEyMy44MzFDMjIzLjUxOSAxMjMuMTczIDIyMC4yMzkgMTI1LjM4NiAyMTkuNTggMTI4Ljc3M0MyMTguOTIxIDEzMi4xNjIgMjIxLjEzNCAxMzUuNDQzIDIyNC41MjIgMTM2LjEwMkMyMjcuOTExIDEzNi43NiAyMzEuMTkxIDEzNC41NDcgMjMxLjg1IDEzMS4xNTlDMjMyLjUwOCAxMjcuNzcxIDIzMC4yOTUgMTI0LjQ5IDIyNi45MDcgMTIzLjgzMVpNMzMzLjg3NSAxMDMuMzU1QzMzMC45OCAxMDEuNDc2IDMyNy4xMDkgMTAyLjI5OSAzMjUuMjI5IDEwNS4xOTNDMzIzLjM1IDEwOC4wODggMzI0LjE3MyAxMTEuOTU5IDMyNy4wNjcgMTEzLjgzOUMzMjkuOTYyIDExNS43MTkgMzMzLjgzMyAxMTQuODk3IDMzNS43MTMgMTEyLjAwMkMzMzcuNTkzIDEwOS4xMDcgMzM2Ljc3IDEwNS4yMzUgMzMzLjg3NSAxMDMuMzU1Wk0zMTIuOTA4IDg5Ljc0MDJDMzEwLjAxMyA4Ny44NjA2IDMwNi4xNDMgODguNjgzNiAzMDQuMjYzIDkxLjU3ODFDMzAyLjM4MyA5NC40NzI5IDMwMy4yMDYgOTguMzQzNyAzMDYuMTAxIDEwMC4yMjRDMzA4Ljk5NSAxMDIuMTAzIDMxMi44NjYgMTAxLjI4IDMxNC43NDYgOTguMzg1N0MzMTYuNjI2IDk1LjQ5MDkgMzE1LjgwMyA5MS42MjAxIDMxMi45MDggODkuNzQwMlpNMjkxLjk0MSA3Ni4xMjRDMjg5LjA0NyA3NC4yNDQ1IDI4NS4xNzYgNzUuMDY3NCAyODMuMjk2IDc3Ljk2MTlDMjgxLjQxNiA4MC44NTY3IDI4Mi4yMzkgODQuNzI3NCAyODUuMTM0IDg2LjYwNzRDMjg4LjAyOSA4OC40ODczIDI5MS44OTkgODcuNjY0NCAyOTMuNzc5IDg0Ljc2OTVDMjk1LjY1OSA4MS44NzQ3IDI5NC44MzYgNzguMDAzOSAyOTEuOTQxIDc2LjEyNFoiIGZpbGw9ImJsYWNrIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfNTBfMTYwIj4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg=="], ["候车室", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF81MF8xNDYpIj4KPHBhdGggZD0iTTM2MCAwQzM4Mi4wOTEgMCA0MDAgMTcuOTA4NiA0MDAgNDBWMzYwQzQwMCAzODIuMDkxIDM4Mi4wOTEgNDAwIDM2MCA0MDBINDBDMTcuOTA4NiA0MDAgMCAzODIuMDkxIDAgMzYwVjQwQzAgMTcuOTA4NiAxNy45MDg2IDAgNDAgMEgzNjBaTTIwMi41IDE0MEMxODcuMzIyIDE0MCAxNzUgMTUyLjMyMiAxNzUgMTY3LjVWMTcxLjQ4TDE2Mi45OTggMjAxLjExQzE2Mi40NDQgMjAyLjQ3OCAxNjEuMzEzIDIwMy41MzIgMTU5LjkwOSAyMDMuOTg4TDExMi43ODIgMjE5LjMwMUMxMDYuODc2IDIyMS4yMTkgMTAzLjY0IDIyNy41NzEgMTA1LjU1OSAyMzMuNDc2QzEwNy40NzcgMjM5LjM4MiAxMTMuODI5IDI0Mi42MTggMTE5LjczNCAyNDAuNjk5TDE3NSAyMjIuNzQzVjI0Mi41SDEyMi44MDNDMTE4LjE2MiAyNDIuNSAxMTMuNzExIDI0NC4zNDQgMTEwLjQyOSAyNDcuNjI2TDU5LjAyNzMgMjk5LjAyN0M1My42NjEzIDMwNC4zOTMgNTMuNjYxMyAzMTMuMTA3IDU5LjAyNzMgMzE4LjQ3M0M2NC4zOTMzIDMyMy44MzkgNzMuMTA2NyAzMjMuODM5IDc4LjQ3MjcgMzE4LjQ3M0wxMTAgMjg2Ljk0NVYzNDEuMjVDMTEwIDM0OC44MzkgMTE2LjE2MSAzNTUgMTIzLjc1IDM1NUMxMzEuMzM5IDM1NSAxMzcuNSAzNDguODM5IDEzNy41IDM0MS4yNVYyNzcuNUgyMDIuNUMyMTcuNjc4IDI3Ny41IDIzMCAyNjUuMTc4IDIzMCAyNTBWMTY3LjVDMjMwIDE1Mi4zMjIgMjE3LjY3OCAxNDAgMjAyLjUgMTQwWk0yNzIuNSAxNDBDMjU3LjMyMiAxNDAgMjQ1IDE1Mi4zMjIgMjQ1IDE2Ny41VjI1MEMyNDUgMjY1LjE3OCAyNTcuMzIyIDI3Ny41IDI3Mi41IDI3Ny41SDMzNy41VjM0MS4yNUMzMzcuNSAzNDguODM5IDM0My42NjEgMzU1IDM1MS4yNSAzNTVDMzU4LjgzOSAzNTUgMzY1IDM0OC44MzkgMzY1IDM0MS4yNVYyNjBDMzY1IDI1MC4zNDEgMzU3LjE1OSAyNDIuNSAzNDcuNSAyNDIuNUgzMDBWMTY3LjVDMzAwIDE1Mi4zMjIgMjg3LjY3OCAxNDAgMjcyLjUgMTQwWk05MCAzNUM1OS42MjQzIDM1IDM1IDU5LjYyNDMgMzUgOTBDMzUgMTIwLjM3NiA1OS42MjQzIDE0NSA5MCAxNDVDMTIwLjM3NiAxNDUgMTQ1IDEyMC4zNzYgMTQ1IDkwQzE0NSA1OS42MjQzIDEyMC4zNzYgMzUgOTAgMzVaTTkwIDQ1QzExNC44NTMgNDUgMTM1IDY1LjE0NzIgMTM1IDkwQzEzNSAxMTQuODUzIDExNC44NTMgMTM1IDkwIDEzNUM2NS4xNDcyIDEzNSA0NSAxMTQuODUzIDQ1IDkwQzQ1IDY1LjE0NzIgNjUuMTQ3MiA0NSA5MCA0NVpNMjAyLjUgODBDMTg4LjAwMyA4MCAxNzYuMjUgOTEuNzUyNSAxNzYuMjUgMTA2LjI1QzE3Ni4yNSAxMjAuNzQ3IDE4OC4wMDMgMTMyLjUgMjAyLjUgMTMyLjVDMjE2Ljk5NyAxMzIuNSAyMjguNzUgMTIwLjc0NyAyMjguNzUgMTA2LjI1QzIyOC43NSA5MS43NTI1IDIxNi45OTcgODAgMjAyLjUgODBaTTI3My43NSA4MEMyNTkuMjUzIDgwIDI0Ny41IDkxLjc1MjUgMjQ3LjUgMTA2LjI1QzI0Ny41IDEyMC43NDcgMjU5LjI1MyAxMzIuNSAyNzMuNzUgMTMyLjVDMjg4LjI0NyAxMzIuNSAzMDAgMTIwLjc0NyAzMDAgMTA2LjI1QzMwMCA5MS43NTI1IDI4OC4yNDcgODAgMjczLjc1IDgwWk04Ny41IDg3LjIxNjhMNjcuNSA3NS42Njk5TDYyLjUgODQuMzMwMUw5MCAxMDAuMjA3QzkxLjU0NyAxMDEuMSA5My40NTMgMTAxLjEgOTUgMTAwLjIwN0M5Ni41NDcgOTkuMzEzOSA5Ny41IDk3LjY2MzMgOTcuNSA5NS44NzdWNTEuMjVIODcuNVY4Ny4yMTY4WiIgZmlsbD0iYmxhY2siLz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF81MF8xNDYiPgo8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K"], ["列车", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAxIiBoZWlnaHQ9IjQwMSIgdmlld0JveD0iMCAwIDQwMSA0MDEiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0zNjAuNSAwLjVDMzgyLjU5MSAwLjUgNDAwLjUgMTguNDA4NiA0MDAuNSA0MC41VjM2MC41QzQwMC41IDM4Mi41OTEgMzgyLjU5MSA0MDAuNSAzNjAuNSA0MDAuNUg0MC41QzE4LjQwODYgNDAwLjUgMC41IDM4Mi41OTEgMC41IDM2MC41VjQwLjVDMC41IDE4LjQwODYgMTguNDA4NiAwLjUgNDAuNSAwLjVIMzYwLjVaTTEwNy41NzggMzIwLjYxNUMxMDYuODY4IDMyMC42MTUgMTA2LjE5MyAzMjAuOTIyIDEwNS43MjYgMzIxLjQ1Nkw3NS41NzIzIDM1NS45MThDNzQuMTc5OSAzNTcuNTEgNzUuMzEgMzYwIDc3LjQyNDggMzYwSDExMi4zMjVDMTEzLjI1NyAzNjAgMTE0LjEwOSAzNTkuNDczIDExNC41MjYgMzU4LjY0TDEzMS43NTcgMzI0LjE3OEMxMzIuNTc1IDMyMi41NDEgMTMxLjM4NSAzMjAuNjE1IDEyOS41NTYgMzIwLjYxNUgxMDcuNTc4Wk0yNjUuNTIxIDMyMC42MTVDMjYzLjY5MiAzMjAuNjE1IDI2Mi41MDEgMzIyLjU0MSAyNjMuMzE5IDMyNC4xNzhMMjgwLjU1MSAzNTguNjRDMjgwLjk2OCAzNTkuNDczIDI4MS44MiAzNjAgMjgyLjc1MiAzNjBIMzE3LjY1MkMzMTkuNzY3IDM2MCAzMjAuODk3IDM1Ny41MSAzMTkuNTA1IDM1NS45MThMMjg5LjM1MSAzMjEuNDU2QzI4OC44ODMgMzIwLjkyMiAyODguMjA4IDMyMC42MTUgMjg3LjQ5OCAzMjAuNjE1SDI2NS41MjFaTTIwMCA0MEMxNTEuODA5IDQwIDExOC40NiA1MC40MjkxIDk5LjExMTMgNjAuMzQ5NkM4Ni44Njk2IDY2LjYyNjMgNzkuNDAwMyA3OC43NTQ2IDc2LjMzOTggOTIuMTY3QzY3LjM2OTggMTMxLjQ3OCA2Mi4xNTQzIDE4OS4wMTMgNjIuMTU0MyAyMjcuMDc3QzYyLjE1NDMgMjY1LjIzMiA3Mi42MzU0IDI5Mi4wOTEgODAuMzUzNSAzMDUuMDA0QzgyLjYyNjIgMzA4LjgwNiA4Ni44NzY5IDMxMC43NyA5MS4zMDY2IDMxMC43N0gzMDguNjkzQzMxMy4xMjMgMzEwLjc3IDMxNy4zNzQgMzA4LjgwNiAzMTkuNjQ2IDMwNS4wMDRDMzI3LjM2NSAyOTIuMDkxIDMzNy44NDYgMjY1LjIzMiAzMzcuODQ2IDIyNy4wNzdDMzM3Ljg0NiAxODkuMDE0IDMzMi42MyAxMzEuNDc4IDMyMy42NiA5Mi4xNjdDMzIwLjYgNzguNzU0NiAzMTMuMTMgNjYuNjI2MyAzMDAuODg5IDYwLjM0OTZDMjgxLjU0IDUwLjQyOTEgMjQ4LjE5MSA0MCAyMDAgNDBaTTEzNy4yMyAyNDEuODQ2QzE0Ni4wNjcgMjQxLjg0NiAxNTMuMjMgMjQ5LjAwOSAxNTMuMjMgMjU3Ljg0NkMxNTMuMjMgMjY2LjY4MiAxNDYuMDY3IDI3My44NDYgMTM3LjIzIDI3My44NDZDMTI4LjM5NCAyNzMuODQ2IDEyMS4yMyAyNjYuNjgyIDEyMS4yMyAyNTcuODQ2QzEyMS4yMzEgMjQ5LjAwOSAxMjguMzk0IDI0MS44NDYgMTM3LjIzIDI0MS44NDZaTTI2Ny40MzkgMjQxLjg0NkMyNzYuMjc2IDI0MS44NDYgMjgzLjQzOSAyNDkuMDA5IDI4My40MzkgMjU3Ljg0NkMyODMuNDM5IDI2Ni42ODIgMjc2LjI3NiAyNzMuODQ2IDI2Ny40MzkgMjczLjg0NkMyNTguNjAzIDI3My44NDUgMjUxLjQzOSAyNjYuNjgyIDI1MS40MzkgMjU3Ljg0NkMyNTEuNDQgMjQ5LjAwOSAyNTguNjAzIDI0MS44NDYgMjY3LjQzOSAyNDEuODQ2Wk0yNjguNzg2IDY5LjUzODFDMjg3LjIxIDY5LjUzODEgMzAyLjg1OCA4My4xMjMyIDMwNS4yMzkgMTAxLjM5M0MzMTEuNTMgMTQzLjc2NyAzMTQuMjgxIDE3My41NDMgMzE1LjY5MiAyMTcuMjNIODQuMzA3NkM4NS43MTk0IDE3My41NDMgODguNDY5NyAxNDMuNzY3IDk0Ljc2MDcgMTAxLjM5M0M5Ny4yOTcyIDg0LjMwNzggMTEyLjc5IDY5LjUzODEgMTMxLjIxNCA2OS41MzgxSDI2OC43ODZaTTEzMi4yNjEgOTQuMTU0M0MxMjguNjA1IDk0LjE1NDQgMTI1LjUgOTYuODI4NSAxMjQuOTU4IDEwMC40NDNMMTEyLjQwNCAxODQuMTM2QzExMS43MzUgMTg4LjYgMTE1LjE5MiAxOTIuNjE1IDExOS43MDcgMTkyLjYxNUgxNjcuNzQ4QzE3MS44MjYgMTkyLjYxNSAxNzUuMTMyIDE4OS4zMDkgMTc1LjEzMiAxODUuMjNWMTAxLjUzOEMxNzUuMTMyIDk3LjQ2IDE3MS44MjYgOTQuMTU0NiAxNjcuNzQ4IDk0LjE1NDNIMTMyLjI2MVpNMjM2LjY3MSA5NC4xNTQzQzIzMi41OTMgOTQuMTU0MyAyMjkuMjg2IDk3LjQ1OTggMjI5LjI4NiAxMDEuNTM4VjE4NS4yM0MyMjkuMjg2IDE4OS4zMDkgMjMyLjU5MiAxOTIuNjE1IDIzNi42NzEgMTkyLjYxNUgyODQuNzExQzI4OS4yMjYgMTkyLjYxNSAyOTIuNjgzIDE4OC42IDI5Mi4wMTQgMTg0LjEzNkwyNzkuNDYgMTAwLjQ0M0MyNzguOTE4IDk2LjgyODQgMjc1LjgxMyA5NC4xNTQzIDI3Mi4xNTcgOTQuMTU0M0gyMzYuNjcxWiIgZmlsbD0iYmxhY2siLz4KPC9zdmc+Cg=="], ["地铁", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAxIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMSA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0zNjAuNDU1IDBDMzgyLjU0NiAwLjAwMDI2Mzg4NiA0MDAuNDU1IDE3LjkwODggNDAwLjQ1NSA0MFYzNjBDNDAwLjQ1NSAzODIuMDkxIDM4Mi41NDYgNDAwIDM2MC40NTUgNDAwSDQwLjQ1NTFDMTguMzYzNyA0MDAgMC40NTQxMDIgMzgyLjA5MSAwLjQ1NDEwMiAzNjBWNDBDMC40NTQxMDIgMTcuOTA4NiAxOC4zNjM3IDAgNDAuNDU1MSAwSDM2MC40NTVaTTIwMS4yNTUgMzIuNjE5MUM4Ny4yNzE4IDMyLjYxOTIgNjIuNjM0IDEwNC43NyA1OC4wOTg2IDExNi41MDVDNTQuMTU4NSAxMjYuNyA1MC4yNTg4IDE0NS4wMTYgNTAuMjU4OCAxNTkuNjI1VjM2Ny4zODFMODUuNTM4MSAzMjYuNjE0VjE1OS42MjVDODUuNTM4MSAxNDcuNDg3IDg4Ljc0OCAxMzUuMDA0IDk0LjU1MzcgMTI0LjM0NUM5OS43NjA0IDExNC43ODUgMTIxLjUwNCA3Mi42MDE2IDIwMC45ODUgNzIuNjAxNkMyODAuNDY3IDcyLjYwMTYgMzAxLjM1NSAxMTUuMDUyIDMwNS40NDYgMTI0LjM0NUMzMTAuMzM3IDEzNS40NTQgMzE0LjQ2MiAxNDcuNDg3IDMxNC40NjIgMTU5LjYyNVYzMjMuNzM5TDM0OS43NDEgMzY3LjM4MVYxNTkuNjI1QzM0OS43NDEgMTQ1LjAxNiAzNDYuNjc4IDEyNC42NzIgMzQxLjkwMSAxMTYuNTA1QzMzNS4yNDYgMTA1LjEyMyAzMTUuMjM4IDMyLjYxOTEgMjAxLjI1NSAzMi42MTkxWk0xNDQuNjMzIDEwNy4wOThDMTM0LjEwNiAxMDcuMDk4IDEyNi4zMDUgMTEyLjQyOCAxMjYuMzA1IDEyMi40NjdWMjY0LjY3OUMxMjYuMzA1IDI3NC43MTggMTM1LjM3NyAyODQuMjc4IDE0NS45MDQgMjg0LjI3OFYzMDQuNjYyTDEwNy40ODkgMzU3LjE4OUgxMzEuMDA5TDE2Ny4wNzIgMzA0LjY2MkgyMzIuOTI4TDI2OC45OTEgMzU3LjE4OUgyOTIuNTExTDI1NC4wOTUgMzA0LjY2MlYyODQuMjc4QzI2NC42MjIgMjg0LjI3OCAyNzMuNjk0IDI3NC43MTggMjczLjY5NCAyNjQuNjc5VjEyMi40NjdDMjczLjY5NCAxMTIuNDI4IDI2Ni42NTcgMTA3LjA5OCAyNTYuMTMgMTA3LjA5OEgxNDQuNjMzWk0xNjAuMDE3IDIzNi40NTVDMTY4LjMwOSAyMzYuNDU1IDE3NS4wMzEgMjQzLjgzNiAxNzUuMDMxIDI1MS43NDNDMTc1LjAzMSAyNTkuNjUxIDE2OC4zMDggMjY3LjAzMSAxNjAuMDE3IDI2Ny4wMzFDMTUxLjcyNCAyNjcuMDMxIDE0NS4wMDIgMjU5LjY1MSAxNDUuMDAyIDI1MS43NDNDMTQ1LjAwMiAyNDMuODM1IDE1MS43MjQgMjM2LjQ1NSAxNjAuMDE3IDIzNi40NTVaTTIzOC4zMjcgMjM2LjQ1NUMyNDYuNjE5IDIzNi40NTUgMjUzLjM0MiAyNDMuODM1IDI1My4zNDIgMjUxLjc0M0MyNTMuMzQyIDI1OS42NTEgMjQ2LjYxOSAyNjcuMDMxIDIzOC4zMjcgMjY3LjAzMUMyMzAuMDM1IDI2Ny4wMzEgMjIzLjMxMyAyNTkuNjUxIDIyMy4zMTMgMjUxLjc0M0MyMjMuMzE0IDI0My44MzYgMjMwLjAzNSAyMzYuNDU1IDIzOC4zMjcgMjM2LjQ1NVpNMjU0LjA5NSAyMDEuOTZIMTQ1LjkwNFYxNDQuNzI5SDI1NC4wOTVWMjAxLjk2Wk0yMjAuMzg0IDExOC4wNzNDMjI1LjA0NCAxMTguMDczIDIyNy40MzkgMTIxLjk4MyAyMjcuNDM5IDEyNi40MjdDMjI3LjQzOSAxMzAuODcxIDIyNS4wNDQgMTM1LjMyMSAyMjAuMzg0IDEzNS4zMjFIMTc5LjYxNkMxNzQuOTU2IDEzNS4zMjEgMTcxLjc3NyAxMzAuODcxIDE3MS43NzYgMTI2LjQyN0MxNzEuNzc2IDEyMS45ODMgMTc0Ljk1NiAxMTguMDczIDE3OS42MTYgMTE4LjA3M0gyMjAuMzg0WiIgZmlsbD0iYmxhY2siLz4KPC9zdmc+Cg=="], ["单轨", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAxIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMSA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0zNjAuMDkyIDBDMzgyLjE4MyAwLjAwMDEzMTk0NCA0MDAuMDkyIDE3LjkwODcgNDAwLjA5MiA0MFYzNjBDNDAwLjA5MiAzODIuMDkxIDM4Mi4xODMgNDAwIDM2MC4wOTIgNDAwSDQwLjA5MThDMTguMDAwNCA0MDAgMC4wOTE3OTY5IDM4Mi4wOTEgMC4wOTE3OTY5IDM2MFY0MEMwLjA5MTc5NjkgMTcuOTA4NiAxOC4wMDA0IDAgNDAuMDkxOCAwSDM2MC4wOTJaTTE3MS40MjkgMjU3LjE0M1YzNzEuNDI5SDIyOC41NzFWMjU3LjE0M0gxNzEuNDI5Wk0xODAuOTUyIDI4LjU3MTNDMTU1LjU1NSAyOC41NzEzIDEwOS41MjQgMzUuNzE0OCA4NS43MTQ4IDY2LjY2N1YyMzguMDk2TDEyMy44MSAzMTQuMjg2SDE2MS45MDVWMjQ3LjYxOUgyMzguMDk2VjMxNC4yODZIMjc2LjE5TDMxNC4yODYgMjM4LjA5NlY2Ni42NjdDMjkwLjQ3NyAzNS43MTQ3IDI0NC40NDUgMjguNTcxMyAyMTkuMDQ4IDI4LjU3MTNIMTgwLjk1MlpNMTM4LjA5NiAxNzEuNDI5TDEzOC4zNDEgMTcxLjQzNUMxNDAuODU3IDE3MS41NjIgMTQyLjg1NyAxNzMuNjQzIDE0Mi44NTcgMTc2LjE5VjE4NS43MTVDMTQyLjg1NyAxODguMzQ0IDE0MC43MjUgMTkwLjQ3NiAxMzguMDk2IDE5MC40NzdIMTA5LjUyM0MxMDYuODk0IDE5MC40NzYgMTA0Ljc2MiAxODguMzQ0IDEwNC43NjIgMTg1LjcxNVYxNzYuMTlDMTA0Ljc2MiAxNzMuNTYxIDEwNi44OTQgMTcxLjQyOSAxMDkuNTIzIDE3MS40MjlIMTM4LjA5NlpNMjkwLjQ3NyAxNzEuNDI5TDI5MC43MjIgMTcxLjQzNUMyOTMuMjM4IDE3MS41NjIgMjk1LjIzOCAxNzMuNjQzIDI5NS4yMzggMTc2LjE5VjE4NS43MTVDMjk1LjIzOCAxODguMzQ0IDI5My4xMDYgMTkwLjQ3NiAyOTAuNDc3IDE5MC40NzdIMjYxLjkwNUMyNTkuMjc1IDE5MC40NzcgMjU3LjE0MyAxODguMzQ1IDI1Ny4xNDMgMTg1LjcxNVYxNzYuMTlDMjU3LjE0MyAxNzMuNTYxIDI1OS4yNzUgMTcxLjQyOSAyNjEuOTA1IDE3MS40MjlIMjkwLjQ3N1pNMjg1LjcxNCA3Ni4xOTA0QzI5MC45NzQgNzYuMTkwNCAyOTUuMjM4IDgwLjQ1NSAyOTUuMjM4IDg1LjcxNDhWMTQyLjg1N0MyOTUuMjM4IDE0OC4xMTcgMjkwLjk3NCAxNTIuMzgxIDI4NS43MTQgMTUyLjM4MUgxMTQuMjg2TDExMy43OTYgMTUyLjM2OUMxMDguNzY0IDE1Mi4xMTQgMTA0Ljc2MiAxNDcuOTUzIDEwNC43NjIgMTQyLjg1N1Y4NS43MTQ4QzEwNC43NjIgODAuNDU1IDEwOS4wMjYgNzYuMTkwNCAxMTQuMjg2IDc2LjE5MDRIMjg1LjcxNFoiIGZpbGw9ImJsYWNrIi8+Cjwvc3ZnPgo="], ["禁止进入", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTMwIDBDNDYuNTY4NSAwIDYwIDEzLjQzMTUgNjAgMzBDNjAgNDYuNTY4NSA0Ni41Njg1IDYwIDMwIDYwQzEzLjQzMTUgNjAgMCA0Ni41Njg1IDAgMzBDMCAxMy40MzE1IDEzLjQzMTUgMCAzMCAwWk03LjI2NDY1IDMzLjVDOC45NTA0MiA0NC41NDE0IDE4LjQ4NzQgNTMgMzAgNTNDNDEuNTEyNiA1MyA1MS4wNDk2IDQ0LjU0MTQgNTIuNzM1NCAzMy41SDcuMjY0NjVaTTMwIDdDMTguNDg3NCA3IDguOTUwNDIgMTUuNDU4NiA3LjI2NDY1IDI2LjVINTIuNzM1NEM1MS4wNDk2IDE1LjQ1ODYgNDEuNTEyNiA3IDMwIDdaIiBmaWxsPSIjQkMwMDAwIi8+Cjwvc3ZnPgo="], ["办理手续", "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF85OF8xMTUpIj4KPHBhdGggZD0iTTM2MCAwQzM4Mi4wOTEgMCA0MDAgMTcuOTA4NiA0MDAgNDBWMzYwQzQwMCAzODIuMDkxIDM4Mi4wOTEgNDAwIDM2MCA0MDBINDBDMTcuOTA4NiA0MDAgMCAzODIuMDkxIDAgMzYwVjQwQzAgMTcuOTA4NiAxNy45MDg2IDAgNDAgMEgzNjBaTTI5OC41NzEgNTMuNTg5OEMyODIuNzE2IDUzLjU4OTkgMjY5Ljg2MyA2Ni40NDI4IDI2OS44NjMgODIuMjk3OVYxOTEuMzYxSDMzOS43MkMzNDUuMDA1IDE5MS4zNjEgMzQ5LjI4OSAxOTUuNjQ2IDM0OS4yODkgMjAwLjkzMUMzNDkuMjg5IDIwNi4yMTUgMzQ1LjAwNSAyMTAuNTAxIDMzOS43MiAyMTAuNTAxSDMyMS41MzhMMzEwLjM3NyAyMjEuNjc4QzMwOC45NDEgMjIzLjExNiAzMDYuOTkyIDIyMy45MjQgMzA0Ljk2IDIyMy45MjRIMjY5Ljg2M1YzMTguNjM1QzI2OS44NjQgMzM0LjQ5IDI4Mi43MTYgMzQ3LjM0MyAyOTguNTcxIDM0Ny4zNDNIMzY3LjQ3MVY1My41ODk4SDI5OC41NzFaTTM0LjQ1MDIgMTc4LjY2MUwxMDMuOTY2IDI0NS41MDNDMTIzLjIxOCAyNjQuMDE1IDE0OC44ODkgMjc0LjM1NCAxNzUuNTk4IDI3NC4zNTRIMTg2LjYyOUMxOTIuNjkyIDI3NC4zNTQgMTk4LjUwOCAyNzEuOTU3IDIwMi44MTEgMjY3LjY4NkwyNDUuOTQ2IDIyNC44NTRIMjAzLjgzNUwxOTMuODEyIDIzMy42OTRDMTkxLjAxNiAyMzYuMTYgMTg3LjQxOCAyMzcuNTIxIDE4My42OSAyMzcuNTIyTDE3OC41NDkgMjM3LjUyNUMxNzUuNjUxIDIzNy41MjcgMTcyLjc1NiAyMzcuMDIzIDE3MC4xNDIgMjM1Ljc3M0MxNTYuMDQgMjI5LjAzNiAxNDYuNDE4IDIxOC4wMzYgMTQ2LjQxOCAyMDkuMjc2QzE0Ni40MTggMjAyLjQwNyAxNDguMDcxIDE5OC4wNyAxNTEuNzY3IDE5Mi4yMTVDMTUyLjU3MSAxOTAuOTQxIDE1NC4wNzIgMTkwLjI5NyAxNTUuNTU4IDE5MC41NDlDMTY3LjQ3NCAxOTIuNTczIDE3OS43NTcgMTk0LjkyMSAxOTAuNTgzIDE5Ni45NTdMMTcwLjczOCAyMTYuODAzQzE3MC40ODUgMjE3LjA1NyAxNzAuMzQyIDIxNy40MDEgMTcwLjM0MiAyMTcuNzZDMTcwLjM0MiAyMTguNTA3IDE3MC45NDggMjE5LjExMiAxNzEuNjk1IDIxOS4xMTJIMzAzLjY4NUMzMDQuNyAyMTkuMTEyIDMwNS42NzMgMjE4LjcwOSAzMDYuMzkxIDIxNy45OTFMMzI3LjI3OSAxOTcuMTA0SDMxMS45NjlMMjk5LjUyOCAyMDkuNTQzSDE5My4zMDlMMjAzLjUxIDE5OS4zNDFDMjEyLjA3MyAyMDAuODY2IDIxOC43MjQgMjAxLjg4OCAyMjIuMDE3IDIwMS44ODhIMjIzLjkzQzIzNS40MTMgMjAxLjg4OCAyNDYuODk2IDE5My4yNzUgMjQ2Ljg5NiAxODguNDlWMTg3LjUzM0MyNDYuODk2IDE4MS42OTkgMjM5Ljc4MiAxNzcuNDcyIDIyOS4wNzIgMTczLjc3OEwyMzIuNTQzIDE3MC4zMDlIMjY2Ljk5MlYxNTkuNzgySDIyOS4zNDRDMjI4LjMyOSAxNTkuNzgyIDIyNy4zNTUgMTYwLjE4NiAyMjYuNjM3IDE2MC45MDNMMjE3LjMxMiAxNzAuMjI3QzIwMS45MDUgMTY2LjAzNiAxODIuOTM3IDE2Mi4xMDIgMTY2LjY3MiAxNTYuNTE2QzE2My4zNiAxNTUuMzc4IDE2MC4xOTMgMTUzLjg2OSAxNTcuMjEzIDE1Mi4wM0MxNDQuNDg3IDE0NC4xNzggMTMyLjg2NCAxMzUuMDA1IDExOS4xNzcgMTI0LjY3MUMxMTEuNDI5IDExOC44MjIgMTAxLjk1NCAxMTUuNzY0IDkyLjI0NzEgMTE1Ljc2NEg4MC4zODk2TDM0LjQ1MDIgNzUuMzExNVYxNzguNjYxWiIgZmlsbD0iYmxhY2siLz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF85OF8xMTUiPgo8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K"]]
 const whiteIcons=new WeakMap()
@@ -869,8 +1047,8 @@ $('delMany').onclick=()=>{
  }
  checks.clear();treeEditing=null;historyList=[];future=[];pageList();persist()
 }
-function hideManager(){$('overview').hidden=true;checks.clear();managing=false;$('manager').hidden=true}
-function openManager(){
+function hideManager(){$('structure').hidden=true;$('overview').hidden=true;checks.clear();managing=false;$('manager').hidden=true}
+function openManager(){$('structure').hidden=true;
  if(dirty&&!saveLine())return
  if(d.a.length)d.keep=true
  $('overview').hidden=true;treeEditing=null;managing=true;$('home').hidden=true;$('manager').hidden=false;document.body.classList.add('hub');$('back').hidden=false
@@ -921,7 +1099,7 @@ d.a=preset(n);d.a.forEach(o=>{
 }
 if(n===14)d.w=6;if(n===16)d.w=5;if(n===2||n===9||n===10)d.w=7;if(n===11)d.w=3;if(n===20)d.w=5
 historyList=[];future=[];editor();if(n===3){$('work').classList.remove('closed');$('left').scrollTop=0;if(clipboard.length)$('paste').focus()}}
-function persist(){try{localStorage.setItem(key,JSON.stringify(d))}catch{$('tip').textContent='请保存 JSON 备份'}}
+function persist(){storeProject()}
 function record(){historyList.push(clone(d));if(historyList.length>70)historyList.shift();future=[]}
 function change(fn){record();fn();d.keep=true;ui()}
 function travel(from,to){if(!from.length)return;to.push(d);d=from.pop();Object.assign(d,preferences);sel=-1;ui();fonts()}
@@ -933,8 +1111,6 @@ function numberWidth(s){return Math.max(54,measure(String(s),82)+4)}
 function measure(s,z){ctx.font=font(z);return ctx.measureText(s).width}
 function boldWidth(t,z=29){ctx.font=font(z,700);return ctx.measureText(t||'').width}
 function gateWidth(o){return 100+2*(26+Math.max(76,measure(o.cn||'',29),measure(o.station||'',29),measure(o.en,19),measure(o.stationEn||'',19)))}
-const BAND=30
-const fills={white:'#ffffff',yellow:'#ffda00',gray:'#30363b',green:'#16834c'}
 function exitWidth(o){
  return Math.min(136,Math.max(72,measure(o.exitMode==='text'?o.exitText||'出口':o.exitCode||'A',o.exitMode==='text'?17:20)+(o.exitMode==='text'?16:49)))
 }
@@ -958,13 +1134,13 @@ function metroStrip(c,o,x,w,color,rect,arrow){
 let a=stops(o),idx=Math.min(a.length-1,Math.max(0,(parseInt(o.current)||1)-1)),line=o.detached?null:find(o.num),data=line?.list||[],left=!!o.leftward,rev=!!o.reverse,flip=left!==rev
 let code=o.abbr||o.num,cn=o.lineCN||o.num+'号线',en=o.lineEN||'Line '+o.num
 function textAt(t,u,v,size,max,fill='#15191e',weight=400,align='center'){
-c.font=font(size,weight);c.textAlign=align;c.textBaseline='alphabetic';c.fillStyle=fill;c.fillText(String(t||''),u,v,max)
+c.font=font(size,weight);c.textAlign=align;c.textBaseline='alphabetic';c.fillStyle=fill;fitLabel(c,String(t||''),u,v,max,o.fit)
 }
 function circle(u,v,r,fill){c.beginPath();c.arc(u,v,r,0,Math.PI*2);c.fillStyle=fill;c.fill()}
 function ring(u,v,r,code,col){circle(u,v,r,col);circle(u,v,r*.66,'white');textAt(code,u,v+r*.33,r*.92,r*1.12,'#18191c',700)}
 if(!a.length){textAt('请在首页添加车站',x+w/2,54,16,w-30);return}
 let mid=x+w/2
-let cnTitle=cn,enTitle=en
+let cnTitle=cn+(line?.loop?(rev?' · 内环':' · 外环'):''),enTitle=en
 c.font=font(10,700);let titleWidth=Math.min(w*.34,Math.max(45,c.measureText(cnTitle).width))
 c.font=font(6.8,500);titleWidth=Math.min(w*.34,Math.max(titleWidth,c.measureText(enTitle).width))
 let tx=mid-(titleWidth+23)/2
@@ -974,12 +1150,12 @@ textAt(enTitle,tx+22,18,6.8,titleWidth,'#18202b',500,'left')
 let step=(w-54)/a.length,pos=i=>x+27+((flip?a.length-1-i:i)+.5)*step,y=70,r=Math.min(7.1,step*.4),red='#bd2037',gray='#bdc2c7'
 let center=pos(idx),start=x+3,end=x+w-3,h=8,tip=12,lo=start+(left?tip:0),hi=end-(left?0:tip)
 let hasPast=rev?idx<a.length-1:idx>0,hasNext=rev?idx>0:idx<a.length-1
-let fill=hasNext?color:gray
+let fill=line?.loop||hasNext?color:gray
 rect(lo,y-h,hi-lo,2*h,fill)
-if(hasPast)rect(left?center:lo,y-h,left?hi-center:center-lo,2*h,gray)
-c.fillStyle=unfinished(data[rev?0:a.length-1])?gray:fill;c.beginPath();c.moveTo(left?lo+.3:hi-.3,y-h);c.lineTo(left?start:end,y);c.lineTo(left?lo+.3:hi-.3,y+h);c.closePath();c.fill()
+if(hasPast&&!line?.loop)rect(left?center:lo,y-h,left?hi-center:center-lo,2*h,gray)
+c.fillStyle=color;c.beginPath();c.moveTo(left?lo+.3:hi-.3,y-h);c.lineTo(left?start:end,y);c.lineTo(left?lo+.3:hi-.3,y+h);c.closePath();c.fill()
 a.forEach((v,i)=>{
-const closed=unfinished(data[i]);let u=pos(i),past=rev?i>idx:i<idx,here=i===idx&&!closed,ink=closed?'#888f96':here?red:past?'#93999f':'#14191f'
+const closed=unfinished(data[i]);let u=pos(i),past=!line?.loop&&(rev?i>idx:i<idx),here=i===idx&&!closed,ink=closed?'#888f96':here?red:past?'#93999f':'#14191f'
 let cnSize=Math.min(9.2,step*.34),enSize=Math.min(6,step*.22)
 c.save();c.translate(u-4,53);c.rotate(-Math.PI/4)
 textAt(v+(closed?'（未完工）':''),0,0,cnSize,Math.min(36,step*1.25),ink,here?700:600,'left')
@@ -990,7 +1166,7 @@ if(here)circle(u,y,r-.65,red)
 textAt(code,u,y-.5,r*.77,r*1.4,here?'white':ink,600);textAt(String(i+1).padStart(2,'0'),u,y+r*.72,r*.94,r*1.67,here?'white':ink,700)
 let time=data[i]?.[2],base=data[idx]?.[2],valid=t=>t!=null&&t!==''&&Number.isFinite(+t)
 let showTime=valid(base)&&valid(time)&&!here
-let links=d.network.filter(l=>l.num!==o.num).map(l=>({line:l,index:l.list.findIndex(st=>st[0].trim()===v.trim())})).filter(t=>t.index>=0)
+let links=d.network.filter(l=>l.num!==o.num).map(l=>({line:l,index:l.list.findIndex(st=>data[i]?sameStop(st,data[i]):st[0].trim()===v.trim())})).filter(t=>t.index>=0)
 let rad=Math.min(6.8,(step-2)/Math.max(1,links.length*2.25))
 let cy=89,sideTime=showTime&&links.length&&step>=links.length*rad*2.25+20
 if(showTime){
@@ -1023,7 +1199,7 @@ function drawTall(model,canvas,c){
  canvas.width=cols*model.r;canvas.height=rows*model.r;c.scale(model.r/100,model.r/100)
  const ink='#14181c',gray='#bdc2c7',red='#bd2037'
  function rect(x,y,width,height,col){c.fillStyle=col;c.fillRect(x,y,width,height)}
- function text(v,x,y,size,room,col=ink,b=400,align='left'){c.fillStyle=col;c.textAlign=align;c.font=font(size,b);c.fillText(String(v??''),x,y,room)}
+ function text(v,x,y,size,room,col=ink,b=400,align='left'){c.fillStyle=col;c.textAlign=align;c.font=font(size,b);fitLabel(c,String(v??''),x,y,room,o.fit)}
  function disc(x,y,r,col){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=col;c.fill()}
  function arrow(x,y,dir,size,col=ink){
   c.save();c.translate(x,y);c.rotate(dir*Math.PI/4);c.scale(size/40,size/40);c.fillStyle=col;c.fill(new Path2D('M-20 0L0 -20L20 0L15 5L3.5 -7V20H-3.5V-7L-15 5Z'));c.restore()
@@ -1036,23 +1212,23 @@ function drawTall(model,canvas,c){
   const current=Math.max(0,Math.min(list.length-1,(+o.current||1)-1)),step=(h-58)/Math.max(1,list.length)
   const y=i=>38+step*((flip?list.length-i-1:i)+.5)
   disc(15,16,10,color);disc(15,16,7,'white');text(code,15,19,9,12,ink,700,'center')
-  text(o.lineCN||'线路',30,15,11,66,ink,700);text(o.lineEN||'Line',30,24,7,66)
+  text((o.lineCN||'线路')+(line?.loop?(rev?' · 内环':' · 外环'):''),30,15,11,66,ink,700);text(o.lineEN||'Line',30,24,7,66)
   if(!list.length)text('请在首页添加车站',50,60,9,90,ink,400,'center')
   else{
-   const beyond=rev?current>0:current<list.length-1,endColor=beyond?color:gray
+   const beyond=rev?current>0:current<list.length-1,endColor=line?.loop||beyond?color:gray
    rect(8,36,14,h-51,endColor)
-   if(up)rect(8,y(current),14,h-15-y(current),gray)
+   if(line?.loop){}else if(up)rect(8,y(current),14,h-15-y(current),gray)
    else rect(8,36,14,y(current)-36,gray)
-   c.fillStyle=unfinished(line?.list[rev?0:list.length-1])?gray:endColor;c.beginPath()
+   c.fillStyle=color;c.beginPath()
    c.moveTo(8,up?36:h-15);c.lineTo(22,up?36:h-15);c.lineTo(15,up?25:h-4);c.closePath();c.fill()
    list.forEach((v,i)=>{
-    const closed=unfinished(line?.list[i]),cy=y(i),here=i===current&&!closed,past=closed||(rev?i>current:i<current),col=here?red:past?'#858c93':ink
+    const closed=unfinished(line?.list[i]),cy=y(i),here=i===current&&!closed,past=closed||!line?.loop&&(rev?i>current:i<current),col=here?red:past?'#858c93':ink
     if(closed)rect(8,cy-step/2,14,step,gray);disc(15,cy,6.6,'white');if(here)disc(15,cy,6,red)
     text(code,15,cy-.4,5.3,9,here?'white':col,600,'center');text(String(i+1).padStart(2,'0'),15,cy+4.8,6.1,10,here?'white':col,700,'center')
     text(v+(closed?'（未完工）':''),27,cy-1,9.3,48,col,here?700:500);text(o.english?.[i],27,cy+6.6,6,48,col)
     const time=line?.list[i]?.[2],base=line?.list[current]?.[2]
     if(!here&&time!=null&&time!==''&&base!=null&&base!==''&&Number.isFinite(time-base))text(Math.abs(time-base),98,cy+2,6,10,col,500,'right')
-    const links=model.network.filter(l=>l!==line&&l.list.some(a=>a[0]===v))
+    const links=model.network.filter(l=>l!==line&&l.list.some(a=>line?.list[i]?sameStop(a,line.list[i]):a[0]===v))
     links.forEach((l,k)=>{
      const r=Math.min(5,9/links.length),py=cy+(k-(links.length-1)/2)*2*r
      disc(82,py,r,model.colors[l.num]||ink);disc(82,py,r*.73,'white');text(short(l),82,py+r*.3,r*.9,r*1.23,ink,700,'center')
@@ -1065,19 +1241,21 @@ function drawTall(model,canvas,c){
    const start=y,right=[1,2,3].includes(+g.dir),align=right?'right':'left',x=right?wallWidth-9:9
    arrow(wide?(right?wallWidth-28:28):(right?64:36),y+24,+g.dir,wide?42:54)
    const title=[g.code,g.cn].filter(Boolean).join(' ')
-   if(wide){text(title,right?wallWidth-56:56,y+23,20,136,ink,600,align);text(g.en,right?wallWidth-56:56,y+39,12,136,ink,400,align);y+=58}
+   if(wide){text(title,right?wallWidth-56:56,y+23,DESIGN.wallCN/factor,136,ink,600,align);text(g.en,right?wallWidth-56:56,y+35,DESIGN.wallEN/factor,136,ink,400,align);y+=58}
    else{
     y+=64
     if(rail)for(const num of g.routes){
      const l=model.network.find(l=>l.num===num);if(!l)continue
-     rect(9,y,82,11,model.colors[num]||ink);text(titleCN(l),x,y+29,15,82,ink,600,align);text(titleEN(l),x,y+41,9,82,ink,400,align)
-     const dest=endStop(l,g.ends?.[num]||'last')
-     if(dest){text(dest[0]+' 方向',x,y+52,9,82,ink,500,align);text('For '+dest[1],x,y+61,7.5,82,ink,400,align)}
+     rect(9,y,82,11,model.colors[num]||ink);text(titleCN(l),x,y+30,DESIGN.wallCN/factor,82,ink,600,align);text(titleEN(l),x,y+44,DESIGN.wallEN/factor,82,ink,400,align)
+     const end=g.ends?.[num]||'last',dest=endStop(l,end)
+     if(l.loop&&['first','last'].includes(end)){text(end==='first'?'内环':'外环',x,y+55,10,82,ink,500,align);text(end==='first'?'Inner Loop':'Outer Loop',x,y+64,8,82,ink,400,align)}
+     else
+     if(dest){text(dest[0]+' 方向',x,y+55,10,82,ink,500,align);text('For '+dest[1],x,y+64,8,82,ink,400,align)}
      y+=67
     }
-    text(title,x,y+16,17,82,ink,600,align);text(g.en,x,y+29,10,82,ink,400,align);y+=35
+    text(title,x,y+16,DESIGN.wallCN/factor,82,ink,600,align);text(g.en,x,y+30,DESIGN.wallEN/factor,82,ink,400,align);y+=35
    }
-   for(const row of notes(g)){const [cn,en]=row.split(/[|｜]/);text(cn.trim(),x,y+13,wide?15:12,wallWidth-18,ink,600,align);text(en?.trim(),x,y+25,wide?10:8,wallWidth-18,ink,400,align);y+=wide?36:30}
+   for(const row of notes(g)){const [cn,en]=row.split(/[|｜]/);text(cn.trim(),x,y+13,DESIGN.wallCN/factor,wallWidth-18,ink,600,align);text(en?.trim(),x,y+25,DESIGN.wallEN/factor,wallWidth-18,ink,400,align);y+=wide?36:30}
    y=start+stride(g)
   }
  }
@@ -1117,44 +1295,52 @@ function wallControls(f,o){
 function renderSign(d,cv,ctx){
 if(tall(d))return drawTall(d,cv,ctx)
 let layout,lines
-let H=Math.round(d.r*d.h/100),unit=d.r*100/H,ws=d.a.map(width),total=ws.reduce((a,b)=>a+b,0),min=Math.max(1,Math.ceil(total/unit))
-if(d.a.length===1&&[11,12].includes(d.a[0].t))min=Math.max(min,d.a[0].t===11?(d.a[0].square?1:3):3)
-if(d.w&&d.a.length===1&&d.a[0].t===9)min=Math.ceil((100+2*48)*Number(d.a[0].lanes)/unit)
+let H=Math.round(d.r*d.h/100),unit=d.r*100/H,ws=d.a.map(o=>componentUnits(o,unit)),total=ws.reduce((a,b)=>a+b,0),min=Math.max(1,Math.ceil(total/unit-1e-8))
+if(d.a.length===1&&!d.a[0].sizeMode&&[11,12].includes(d.a[0].t))min=Math.max(min,d.a[0].t===11?(d.a[0].square?1:3):3)
+if(d.w&&!d.a[0]?.sizeMode&&d.a.length===1&&d.a[0].t===9)min=Math.ceil((100+2*48)*Number(d.a[0].lanes)/unit)
 lines=Math.max(min,d.w)
 let W=lines*d.r,Y=Math.floor((d.r-H)/2),U=lines*unit
 
 if(d.sample){U=d.sampleUnits;W=Math.ceil(U*H/100)}
 cv.width=W;cv.height=d.r
-let ink='#060606',c=ctx;c.translate(0,Y);c.scale(H/100,H/100)
+let mode='shrink',ink='#060606',c=ctx;c.translate(0,Y);c.scale(H/100,H/100)
 function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
-function txt(s,x,y,z,w,align='left',b=400){c.fillStyle=ink;c.font=font(z,b);c.textAlign=align;c.textBaseline='alphabetic';c.fillText(s,x,y,w)}
+function txt(s,x,y,z,w,align='left',b=400){c.fillStyle=ink;c.font=font(z,b);c.textAlign=align;c.textBaseline='alphabetic';fitLabel(c,s,x,y,w,mode)}
 rect(0,0,U,100,(d.kind===16||d.a.some(o=>o.stretch))&&d.a.every(o=>o.t===3||o.t===4||o.yellow||o.bg==='yellow')?'#ffda00':'white')
 const hasDock=d.a.some(o=>o.dock==='left'||o.dock==='right')
 let packing=d.packing||'center'
-if(d.a.length===1&&!d.a[0].part&&[2,3,5,9,10,11,12,17].includes(d.a[0].t)&&(d.a[0].t===9||!d.a[0].numbered)&&(!hasDock&&packing==='center'||[9,10,11,12,17].includes(d.a[0].t))){ws[0]=U;total=U}
-let flexible=d.a.map((o,i)=>o.stretch||o.t===10?i:-1).filter(i=>i>=0)
+if(d.a.length===1&&!d.a[0].hidden&&!d.a[0].sizeMode&&!d.a[0].part&&[2,3,5,9,10,11,12,17].includes(d.a[0].t)&&(d.a[0].t===9||!d.a[0].numbered)&&(!hasDock&&packing==='center'||[9,10,11,12,17].includes(d.a[0].t))){ws[0]=U;total=U}
+let flexible=d.a.map((o,i)=>fillItem(o)?i:-1).filter(i=>i>=0)
 if(flexible.length){for(let i of flexible)ws[i]+=(U-total)/flexible.length;total=U}
 const free=Math.max(0,U-total),rightAt=d.a.findIndex(o=>o.dock==='right')
 const gap=!hasDock&&packing==='edges'&&ws.length>1?free/(ws.length-1):0
 let x=hasDock?0:packing==='right'?free:packing==='left'||gap?0:free/2
 if(d.sample){x=0;ws[0]=U}
-function arrow(cx,cy,dir=0,size=64,col='#080808'){c.save();c.translate(cx,cy);c.rotate(dir*Math.PI/4);c.scale(size/40,size/40);c.translate(-20,-20);c.fillStyle=col;c.fill(new Path2D('M0 19.8869L0 27.995L16.8386 10.8496V40H22.8122V10.8496L39.6509 27.995V19.8869L19.8254 0L0 19.8869Z'));c.restore()}
-function big(v,x,w,align='center'){txt(v,x,80,82,w,align,400)}
-function pair(a,b,p,w,align='left',bold=false){txt(a,p,46,29,w,align,bold?700:400);txt(b,p,69,19,w,align,bold?600:400)}
+function arrow(cx,cy,dir=0,size=DESIGN.arrow,col='#080808'){c.save();c.translate(cx,cy);c.rotate(dir*Math.PI/4);c.scale(size/40,size/40);c.translate(-20,-20);c.fillStyle=col;c.fill(new Path2D('M0 19.8869L0 27.995L16.8386 10.8496V40H22.8122V10.8496L39.6509 27.995V19.8869L19.8254 0L0 19.8869Z'));c.restore()}
+function big(v,x,w,align='center'){txt(v,x,80,DESIGN.number,w,align,400)}
+function pair(a,b,p,w,align='left',bold=false){txt(a,p,DESIGN.baseCN,DESIGN.cn,w,align,bold?700:400);txt(b,p,DESIGN.baseEN,DESIGN.en,w,align,bold?600:400)}
 layout=[]
 d.a.forEach((o,i)=>{
 if(i===rightAt)x+=free;else if(i)x+=gap
 let w=ws[i],right=o.side==='right'||(o.side==='auto'&&i>d.a.length/2-0.5)
 layout.push({start:x/U,end:(x+w)/U})
+if(o.hidden)return
+mode=o.fit||'shrink'
+const allocated=w,origin=x
+c.save();c.beginPath();c.rect(x,0,w,100);c.clip()
+const natural=width(o)
+if(o.sizeMode==='fixed'&&w<natural&&![6,7].includes(o.t)){
+ c.translate(x,50);c.scale(w/natural,w/natural);c.translate(-x,-50);w=natural
+}
 if(o.t===3||o.t===4||o.yellow)rect(x,0,w,100,'#ffda00')
 ink='#060606'
 let color=o.frozen||d.colors[o.num]||'#0075bf',mid=x+w/2
-if([1,2,5,6,7,13,14,16,17].includes(o.t)){
- const bg=o.bg==='line'?d.colors[o.fillLine]||o.fillColor||color:fills[o.bg]||fills.white
+if([1,2,5,6,7,13,14,16,17].includes(o.t)||o.paint){
+ const bg=o.paint|| (o.bg==='line'?d.colors[o.fillLine]||o.fillColor||color:fills[o.bg]||fills.white)
  rect(x,0,w+.01,100,bg);ink=contrast(bg)
 }
 if(o.t===9){
-let bg=o.inside?'#ffda00':'#16834c';ink=o.inside?'#111':'white';rect(x,0,w,100,bg)
+let bg=o.paint||(o.inside?fills.yellow:fills.green);ink=contrast(bg);rect(x,0,w,100,bg)
 let lane=w/Number(o.lanes)
 if(+o.lanes>1){
 rect(x,34,w,66,fills.gray)
@@ -1178,19 +1364,19 @@ big(o.code||'1',start,nw,'left');pair(o.inside?'出口':'入口',o.inside?'Exit'
 }
 }else if(o.t===13){
  const align=o.align||'left'
- pair(o.cn,o.en,align==='center'?mid:align==='right'?x+w-12:x+12,w-24,align)
+ pair(o.cn,o.en,align==='center'?mid:align==='right'?x+w-DESIGN.pad:x+DESIGN.pad,w-24,align)
 }else if(o.t===14){
  const icon=iconImgs[o.icon]
  if(icon?.naturalWidth){
-  if(o.bg==='gray'){
+  if(ink==='white'){
    if(!whiteIcons.has(icon)){
     const mask=document.createElement('canvas');mask.width=mask.height=512
     const mc=mask.getContext('2d');mc.drawImage(icon,0,0,512,512)
     mc.globalCompositeOperation='source-in';mc.fillStyle='white';mc.fillRect(0,0,512,512)
     whiteIcons.set(icon,mask)
    }
-   c.drawImage(whiteIcons.get(icon),x+10,10,80,80)
-  }else c.drawImage(icon,x+10,10,80,80)
+   c.drawImage(whiteIcons.get(icon),mid-40,10,80,80)
+  }else c.drawImage(icon,mid-40,10,80,80)
  }
 }else if(o.t===16){
  rect(x+5,20,BAND,80,o.num?color:'#9aa6b1')
@@ -1200,8 +1386,8 @@ big(o.code||'1',start,nw,'left');pair(o.inside?'出口':'入口',o.inside?'Exit'
  txt(o.lineEN||'Select line',pos,89,13,limit)
 }else if(o.t===17){
  const primary=o.detached?null:d.network.find(l=>l.num===o.num)
- const matches=primary?[primary,...(o.part?[]:d.network.filter(l=>l!==primary&&l.list.some(row=>row[0]===o.cn)))]:[]
- const badges=matches.map(l=>({cn:titleCN(l),en:titleEN(l),prefix:short(l),id:l===primary?o.at:l.list.findIndex(row=>row[0]===o.cn),col:d.colors[l.num]||color}))
+ const matches=primary?[primary,...(o.part?[]:d.network.filter(l=>l!==primary&&l.list.some(row=>o.sid?row[4]===o.sid:row[0]===o.cn)))]:[]
+ const badges=matches.map(l=>({cn:titleCN(l),en:titleEN(l),prefix:short(l),id:l===primary?o.at:l.list.findIndex(row=>o.sid?row[4]===o.sid:row[0]===o.cn),col:d.colors[l.num]||color}))
  if(!badges.length&&o.num)badges.push({cn:o.lineCN,en:o.lineEN,prefix:o.abbr||o.num,id:o.at,col:color})
  if(o.part&&o.part!=='circle')badges.length=0
  if(!badges.length&&(!o.part||o.part==='circle'))badges.push({cn:'线路',en:'Line',prefix:'—',id:-1,col:color})
@@ -1219,7 +1405,7 @@ big(o.code||'1',start,nw,'left');pair(o.inside?'出口':'入口',o.inside?'Exit'
   if(!o.compact){
    txt(badge.cn,cx,22,11,step-4,'center',500);txt(badge.en,cx,33,8,step-4,'center')
   }
-  for(const [r,paint] of [[radius,badge.col],[radius*.8,o.bg==='gray'?fills.gray:'white']]){
+  for(const [r,paint] of [[radius,badge.col],[radius*DESIGN.ring,o.paint||(o.bg==='gray'?fills.gray:'white')]]){
    c.beginPath();c.arc(cx,cy,r,0,2*Math.PI);c.fillStyle=paint;c.fill()
   }
   txt(badge.prefix,cx,cy-2,radius*.65,radius*1.15,'center',700)
@@ -1242,7 +1428,7 @@ big(o.code||'1',start,nw,'left');pair(o.inside?'出口':'入口',o.inside?'Exit'
  c.restore();ink=baseInk
 }else if(o.t===10){
  const left=o.side!=='right',sign=left?1:-1,edge=left?x:x+w
- rect(x,0,w,100,o.dark||o.hall?fills.gray:color);ink=o.dark||o.hall?'white':contrast(color)
+ const plate=o.paint||(o.dark||o.hall?fills.gray:color);rect(x,0,w,100,plate);ink=contrast(plate)
  const tw=Math.min(numberWidth(o.track),w*.22),gap=12
  big(o.track,edge+sign*(13+tw/2),tw)
  const cn=o.lineCN||'线路',en=o.lineEN||'Line',hasDest=!!(o.cn||o.en)
@@ -1335,28 +1521,32 @@ if(here&&step>=50)txt('本站',u,96,10,step-4,'center',700)
 }else if(o.t===0){
 if(o.turn){
 c.save();c.translate(mid,50);c.rotate(o.dir*Math.PI/4);if(o.turn==='right')c.scale(-1,1)
-c.fillStyle='#080808';c.fill(new Path2D('M 27 32 H 17 V -6 A 16 16 0 0 0 -15 -6 V 9 H -2 L -20 30 L -38 9 H -25 V -6 A 26 26 0 0 1 27 -6 Z'));c.restore()
-}else arrow(mid,50,o.dir)
+c.fillStyle=ink;c.fill(new Path2D('M 27 32 H 17 V -6 A 16 16 0 0 0 -15 -6 V 9 H -2 L -20 30 L -38 9 H -25 V -6 A 26 26 0 0 1 27 -6 Z'));c.restore()
+}else arrow(mid,50,o.dir,DESIGN.arrow,ink)
 }else if(o.t===1){
 rect(right?x+w-BAND-6:x+6,20,BAND,80,color)
 if(o.named){pair(o.lineCN,o.lineEN,right?x+w-48:x+48,w-58,right?'right':'left')}else{big(o.num,right?x+w-41:x+41,w-110,right?'right':'left')
 pair('号线','Line',right?x+64:x+w-64,59,right?'right':'left')}
 }else if(o.t<6){
-let align=o.align||'left',p=align==='center'?mid:align==='right'?x+w-12:x+12
-pair(o.cn,o.en,p,w-24,align)
-}else if(o.t===6)rect(mid-1,13,2,74,o.bg==='gray'?'white':'#717171')
-x+=w})
+let align=o.align||'left',p=align==='center'?mid:align==='right'?x+w-DESIGN.pad:x+DESIGN.pad
+pair(o.cn,o.en,p,w-2*DESIGN.pad,align)
+}else if(o.t===6)rect(mid-1,13,2,74,o.paint?contrast(o.paint):o.bg==='gray'?'white':'#717171')
+c.restore();x=origin+allocated})
 return {layout,lines,W,H,Y,min}
 }
+$('previewBg').onchange=e=>$('sheet').style.background=e.target.value
+$('safe110').onchange=e=>$('sheet').classList.toggle('guides',e.target.checked)
 function draw(){
 let rendered=renderSign(d,cv,ctx)
 let {W,H,Y,min,rows=1}=rendered
 $('stage').classList.toggle('tall',rows>1);$('work').classList.toggle('tall',rows>1)
 $('stage').style.setProperty('--tallWidth','min(95%, '+(68*rendered.lines/rows*zoom)+'vh)')
+$('sheet').style.setProperty('--guide-y',(Y+.05*H)/cv.height*100+'%')
+$('sheet').style.setProperty('--guide-x',.05*H/W*100+'%')
 lines=rendered.lines;layout=rendered.layout
 persist()
 $('hits').replaceChildren()
-layout.forEach(({start,end},i)=>{let el=document.createElement('div');Object.assign(el.style,{left:start*100+'%',width:(end-start)*100+'%',top:Y/d.r*100+'%',height:H/cv.height*100+'%'});el.draggable=!tall(d);el.className=i===sel?'active':selectedItems.has(d.a[i])?'multi':'';el.onclick=e=>selectAt(i,e);el.oncontextmenu=e=>{if(e.ctrlKey){e.preventDefault();selectAt(i,e)}};el.ondragstart=e=>begin(e,{i});el.ondragend=finish;$('hits').append(el)})
+layout.forEach(({start,end},i)=>{let el=document.createElement('div');Object.assign(el.style,{left:start*100+'%',width:(end-start)*100+'%',top:Y/d.r*100+'%',height:H/cv.height*100+'%'});el.draggable=!tall(d)&&!d.a[i].locked;el.className=i===sel?'active':selectedItems.has(d.a[i])?'multi':'';el.onclick=e=>selectAt(i,e);el.oncontextmenu=e=>{if(e.ctrlKey){e.preventDefault();selectAt(i,e)}};el.ondragstart=e=>begin(e,{i});el.ondragend=finish;$('hits').append(el)})
 $('grids').style.background=$('grid').checked?'linear-gradient(to right,var(--gridline,#33507933) 1px,transparent 1px) 0 0 / '+100/lines+'% 100%':'none'
 if(rows>1&&$('grid').checked)$('grids').style.background='linear-gradient(to bottom,#33507933 1px,transparent 1px) 0 0/100% '+100/rows+'%,linear-gradient(to right,#33507933 1px,transparent 1px) 0 0/'+100/lines+'% 100%'
 $('size').textContent=lines+' × '+rows+' 格　 /　'+W+' × '+cv.height+' px'
@@ -1371,7 +1561,7 @@ function begin(e,obj){drag=obj;e.dataTransfer.setData('text/plain','component');
 function finish(){drag=null;$('cue').hidden=true}
 function slot(e){let b=cv.getBoundingClientRect(),p=(e.clientX-b.left)/b.width,j=layout.findIndex(l=>p<(l.start+l.end)/2);return j<0?layout.length:j}
 $('sheet').ondragover=e=>{if(!drag||tall(d))return;e.preventDefault();let j=slot(e);$('cue').hidden=false;$('cue').style.left=100*(layout[j]?.start??layout.at(-1)?.end??.5)+'%'}
-$('sheet').ondrop=e=>{if(!drag||tall(d))return;e.preventDefault();let j=slot(e),{i,t}=drag;finish();change(()=>{let o=i==null?make(t):d.a.splice(i,1)[0];if(i<j)j--;d.a.splice(j,0,o);sel=j})}
+$('sheet').ondrop=e=>{if(!drag||tall(d))return;e.preventDefault();let j=slot(e),{i,t}=drag;finish();if(i!=null){if(!indices().includes(i))selectAt(i,{});return shiftSet(j)}change(()=>{let o=i==null?make(t):d.a.splice(i,1)[0];if(i<j)j--;d.a.splice(j,0,o);sel=j})}
 function librarySample(t){
  const o=t===13?ticketGate():raw(t)
  const example={num:'1',list:[['西','West'],['中','Central'],['东','East']],at:1,abbr:'A'}
@@ -1396,7 +1586,6 @@ for(const [title,types] of [['方向与文字',[0,8,2,5]],['线路与站台',[1,
 })
 }}
 function options(el,arr){arr.forEach(([v,s])=>el.add(new Option(s,v)))}
-function contrast(hex){let [r,g,b]=hex.slice(1).match(/../g).map(x=>parseInt(x,16));return r*.299+g*.587+b*.114>155?'#111':'white'}
 function ui(){if(!selectedItems.has(d.a[sel])){selectedItems.clear();anchor=sel}pageList();$('pageName').value=d.label;
 $('zh').value=d.zh||'Source Han Sans SC';$('en').value=d.en||'Frutiger'
 $('current').replaceChildren();options($('current'),d.network.map(l=>[l.num,titleCN(l)]));$('current').value=d.active
@@ -1407,7 +1596,7 @@ $('status').textContent=o?'已选择　'+(o.yellow?'出口箭头':o.part?names[1
 function field(label,key,choices){
 let l=document.createElement('label'),b=document.createElement(choices?'select':key==='stops'?'textarea':'input');l.textContent=label;b.setAttribute('aria-label',label);f.append(l,b)
 if(choices)options(b,choices);else b.maxLength=key==='num'?4:key==='stops'?800:64
-b.value=o[key]??'';b.onfocus=record;b.oninput=()=>{if(d.keep===false){d.keep=true;pageList()}o[key]=key==='dir'?+b.value:['compact','yellow','inside','numbered','dark','reverse','leftward'].includes(key)?b.value==='true':b.value;draw()}
+b.value=o[key]??'';b.onfocus=record;b.oninput=()=>{if(d.keep===false){d.keep=true;pageList()}if(key==='bg'||key==='dark')delete o.paint;o[key]=key==='dir'?+b.value:['compact','yellow','inside','numbered','dark','reverse','leftward'].includes(key)?b.value==='true':b.value;draw()}
 if(key==='station')b.onchange=pageList
 if(key==='num')b.onchange=()=>{o.num=o.num.trim()||'2';ui()}
 if(key==='end')b.onchange=()=>{
@@ -1453,9 +1642,9 @@ if(o.t===17){
  o.bg=o.bg||'white';field('标牌底色','bg',[['white','白色'],['gray','JR 深灰']])
  if(!o.part||o.part==='circle')field('圆标线路名','compact',[[false,'显示'],[true,'隐藏']])
  if(!o.part)button(f,'拆分为独立组件',()=>change(()=>{
-  const lines=[linked,...d.network.filter(l=>l!==linked&&l.list.some(row=>row[0]===o.cn))].filter(Boolean)
+  const lines=[linked,...d.network.filter(l=>l!==linked&&l.list.some(row=>o.sid?row[4]===o.sid:row[0]===o.cn))].filter(Boolean)
   const circles=lines.length?lines.map(l=>{
-   const item={...o,part:'circle'};sync(item,l,l===linked?o.at:l.list.findIndex(row=>row[0]===o.cn));return item
+   const item={...o,part:'circle'};sync(item,l,l===linked?o.at:l.list.findIndex(row=>o.sid?row[4]===o.sid:row[0]===o.cn));return item
   }):[{...o,part:'circle'}]
   d.a.splice(sel,1,...circles,{...o,part:'name'},{...o,part:'exit',num:''})
  }))
@@ -1498,9 +1687,9 @@ field('箭头方向','leftward',o.vertical?[[false,'向下 ↓'],[true,'向上 �
 if([3,5].includes(o.t)&&!o.wayfinding||o.t===9&&!o.numbered||o.t===11&&!linked){field(o.t===9?'出入口名称':'中文 / 日文','cn');field(o.t===9?'出入口英文':'English','en')}
 if([2,3,5,13].includes(o.t)&&!o.numbered){o.align=o.align||'left';field('对齐方式','align',[['left','左对齐'],['center','居中'],['right','右对齐']])}
 }
-if(o&&tall(d)){field('最小高度','rows',Array.from({length:30},(_,i)=>[i+3,(i+3)+' 格']))}
+if(o&&tall(d)){field('最小高度','rows',Array.from({length:30},(_,i)=>[i+2,(i+2)+' 格']))}
 if(o&&!tall(d)){o.dock=o.dock||'flow';field('组件贴边','dock',[['flow','随画布排列'],['left','移到最左端'],['right','移到最右端']])}
-let p=document.createElement('p');p.textContent=o?(o.part?names[18+partNames.indexOf(o.part)]:names[o.t])+' · 宽度及间距自动计算':'';f.append(p);clipStatus();draw()
+let p=document.createElement('p');p.textContent=o?(o.part?names[18+partNames.indexOf(o.part)]:names[o.t])+' · 宽度及间距自动计算':'';f.append(p);clipStatus();studioPanel();draw()
 }
 options($('widths'),[[0,'自动适配'],...Array.from({length:32},(_,i)=>[i+1,i+1+' 格'])])
 options($('heightSel'),[50,60,65,70,75,80,90,100].map(x=>[x,x+'%']))
@@ -1508,7 +1697,7 @@ for(let [id,k] of [['widths','w'],['heightSel','h'],['res','r']])$(id).onchange=
 $('packing').onchange=e=>change(()=>{d.packing=e.target.value;d.a.forEach(o=>delete o.dock)})
 $('grid').onchange=draw
 $('undo').onclick=()=>travel(historyList,future);$('redo').onclick=()=>travel(future,historyList)
-function move(j){if(d.a[j])change(()=>{d.a.splice(j,0,d.a.splice(sel,1)[0]);sel=j})}
+function move(j){const ids=indices();shiftSet(j<sel?ids[0]-1:ids.at(-1)+2)}
 $('prev').onclick=()=>move(sel-1);$('next').onclick=()=>move(sel+1)
 // Selection lives only in the editor. The clipboard survives canvas switches.
 let selectedItems=new Set(),anchor=-1,clipboard=[]
@@ -1523,17 +1712,20 @@ function selectAt(i,e){
   selectedItems=new Set(d.a.slice(Math.min(i,anchor),Math.max(i,anchor)+1));sel=i
  }else if(e.ctrlKey||e.metaKey){
   selectedItems=new Set(indices().map(k=>d.a[k]))
-  if(selectedItems.has(d.a[i]))selectedItems.delete(d.a[i]);else selectedItems.add(d.a[i])
+  const v=d.a[i],remove=selectedItems.has(v)
+  for(const item of d.a)if(item===v||v.group&&item.group===v.group){
+   if(remove)selectedItems.delete(item);else selectedItems.add(item)
+  }
   sel=d.a.indexOf([...selectedItems].at(-1));anchor=sel
  }else{selectedItems=new Set([d.a[i]]);anchor=sel=i}
- ui()
+ groupPick();ui()
 }
 function clipStatus(){
  const n=indices().length
  $('copy').disabled=!n;$('paste').disabled=!clipboard.length
  $('paste').textContent=clipboard.length?'粘贴 ('+clipboard.length+')':'粘贴'
  $('copy').textContent=n>1?'复制 ('+n+')':'复制'
- if(n>1)$('status').textContent='已选 '+n+' 个组件 · 属性仅修改当前组件'
+ if(n>1)$('status').textContent='已选 '+n+' 个组件 · 可批量设置格宽与底色'
 }
 $('copy').onclick=()=>{
  const ids=indices();if(!ids.length)return
@@ -1543,10 +1735,11 @@ $('copy').onclick=()=>{
 $('paste').onclick=()=>{
  if(!clipboard.length||tall(d))return
  const at=(indices().at(-1)??(d.a.length-1))+1,items=clone(clipboard)
+ const groups=new Map();for(const v of items)if(v.group){if(!groups.has(v.group))groups.set(v.group,Date.now()+groups.size);v.group=groups.get(v.group)}
  change(()=>{d.a.splice(at,0,...items);selectedItems=new Set(items);anchor=at;sel=at+items.length-1})
 }
 $('duplicate').onclick=()=>{if(sel>=0){const old=clipboard;$('copy').onclick();$('paste').onclick();clipboard=old;clipStatus()}}
-$('remove').onclick=()=>{const ids=indices();if(ids.length)change(()=>{
+$('remove').onclick=()=>{const ids=indices();if(ids.length&&!ids.some(i=>d.a[i].locked))change(()=>{
  for(const i of ids.reverse())d.a.splice(i,1)
  selectedItems.clear();sel=Math.min(ids.at(-1),d.a.length-1);anchor=sel
 })}
@@ -1615,7 +1808,7 @@ document.onkeydown=e=>{if(tall(d)&&!((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()
 let draft,original,dirty=false
 let preferences={}
 try{preferences=JSON.parse(localStorage.getItem('tangren.fonts')||'{}')}catch{}
-function adopt(v){checks.clear();lastClick=null;clipboard=[];selectedItems.clear();$('searchPages').value='';folded.clear();treePage=null;d=v;Object.assign(d,preferences);for(let o of d.a)if(o.t===9&&!o.num)sync(o,d.network?.find(l=>l.num===d.active)||d.network?.[0]);d.version=4;d.network=d.network||[];d.active=d.active||d.network[0]?.num||'';sel=-1;dirty=false;initPages();autoOrder();organize()
+function adopt(v){checks.clear();lastClick=null;clipboard=[];selectedItems.clear();$('searchPages').value='';folded.clear();treePage=null;d=v;Object.assign(d,preferences);for(let o of d.a)if(o.t===9&&!o.num)sync(o,d.network?.find(l=>l.num===d.active)||d.network?.[0]);d.version=4;d.network=d.network||[];d.active=d.active||d.network[0]?.num||'';sel=-1;dirty=false;stationIndex();initPages();autoOrder();organize()
 for(let o of allItems())if(o.t===10&&!o.end&&!o.detached&&find(o.num))sync(o,find(o.num),o.at??find(o.num).at)}
 function showError(s){$('msg').textContent=s;$('msg').className='error';return false}
 function saveLine(){
@@ -1632,11 +1825,19 @@ if(list.some(v=>!v[0]||!v[1]||/[,，、；;]/.test(v[0])))return showError('请�
 if(!list.length&&allItems().some(o=>o.num===original&&[11,12,17].includes(o.t)))return showError('当前站牌正在使用此线路，请保留至少一站。');if(list.length>100)return showError('每条线路最多 100 站。')
 if(!/^#[a-f0-9]{6}$/i.test($('hex').value))return showError('色号格式应为 #0075BF。')
 if(list.some(v=>v[2]&&(!Number.isFinite(+v[2])||+v[2]<0)))return showError('累计分钟请填写非负数字，或留空。')
-let old=find(original),at=Math.max(0,Math.min(list.length-1,draft.list.slice(0,draft.at).filter(a=>a[0].trim()||a[1].trim()).length)),v={num:n,list,at,abbr,cn,en}
+let old=find(original),at=Math.max(0,Math.min(list.length-1,draft.list.slice(0,draft.at).filter(a=>a[0].trim()||a[1].trim()).length)),v={num:n,list,at,abbr,cn,en,loop:!!$('loop110').checked}
 if(dirty||!old){historyList=[];future=[]
+if(old)for(const row of list){
+ const orig=old.list.find(a=>a[4]&&a[4]===row[4])
+ if(orig&&(orig[0]!==row[0]||orig[1]!==row[1]))renameStop(row[4],row[0],row[1])
+}
 if(old)d.network[d.network.indexOf(old)]=v;else d.network.push(v)
-d.colors[n]=$('tint').value
+stationIndex();d.colors[n]=$('tint').value
 if(old&&original!==n){
+ for(const map of Object.values(d.structures||{})){
+ if(map[original]){map[n]=map[original];delete map[original]}
+ for(const a of Object.values(map))if(a.partner===original)a.partner=n
+ }
  for(const item of allItems())if(item.t===21)for(const g of item.groups){g.routes=g.routes.map(k=>k===original?n:k);if(g.ends?.[original]){g.ends[n]=g.ends[original];delete g.ends[original]}}
  for(const item of allItems())if(item.fillLine===original)item.fillLine=n
  delete d.colors[original]
@@ -1646,9 +1847,10 @@ if(old&&original!==n){
  }
 }
 for(let o of allItems())if(!o.detached&&(o.num===original||o.num===n)){
-let index=v.list.findIndex(a=>a[0]===([9,10].includes(o.t)?o.station:o.cn))
+let index=o.sid?v.list.findIndex(a=>a[4]===o.sid):v.list.findIndex(a=>a[0]===([9,10].includes(o.t)?o.station:o.cn))
 sync(o,v,index<0?o.at??at:index)
 }
+refreshStationRefs()
 }else old.at=at
 $('deleteLine').disabled=false;d.active=n;dirty=false;original=n;draft=clone(find(n));lineList();persist();rows();$('msg').textContent='已保存 '+titleCN(v)+' · '+list.length+' 站';$('msg').className='';return true
 }
@@ -1702,7 +1904,7 @@ if(e.button!==0||!e.isPrimary)return
 e.preventDefault()
 let handle=e.currentTarget,box=$(isLine?'lineList':'rows'),all=Array.from(box.children),bounds=row.getBoundingClientRect(),dy=e.clientY-bounds.top,mouse=e.clientY
 let ghost=document.createElement('div'),badge=document.createElement('strong'),label=document.createElement('span')
-ghost.className='rowGhost';label.textContent=isLine?titleCN(d.network[from]):draft.list[from].join('　');ghost.append(badge,label)
+ghost.className='rowGhost';label.textContent=isLine?titleCN(d.network[from]):draft.list[from].slice(0,3).join('　');ghost.append(badge,label)
 Object.assign(ghost.style,{left:bounds.left+'px',width:bounds.width+'px',height:bounds.height+'px'})
 document.body.append(ghost);row.classList.add('moving')
 let target=from,raf=0,closed=false
@@ -1767,10 +1969,14 @@ if(!confirm('删除 '+titleCN(l)+' 及其 '+l.list.length+' 个车站？当前�
 d.network=d.network.filter(v=>v!==l)
 for(const item of allItems())if(item.fillLine===l.num){item.fillColor=d.colors[l.num];item.fillLine=''}
 for(let o of allItems())if(o.num===l.num){o.frozen=d.colors[l.num];o.detached=true}
+for(const model of Object.values(d.structures||{})){
+ delete model[l.num]
+ for(const a of Object.values(model))if(a.partner===l.num){delete a.partner;a.type='岛式'}
+}
 delete d.colors[l.num];d.active=d.network[0]?.num||'';historyList=[];future=[];persist();editLine(d.active)
 }
 function editLine(n){$('deleteLine').disabled=!find(n);
-original=n;draft=clone(find(n)||{num:'',list:[['','']],at:0});if(n)d.active=n
+stationIndex();$('loop110').checked=!!find(n)?.loop;original=n;draft=clone(find(n)||{num:'',list:[['','']],at:0});if(n)d.active=n
 $('lineKind').value=draft.cn?'name':'number';$('lineCn').value=draft.cn||'';$('lineEn').value=draft.en||'';$('abbr').value=draft.abbr||'';namedUI();$('no').value=draft.cn?'':draft.num;$('lineTitle').textContent=n?'编辑线路':'新建线路';tint(d.colors[n]||'#0075bf');dirty=false
 $('msg').textContent=n?'累计分选填，从首站的 0 分钟起算。同名站自动标注换乘。':'从空白线路开始：填写编号、线路色和车站中英文名，再保存线路。';$('msg').className=''
 $('palette').hidden=true;lineList();rows()
@@ -1786,7 +1992,7 @@ $('append').onclick=()=>{let data=$('bulk').value.trim().split(/\r?\n/).filter(B
 $('commit').onclick=saveLine
 function home(){hideManager();buildLibrary();$('fontMsg').textContent='';$('zh').value=d.zh||'Source Han Sans SC';$('en').value=d.en||'Frutiger';fonts();document.body.classList.add('hub');$('back').hidden=false;editLine(active()?.num||'')}
 function editor(){hideManager();if(tall(d))sel=0;document.body.classList.remove('hub');$('home').hidden=true;$('back').hidden=false;ui();fonts()}
-$('homeBtn').onclick=()=>{if(!$('overview').hidden||managing||!document.body.classList.contains('hub')){$('home').hidden=false;home()}}
+$('homeBtn').onclick=()=>{if(!$('structure').hidden||!$('overview').hidden||managing||!document.body.classList.contains('hub')){$('home').hidden=false;home()}}
 $('back').onclick=()=>{if(!dirty||saveLine())editor()}
 $('blank').onclick=()=>{if(!dirty||saveLine())load(3)}
 $('sign').onclick=()=>{let n=+$('genType').value||12;if(saveLine()){if(!active().list.length)return showError('请先添加至少一个车站。');load(n)}}
@@ -1804,7 +2010,7 @@ let checkCanvas=document.createElement('canvas').getContext('2d')
 function available(name,txt){return ['monospace','serif'].some(f=>{checkCanvas.font='64px '+f;let a=checkCanvas.measureText(txt).width;checkCanvas.font='64px "'+name+'",'+f;return a!==checkCanvas.measureText(txt).width})}
 function fonts(){
 const guess=(list,str)=>list.find(n=>available(n,str))||'系统默认'
- const ch=guess(hanStack(),'车站东口ABC'),en=guess(latinStack(),'01234MWag')
+ const ch=guess(hanStack(),'车站东口東京'),en=guess(latinStack(),'01234MWag')
  $('actual').textContent='中文首选 '+hanStack()[0]+' → 预计 '+ch+'\n英文首选 '+latinStack()[0]+' → 预计 '+en+'\n通过字宽估算。缺少字体时浏览器会按字符回退，保存设置不会安装字体。'
  $('fontDemo').style.fontFamily=fontStack()
 }
@@ -1815,7 +2021,7 @@ Object.assign(d,preferences);fonts();buildLibrary();draw()
 try{localStorage.setItem('tangren.fonts',JSON.stringify(preferences));$('fontMsg').textContent='已保存并应用到全部画布。'}
 catch{$('fontMsg').textContent='已应用到本工程。浏览器无法保存偏好，请保存工程。'}
 }
-$('save').onclick=()=>{if(document.body.classList.contains('hub')&&dirty&&!saveLine())return;download(new Blob([JSON.stringify(d)],{type:'application/json'}),'json')}
+$('save').onclick=()=>{if(document.body.classList.contains('hub')&&dirty&&!saveLine())return;download(new Blob([JSON.stringify(d)],{type:'application/json'}), 'json');unbacked=false;try{localStorage.setItem('gk.backupPending','false')}catch{}updateSave()}
 const bd=$('batchDlg'),hasPicker=typeof window.showDirectoryPicker==='function'
 let exporting=false,stopBatch=false
 function batchStations(mode='all'){
@@ -1944,9 +2150,18 @@ $('bFolder').onclick=()=>runBatch(true);$('bZip').onclick=()=>runBatch(false)
 const stages=['站台','楼梯与通道','闸内站厅','改札','闸外与出入口']
 const stageKinds=[[18,19,26,13,10,11,12,17],[9,20],[2],[5],[4,21,22],[14,23,25],[8],[24],[6,16],[7,15]]
 function boardPages(){return [...d.saved,d].filter(p=>p.a.length).sort((a,b)=>a.uid-b.uid)}
+function stationCaption(row){
+ return d.network.some(l=>l.list.some(r=>r[0]===row[0]&&r[4]!==row[4]))?row[0]+' · '+row[4]:row[0]
+}
 function atStation(p){
  const f=d.folders.find(v=>v.id===placement(p).id)
- return f?.type==='station'?f.key:d.flowSlots?.[p.uid]?.station||pageContext(p).station||''
+ const name=f?.type==='station'?f.key:d.flowSlots?.[p.uid]?.station||pageContext(p).station||''
+ for(const o of p.a){
+  if(o.detached||![9,10,11,12,17].includes(o.t))continue
+  const l=find(o.num),row=l?.list.find(r=>o.sid&&r[4]===o.sid)||l?.list[o.at]
+  if(row&&row[0]===name)return stationCaption(row)
+ }
+ return name
 }
 function boardSlot(p){
  const saved=d.flowSlots?.[p.uid]?.slot
@@ -1970,7 +2185,7 @@ function overview(){
  if(d.a.length)d.keep=true
  hideManager();initPages();organize();$('home').hidden=true;document.body.classList.add('hub');$('back').hidden=false;$('overview').hidden=false
  const pick=$('ovStation'),old=pick.value
- const stations=[...new Set([...d.network.flatMap(l=>l.list.map(a=>a[0])),...d.folders.filter(f=>f.type==='station').map(f=>f.key),...boardPages().map(atStation)].filter(Boolean))]
+ const stations=[...new Set([...d.network.flatMap(l=>l.list.map(stationCaption)),...d.folders.filter(f=>f.type==='station').map(f=>f.key),...boardPages().map(atStation)].filter(Boolean))]
  pick.replaceChildren();options(pick,[...stations.map(n=>[n,n]),['','未关联车站']])
  pick.value=[atStation(d),old,active()?.list[active()?.at]?.[0],stations[0]].find(n=>stations.includes(n))||''
  persist();showJourney()
@@ -2043,16 +2258,652 @@ $('noReset').onclick=()=>$('resetBox').close()
 $('backup').onclick=()=>{$('resetBox').close();$('save').onclick()}
 $('yesReset').onclick=()=>{
  $('resetBox').close()
- for(const k of [key,themeKey,'tangren.fonts','tr--lw','tr--rw'])try{localStorage.removeItem(k)}catch{}
+ for(const k of [key,themeKey,'tangren.fonts','tr--lw','tr--rw','gk.backupPending'])try{localStorage.removeItem(k)}catch{}
  preferences={};themeMode='system';applyTheme();historyList=[];future=[];zoom=1;city='重庆轨道交通';$('cityPick').value=city
  $('work').style.setProperty('--lw','232px');$('work').style.setProperty('--rw','258px');$('work').classList.remove('closed')
  $('art').style.width='100%';$('grid').checked=true
  adopt({version:4,h:70,r:128,w:0,a:[],colors:{},network:[],active:''})
  $('journey').replaceChildren();$('ovStation').replaceChildren();$('ovAdd').replaceChildren()
+ unbacked=false;lastSnapshot='';$('safe110').checked=false;$('sheet').classList.remove('guides')
+ $('previewBg').value='';$('sheet').style.background='';$('ovZoom').value='100';$('journey').style.zoom=1
  $('thumb').width=1;ui();home();persist()
+}
+let brush = null,
+  spaceDown = false,
+  pan = null,
+  lastSnapshot = '',
+  unbacked = false
+function updateSave() {
+  const tag = $('saved110')
+  tag.textContent = dirty ? '线路未保存' : unbacked ? '已编辑 · 本机缓存' : '已缓存'
+  tag.classList.toggle('changed', dirty || unbacked)
+}
+function storeProject() {
+  try {
+    const raw = JSON.stringify(d)
+    if (raw !== lastSnapshot) {
+      if (lastSnapshot) unbacked = true
+      localStorage.setItem(key, raw)
+      lastSnapshot = raw
+      localStorage.setItem('gk.backupPending', String(unbacked))
+    }
+    updateSave()
+  } catch {
+    $('saved110').textContent = '缓存失败，请立即备份'
+    $('saved110').classList.add('changed')
+  }
+}
+try {
+  unbacked = localStorage.getItem('gk.backupPending') === 'true'
+} catch {}
+$('home').oninput = () => queueMicrotask(updateSave)
+function control(box, title, value, choices, apply, type = 'text') {
+  const label = document.createElement('label'),
+    input = document.createElement(choices ? 'select' : 'input')
+  label.textContent = title
+  input.setAttribute('aria-label', title)
+  if (choices) options(input, choices)
+  else input.type = type
+  input.value = value
+  input.onchange = () => apply(input.value)
+  box.append(label, input)
+  return input
+}
+function bar(box) {
+  const row = document.createElement('div')
+  row.className = 'toolrow'
+  box.append(row)
+  return row
+}
+function groupPick() {
+  const groups = new Set(
+    indices()
+      .map((i) => d.a[i].group)
+      .filter(Boolean),
+  )
+  for (const o of d.a) if (groups.has(o.group)) selectedItems.add(o)
+}
+function shiftSet(at, ids = indices()) {
+  if (!ids.length || ids.some((i) => d.a[i].locked)) return
+  const items = ids.map((i) => d.a[i]),
+    focus = d.a[sel]
+  change(() => {
+    d.a = d.a.filter((_, i) => !ids.includes(i))
+    d.a.splice(Math.max(0, at - ids.filter((i) => i < at).length), 0, ...items)
+    sel = d.a.indexOf(focus)
+    anchor = sel
+    selectedItems = new Set(items)
+  })
+}
+function clonePage() {
+  initPages()
+  const item = capture(),
+    uid = d.uid
+  item.uid = ++d.serial
+  item.label = item.label.slice(0, 50) + ' 副本 ' + item.uid
+  d.saved.push(item)
+  d.keep = true
+  d.folderPins[item.uid] = placement(d).id
+  if (d.flowSlots?.[uid]) d.flowSlots[item.uid] = clone(d.flowSlots[uid])
+  choosePage(item.uid)
+}
+function studioPanel() {
+  const box = $('tools110'),
+    layers = $('layers110'),
+    ids = indices(),
+    o = d.a[sel]
+  box.replaceChildren()
+  layers.replaceChildren()
+  button(layers, '复制整张画布', clonePage)
+  d.a.forEach((v, i) => {
+    let b = button(
+      layers,
+      (v.locked ? '锁 ' : '') +
+        (v.hidden ? '隐 ' : '') +
+        (v.group ? '组 ' : '') +
+        (i + 1) +
+        ' · ' +
+        (v.cn || names[v.t]),
+      (e) => selectAt(i, e),
+    )
+    b.className = ids.includes(i) ? 'picked' : ''
+  })
+  const list = ids.map((i) => d.a[i]),
+    locked = list.some((v) => v.locked)
+  $('fields').hidden = locked
+  $('remove').disabled = locked
+  if (!o) return
+  const apply = (fn) => {
+    if (!locked) change(() => list.forEach(fn))
+  }
+  const row = bar(box)
+  button(row, locked ? '解锁' : '锁定', () => change(() => list.forEach((v) => (v.locked = !locked))))
+  if (locked) return
+  if (tall(d)) {
+    control(
+      box,
+      '文字适配',
+      o.fit || 'shrink',
+      [
+        ['shrink', '等比缩小'],
+        ['compress', '允许横向压缩'],
+      ],
+      (m) => apply((v) => (v.fit = m)),
+    )
+    return
+  }
+  button(row, o.hidden ? '显示' : '隐藏', () => {
+    const h = !o.hidden
+    apply((v) => (v.hidden = h))
+  })
+  if (ids.length > 1)
+    button(row, o.group ? '解组' : '组合', () => {
+      const id = o.group ? null : Date.now()
+      apply((v) => (v.group = id))
+    })
+  control(
+    box,
+    '组件宽度 · 已选 ' + ids.length + ' 项',
+    o.sizeMode || 'default',
+    [
+      ['default', '模板默认'],
+      ['natural', '内容宽度'],
+      ['fill', '填满剩余空间'],
+      ['fixed', '指定格数'],
+    ],
+    (mode) =>
+      apply((v) => {
+        if (mode === 'default') delete v.sizeMode
+        else v.sizeMode = mode
+        if (mode === 'fixed') v.cells = v.cells || 1
+      }),
+  )
+  if (o.sizeMode === 'fixed') {
+    const input = control(
+      box,
+      '格数 · 支持小数',
+      o.cells,
+      null,
+      (s) => apply((v) => (v.cells = Math.min(32, Math.max(0.01, +s || 1)))),
+      'number',
+    )
+    input.step = '.01'
+    input.min = '.01'
+    input.max = 32
+  }
+  if (o.t === 7)
+    control(
+      box,
+      '自定义留白 · 牌高 %',
+      o.span || 40,
+      null,
+      (s) =>
+        apply((v) => {
+          if (v.t === 7) {
+            v.span = Math.max(1, Math.min(1000, +s || 1))
+            v.sizeMode = 'natural'
+          }
+        }),
+      'number',
+    )
+  control(
+    box,
+    '文字适配',
+    o.fit || 'shrink',
+    [
+      ['shrink', '等比缩小'],
+      ['compress', '允许横向压缩'],
+      ['expand', '优先扩宽'],
+    ],
+    (m) => apply((v) => (v.fit = m)),
+  )
+  control(box, '统一底色', o.paint || '#ffffff', null, (c) => apply((v) => (v.paint = c)), 'color')
+  const styles = bar(box)
+  button(styles, '还原底色', () => apply((v) => delete v.paint))
+  button(styles, '取样', () => {
+    brush = {}
+    for (const k of ['paint', 'fit', 'align', 'bg', 'dark']) brush[k] = o[k]
+    studioPanel()
+  })
+  if (brush) button(styles, '套用格式', () => apply((v) => Object.assign(v, brush)))
+}
+$('ovZoom').onchange = (e) => ($('journey').style.zoom = +e.target.value / 100)
+const stage110 = $('stage')
+window.addEventListener('keydown', (e) => {
+  if (e.target.matches('input,textarea,select,[contenteditable=true]')) return
+  const mod = e.metaKey || e.ctrlKey,
+    k = e.key.toLowerCase()
+  if (mod && k === 's') {
+    e.preventDefault()
+    $('save').onclick()
+    return
+  }
+  if (document.body.classList.contains('hub')) return
+  if (e.code === 'Space') {
+    e.preventDefault()
+    spaceDown = true
+    stage110.classList.add('grab')
+    return
+  }
+  if (k === 'escape') {
+    selectedItems.clear()
+    sel = -1
+    ui()
+  }
+  if (!mod) return
+  if (k === '0') {
+    e.preventDefault()
+    scale(1)
+  }
+  if (tall(d) || !d.a.length) return
+  if (k === 'a') {
+    e.preventDefault()
+    selectedItems = new Set(d.a)
+    sel = 0
+    ui()
+  }
+  if (k === 'x') {
+    e.preventDefault()
+    $('copy').onclick()
+    $('remove').onclick()
+  }
+  if (['g', 'l'].includes(k) && sel >= 0) {
+    e.preventDefault()
+    const items = indices().map((i) => d.a[i]),
+      val = k === 'l' ? !items.some((v) => v.locked) : e.shiftKey ? null : Date.now()
+    change(() => items.forEach((v) => (v[k === 'l' ? 'locked' : 'group'] = val)))
+  }
+})
+function releasePan() {
+  spaceDown = false
+  pan = null
+  stage110.classList.remove('grab')
+}
+window.addEventListener('keyup', (e) => {
+  if (e.code === 'Space') releasePan()
+})
+window.addEventListener('blur', releasePan)
+stage110.addEventListener(
+  'pointerdown',
+  (e) => {
+    if (!spaceDown && e.button !== 1) return
+    e.preventDefault()
+    e.stopPropagation()
+    stage110.setPointerCapture(e.pointerId)
+    pan = [e.clientX + stage110.scrollLeft, e.clientY + stage110.scrollTop]
+  },
+  true,
+)
+stage110.onpointermove = (e) => {
+  if (pan) {
+    stage110.scrollLeft = pan[0] - e.clientX
+    stage110.scrollTop = pan[1] - e.clientY
+  }
+}
+stage110.onlostpointercapture = () => (pan = null)
+$('hits').oncontextmenu = (e) => {
+  if (e.ctrlKey || tall(d)) return
+  e.preventDefault()
+  const i = Array.from($('hits').children).indexOf(e.target)
+  if (i >= 0 && !indices().includes(i)) selectAt(i, {})
+  const popup = document.createElement('div')
+  popup.className = 'quick110'
+  popup.style.left = Math.min(innerWidth - 148, e.clientX) + 'px'
+  popup.style.top = Math.min(innerHeight - 200, e.clientY) + 'px'
+  for (const [n, id] of [
+    ['复制', 'copy'],
+    ['粘贴', 'paste'],
+    ['副本', 'duplicate'],
+    ['删除', 'remove'],
+  ])
+    button(popup, n, () => $(id).click())
+  document.body.append(popup)
+  window.addEventListener('click', () => popup.remove(), { once: true })
+}
+// The fifth station field is a persistent ID. Existing four-field rows migrate by name once.
+function stationIndex() {
+  d.stationSerial = +d.stationSerial || 0
+  const index = new Map(),
+    byName = new Map()
+  for (const row of d.network.flatMap((l) => l.list)) {
+    if (/^ST\d+$/.test(row[4])) {
+      byName.set(row[0], row[4])
+      d.stationSerial = Math.max(d.stationSerial, +row[4].slice(2))
+    }
+  }
+  for (const l of d.network)
+    for (const row of l.list) {
+      if (!/^ST\d+$/.test(row[4])) row[4] = byName.get(row[0]) || newStationId()
+      byName.set(row[0], row[4])
+      if (!index.has(row[4])) index.set(row[4], [])
+      index.get(row[4]).push({ l, row })
+    }
+  d.structures ??= {}
+  return index
+}
+function newStationId() {
+  return 'ST' + String(++d.stationSerial).padStart(4, '0')
+}
+function sameStop(a, b) {
+  return !!a && !!b && (a[4] && b[4] ? a[4] === b[4] : a[0] === b[0])
+}
+function refreshStationRefs() {
+  const index = stationIndex()
+  for (const o of allItems()) {
+    const l = find(o.num)
+    if (!l || o.detached) continue
+    const at = l.list.findIndex((r) => r[4] === o.sid)
+    if ([9, 10, 11, 12, 17].includes(o.t)) {
+      const i = at >= 0 ? at : (o.at ?? l.at)
+      if (l.list[i]) sync(o, l, i)
+    } else if (o.t === 2 || o.wayfinding) sync(o, l)
+  }
+  return index
+}
+function renameStop(id, cn, en) {
+  const entries = stationIndex().get(id)
+  if (!entries) return
+  const before = entries[0].row[0]
+  for (const { row } of entries) {
+    row[0] = cn
+    row[1] = en
+  }
+  if (before !== cn) {
+    for (const o of allItems()) {
+      if (o.end === 's:' + before && entries.some((e) => e.l.num === o.num)) o.end = 's:' + cn
+      if (o.t === 21)
+        for (const g of o.groups)
+          for (const { l } of entries) if (g.ends?.[l.num] === 's:' + before) g.ends[l.num] = 's:' + cn
+    }
+    if (!d.network.some((l) => l.list.some((r) => r[0] === before))) {
+      for (const f of d.folders || [])
+        if (f.type === 'station' && f.key === before) {
+          f.key = cn
+          if (f.name === before) f.name = cn
+        }
+      for (const slot of Object.values(d.flowSlots || {})) if (slot.station === before) slot.station = cn
+    }
+  }
+}
+function structureChange() {
+  historyList = []
+  future = []
+  refreshStationRefs()
+  persist()
+  showStation($('stationId').value)
+}
+$('loop110').onchange = () => {
+  dirty = true
+  updateSave()
+}
+$('stations110').onclick = () => {
+  if (dirty && !saveLine()) return
+  hideManager()
+  $('home').hidden = true
+  document.body.classList.add('hub')
+  $('structure').hidden = false
+  showStation(active()?.list[active()?.at]?.[4])
+}
+$('stationId').onchange = (e) => showStation(e.target.value)
+function showStation(id) {
+  const index = stationIndex(),
+    pick = $('stationId'),
+    panel = $('platforms')
+  pick.replaceChildren()
+  panel.replaceChildren()
+  options(
+    pick,
+    [...index].map(([sid, entries]) => [
+      sid,
+      entries[0].row[0] + ' · ' + sid + ' · ' + entries.map((e) => titleCN(e.l)).join(' / '),
+    ]),
+  )
+  if (index.has(id)) pick.value = id
+  const links = index.get(pick.value)
+  $('plan').hidden = !links
+  if (!links) {
+    panel.textContent = '请先在首页保存线路及车站。'
+    return
+  }
+  const sid = pick.value,
+    row = links[0].row
+  const cn = control(panel, '中文站名', row[0], null, () => {}),
+    en = control(panel, '英文站名', row[1], null, () => {})
+  button(panel, '同步站名到关联线路', () => {
+    if (!cn.value.trim() || !en.value.trim() || /[,，、；;]/.test(cn.value))
+      return alert('请填写有效的中英文站名')
+    renameStop(sid, cn.value.trim(), en.value.trim())
+    structureChange()
+  })
+  if (links.length > 1)
+    for (const e of links)
+      button(panel, '拆分 ' + titleCN(e.l), () => {
+        if (!confirm('将此线路的同名站拆成独立站点？')) return
+        const next = newStationId()
+        e.row[4] = next
+        for (const o of allItems()) if (o.sid === sid && o.num === e.l.num) o.sid = next
+        if (d.structures[sid]?.[e.l.num]) {
+          d.structures[next] = { [e.l.num]: d.structures[sid][e.l.num] }
+          delete d.structures[sid][e.l.num]
+        }
+        for (const model of [d.structures[sid], d.structures[next]])
+          for (const a of Object.values(model || {})) {
+            if (a.partner && !model[a.partner]) {
+              delete a.partner
+              a.type = '岛式'
+            }
+          }
+        structureChange()
+      })
+  for (const [other, entries] of index) {
+    if (other === sid || entries[0].row[0] !== row[0] || entries.some((e) => links.some((q) => e.l === q.l)))
+      continue
+    button(panel, '合并同名站 ' + other + ' · ' + entries.map((e) => titleCN(e.l)).join(' / '), () => {
+      if (!confirm('确认将 ' + other + ' 合并到 ' + sid + ' 并使用本站中英文名称？')) return
+      for (const e of entries) {
+        e.row[4] = sid
+        e.row[1] = row[1]
+      }
+      for (const o of allItems()) if (o.sid === other) o.sid = sid
+      Object.assign((d.structures[sid] ??= {}), d.structures[other] || {})
+      delete d.structures[other]
+      for (const slot of Object.values(d.flowSlots || {}))
+        if ([other, sid].some((id) => slot.station === row[0] + ' · ' + id)) slot.station = row[0]
+      structureChange()
+    })
+  }
+  const model = (d.structures[sid] ??= {})
+  const layers = links.map(({ l }, i) => {
+    const a = (model[l.num] ??= {
+      level: -1 - i,
+      angle: (i % 2) * 90,
+      type: '岛式',
+      x: 400,
+      y: 300,
+      flip: '0',
+      tag: String(i * 2 + 1) + ' / ' + (i * 2 + 2),
+    })
+    return { l, a }
+  })
+  const filter = $('floorView'),
+    old = filter.value
+  filter.replaceChildren()
+  options(filter, [
+    ['all', '全部楼层'],
+    ...[...new Set(layers.map((v) => v.a.level))].sort((a, b) => b - a).map((v) => [v, '楼层 ' + v]),
+  ])
+  filter.value = layers.some((v) => String(v.a.level) === old) ? old : 'all'
+  filter.onchange = paint
+  let chosen = 0
+  layers.forEach(({ l, a }, i) => {
+    const box = document.createElement('details'),
+      head = document.createElement('summary')
+    head.textContent = titleCN(l)
+    head.style.borderLeft = '6px solid ' + d.colors[l.num]
+    box.append(head)
+    panel.append(box)
+    box.open = i === 0
+    head.onclick = () => {
+      chosen = i
+      filter.value = 'all'
+      paint()
+    }
+    function prop(title, k, opts) {
+      control(box, title, a[k], opts, (v) => {
+        a[k] = ['level', 'angle'].includes(k) ? Number(v) : v
+        if (a.type === '同台换乘' && model[a.partner])
+          Object.assign(model[a.partner], { angle: a.angle, level: a.level, x: a.x, y: a.y })
+        if (k === 'level' || k === 'type') {
+          structureChange()
+          $('platforms').querySelectorAll('details')[i].open = true
+        } else {
+          chosen = i
+          paint()
+          persist()
+        }
+      })
+    }
+    prop(
+      '楼层',
+      'level',
+      Array.from({ length: 16 }, (_, j) => [j - 10, j - 10]),
+    )
+    prop(
+      '布局',
+      'type',
+      ['岛式', '侧式', '同台换乘', '单侧'].map((v) => [v, v]),
+    )
+    prop(
+      '旋转',
+      'angle',
+      Array.from({ length: 8 }, (_, j) => [45 * j, 45 * j + '°']),
+    )
+    prop('行车方向', 'flip', [
+      [0, '上轨向右 →'],
+      [1, '上轨向左 ←'],
+    ])
+    prop('站台编号', 'tag', null)
+    if (a.type === '同台换乘')
+      control(
+        box,
+        '另一侧线路',
+        a.partner || '',
+        [['', '选择换乘线路'], ...links.filter((e) => e.l !== l).map((e) => [e.l.num, titleCN(e.l)])],
+        (v) => {
+          a.partner = v
+          if (v) {
+            const other = model[v]
+            other.level = a.level
+            other.x = a.x
+            other.y = a.y
+            other.angle = a.angle
+          }
+          structureChange()
+        },
+      )
+  })
+  const canvas = $('plan'),
+    c = canvas.getContext('2d')
+  function visible() {
+    return layers
+      .filter(
+        ({ a }) =>
+          (filter.value === 'all' || a.level === +filter.value) &&
+          !layers.some(
+            (q) =>
+              q.a.type === '同台换乘' &&
+              q.a.partner &&
+              q.a.partner === layers.find((v) => v.a === a).l.num &&
+              q.a.level === a.level &&
+              q.a.x === a.x &&
+              q.a.y === a.y &&
+              q.a.partner !== q.l.num &&
+              a.type !== '同台换乘',
+          ),
+      )
+      .sort((u, v) => u.a.level - v.a.level)
+  }
+  function paint() {
+    c.clearRect(0, 0, 800, 600)
+    for (const { a, l } of visible()) {
+      c.save()
+      c.translate(a.x, a.y)
+      c.rotate((a.angle * Math.PI) / 180)
+      const side = a.type === '侧式',
+        single = a.type === '单侧'
+      c.fillStyle = '#cbd5e1'
+      if (side) {
+        c.fillRect(-173, -66, 346, 35)
+        c.fillRect(-173, 31, 346, 35)
+      } else c.fillRect(-173, -19, 346, 38)
+      c.font = font(15, 600)
+      c.textAlign = 'center'
+      c.fillStyle = '#14233a'
+      c.fillText(a.type + '   ' + a.tag + '   /   ' + a.level + ' 层', 0, side ? -43 : 5, 324)
+      for (const dir of single ? [-1] : [-1, 1]) {
+        const line = dir === 1 && a.type === '同台换乘' ? find(a.partner) || l : l
+        const y = dir * (side ? 14 : 36),
+          right = (dir === -1) !== (+a.flip === 1),
+          color = d.colors[line.num] || '#135ab7'
+        c.fillStyle = color
+        c.fillRect(-195, y - 12, 390, 24)
+        c.fillStyle = contrast(color)
+        const end = line.loop ? (right ? '外环' : '内环') : endStop(line, right ? 'last' : 'first')?.[0] || ''
+        c.fillText((right ? '' : '◀  ') + titleCN(line) + ' · ' + end + (right ? '  ▶' : ''), 0, y + 5, 374)
+      }
+      if (layers[chosen].a === a) {
+        c.strokeStyle = '#2283fb'
+        c.setLineDash([5, 5])
+        c.strokeRect(-202, -72, 404, 144)
+      }
+      c.restore()
+    }
+  }
+  const point = (e) => {
+    const b = canvas.getBoundingClientRect()
+    return [((e.clientX - b.left) * 800) / b.width, ((e.clientY - b.top) * 600) / b.height]
+  }
+  let dragPlan
+  canvas.onpointerdown = (e) => {
+    const [x, y] = point(e)
+    const hit = visible()
+      .reverse()
+      .find(({ a }) => {
+        const t = (a.angle * Math.PI) / 180,
+          X = x - a.x,
+          Y = y - a.y
+        return (
+          Math.abs(X * Math.cos(t) + Y * Math.sin(t)) < 203 &&
+          Math.abs(Y * Math.cos(t) - X * Math.sin(t)) < 73
+        )
+      })
+    if (!hit) return
+    chosen = layers.indexOf(hit)
+    dragPlan = [x - hit.a.x, y - hit.a.y]
+    canvas.setPointerCapture(e.pointerId)
+    paint()
+  }
+  canvas.onpointermove = (e) => {
+    if (!dragPlan) return
+    const [x, y] = point(e),
+      a = layers[chosen].a
+    a.x = Math.max(60, Math.min(740, Math.round((x - dragPlan[0]) / 10) * 10))
+    a.y = Math.max(60, Math.min(540, Math.round((y - dragPlan[1]) / 10) * 10))
+    if (a.partner && a.type === '同台换乘' && model[a.partner])
+      Object.assign(model[a.partner], { x: a.x, y: a.y })
+    paint()
+  }
+  canvas.onlostpointercapture = () => {
+    dragPlan = null
+    persist()
+  }
+  paint()
+  persist()
 }
 window.onbeforeunload=e=>{if(exporting||dirty){e.preventDefault();e.returnValue=true}}
 try{let v=JSON.parse(localStorage.getItem(key));if(v?.version===4&&Array.isArray(v.network))adopt(v)}catch{}
 Object.assign(d,preferences);if(!d.network.length)d.active=''
+lastSnapshot=JSON.stringify(d)
 home()
+updateSave()
 </script></html>

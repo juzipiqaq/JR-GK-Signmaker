@@ -3,7 +3,7 @@ if(e.button!==0||!e.isPrimary)return
 e.preventDefault()
 let handle=e.currentTarget,box=$(isLine?'lineList':'rows'),all=Array.from(box.children),bounds=row.getBoundingClientRect(),dy=e.clientY-bounds.top,mouse=e.clientY
 let ghost=document.createElement('div'),badge=document.createElement('strong'),label=document.createElement('span')
-ghost.className='rowGhost';label.textContent=isLine?titleCN(d.network[from]):draft.list[from].join('　');ghost.append(badge,label)
+ghost.className='rowGhost';label.textContent=isLine?titleCN(d.network[from]):draft.list[from].slice(0,3).join('　');ghost.append(badge,label)
 Object.assign(ghost.style,{left:bounds.left+'px',width:bounds.width+'px',height:bounds.height+'px'})
 document.body.append(ghost);row.classList.add('moving')
 let target=from,raf=0,closed=false
@@ -68,10 +68,14 @@ if(!confirm('删除 '+titleCN(l)+' 及其 '+l.list.length+' 个车站？当前�
 d.network=d.network.filter(v=>v!==l)
 for(const item of allItems())if(item.fillLine===l.num){item.fillColor=d.colors[l.num];item.fillLine=''}
 for(let o of allItems())if(o.num===l.num){o.frozen=d.colors[l.num];o.detached=true}
+for(const model of Object.values(d.structures||{})){
+ delete model[l.num]
+ for(const a of Object.values(model))if(a.partner===l.num){delete a.partner;a.type='岛式'}
+}
 delete d.colors[l.num];d.active=d.network[0]?.num||'';historyList=[];future=[];persist();editLine(d.active)
 }
 function editLine(n){$('deleteLine').disabled=!find(n);
-original=n;draft=clone(find(n)||{num:'',list:[['','']],at:0});if(n)d.active=n
+stationIndex();$('loop110').checked=!!find(n)?.loop;original=n;draft=clone(find(n)||{num:'',list:[['','']],at:0});if(n)d.active=n
 $('lineKind').value=draft.cn?'name':'number';$('lineCn').value=draft.cn||'';$('lineEn').value=draft.en||'';$('abbr').value=draft.abbr||'';namedUI();$('no').value=draft.cn?'':draft.num;$('lineTitle').textContent=n?'编辑线路':'新建线路';tint(d.colors[n]||'#0075bf');dirty=false
 $('msg').textContent=n?'累计分选填，从首站的 0 分钟起算。同名站自动标注换乘。':'从空白线路开始：填写编号、线路色和车站中英文名，再保存线路。';$('msg').className=''
 $('palette').hidden=true;lineList();rows()

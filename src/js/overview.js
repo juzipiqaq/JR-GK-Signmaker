@@ -2,9 +2,18 @@
 const stages=['站台','楼梯与通道','闸内站厅','改札','闸外与出入口']
 const stageKinds=[[18,19,26,13,10,11,12,17],[9,20],[2],[5],[4,21,22],[14,23,25],[8],[24],[6,16],[7,15]]
 function boardPages(){return [...d.saved,d].filter(p=>p.a.length).sort((a,b)=>a.uid-b.uid)}
+function stationCaption(row){
+ return d.network.some(l=>l.list.some(r=>r[0]===row[0]&&r[4]!==row[4]))?row[0]+' · '+row[4]:row[0]
+}
 function atStation(p){
  const f=d.folders.find(v=>v.id===placement(p).id)
- return f?.type==='station'?f.key:d.flowSlots?.[p.uid]?.station||pageContext(p).station||''
+ const name=f?.type==='station'?f.key:d.flowSlots?.[p.uid]?.station||pageContext(p).station||''
+ for(const o of p.a){
+  if(o.detached||![9,10,11,12,17].includes(o.t))continue
+  const l=find(o.num),row=l?.list.find(r=>o.sid&&r[4]===o.sid)||l?.list[o.at]
+  if(row&&row[0]===name)return stationCaption(row)
+ }
+ return name
 }
 function boardSlot(p){
  const saved=d.flowSlots?.[p.uid]?.slot
@@ -28,7 +37,7 @@ function overview(){
  if(d.a.length)d.keep=true
  hideManager();initPages();organize();$('home').hidden=true;document.body.classList.add('hub');$('back').hidden=false;$('overview').hidden=false
  const pick=$('ovStation'),old=pick.value
- const stations=[...new Set([...d.network.flatMap(l=>l.list.map(a=>a[0])),...d.folders.filter(f=>f.type==='station').map(f=>f.key),...boardPages().map(atStation)].filter(Boolean))]
+ const stations=[...new Set([...d.network.flatMap(l=>l.list.map(stationCaption)),...d.folders.filter(f=>f.type==='station').map(f=>f.key),...boardPages().map(atStation)].filter(Boolean))]
  pick.replaceChildren();options(pick,[...stations.map(n=>[n,n]),['','未关联车站']])
  pick.value=[atStation(d),old,active()?.list[active()?.at]?.[0],stations[0]].find(n=>stations.includes(n))||''
  persist();showJourney()

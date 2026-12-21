@@ -1,12 +1,16 @@
+$('previewBg').onchange=e=>$('sheet').style.background=e.target.value
+$('safe110').onchange=e=>$('sheet').classList.toggle('guides',e.target.checked)
 function draw(){
 let rendered=renderSign(d,cv,ctx)
 let {W,H,Y,min,rows=1}=rendered
 $('stage').classList.toggle('tall',rows>1);$('work').classList.toggle('tall',rows>1)
 $('stage').style.setProperty('--tallWidth','min(95%, '+(68*rendered.lines/rows*zoom)+'vh)')
+$('sheet').style.setProperty('--guide-y',(Y+.05*H)/cv.height*100+'%')
+$('sheet').style.setProperty('--guide-x',.05*H/W*100+'%')
 lines=rendered.lines;layout=rendered.layout
 persist()
 $('hits').replaceChildren()
-layout.forEach(({start,end},i)=>{let el=document.createElement('div');Object.assign(el.style,{left:start*100+'%',width:(end-start)*100+'%',top:Y/d.r*100+'%',height:H/cv.height*100+'%'});el.draggable=!tall(d);el.className=i===sel?'active':selectedItems.has(d.a[i])?'multi':'';el.onclick=e=>selectAt(i,e);el.oncontextmenu=e=>{if(e.ctrlKey){e.preventDefault();selectAt(i,e)}};el.ondragstart=e=>begin(e,{i});el.ondragend=finish;$('hits').append(el)})
+layout.forEach(({start,end},i)=>{let el=document.createElement('div');Object.assign(el.style,{left:start*100+'%',width:(end-start)*100+'%',top:Y/d.r*100+'%',height:H/cv.height*100+'%'});el.draggable=!tall(d)&&!d.a[i].locked;el.className=i===sel?'active':selectedItems.has(d.a[i])?'multi':'';el.onclick=e=>selectAt(i,e);el.oncontextmenu=e=>{if(e.ctrlKey){e.preventDefault();selectAt(i,e)}};el.ondragstart=e=>begin(e,{i});el.ondragend=finish;$('hits').append(el)})
 $('grids').style.background=$('grid').checked?'linear-gradient(to right,var(--gridline,#33507933) 1px,transparent 1px) 0 0 / '+100/lines+'% 100%':'none'
 if(rows>1&&$('grid').checked)$('grids').style.background='linear-gradient(to bottom,#33507933 1px,transparent 1px) 0 0/100% '+100/rows+'%,linear-gradient(to right,#33507933 1px,transparent 1px) 0 0/'+100/lines+'% 100%'
 $('size').textContent=lines+' × '+rows+' 格　 /　'+W+' × '+cv.height+' px'
@@ -21,4 +25,4 @@ function begin(e,obj){drag=obj;e.dataTransfer.setData('text/plain','component');
 function finish(){drag=null;$('cue').hidden=true}
 function slot(e){let b=cv.getBoundingClientRect(),p=(e.clientX-b.left)/b.width,j=layout.findIndex(l=>p<(l.start+l.end)/2);return j<0?layout.length:j}
 $('sheet').ondragover=e=>{if(!drag||tall(d))return;e.preventDefault();let j=slot(e);$('cue').hidden=false;$('cue').style.left=100*(layout[j]?.start??layout.at(-1)?.end??.5)+'%'}
-$('sheet').ondrop=e=>{if(!drag||tall(d))return;e.preventDefault();let j=slot(e),{i,t}=drag;finish();change(()=>{let o=i==null?make(t):d.a.splice(i,1)[0];if(i<j)j--;d.a.splice(j,0,o);sel=j})}
+$('sheet').ondrop=e=>{if(!drag||tall(d))return;e.preventDefault();let j=slot(e),{i,t}=drag;finish();if(i!=null){if(!indices().includes(i))selectAt(i,{});return shiftSet(j)}change(()=>{let o=i==null?make(t):d.a.splice(i,1)[0];if(i<j)j--;d.a.splice(j,0,o);sel=j})}

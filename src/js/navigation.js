@@ -1,6 +1,6 @@
 function home(){hideManager();buildLibrary();$('fontMsg').textContent='';$('zh').value=d.zh||'Source Han Sans SC';$('en').value=d.en||'Frutiger';fonts();document.body.classList.add('hub');$('back').hidden=false;editLine(active()?.num||'')}
 function editor(){hideManager();if(tall(d))sel=0;document.body.classList.remove('hub');$('home').hidden=true;$('back').hidden=false;ui();fonts()}
-$('homeBtn').onclick=()=>{if(!$('overview').hidden||managing||!document.body.classList.contains('hub')){$('home').hidden=false;home()}}
+$('homeBtn').onclick=()=>{if(!$('structure').hidden||!$('overview').hidden||managing||!document.body.classList.contains('hub')){$('home').hidden=false;home()}}
 $('back').onclick=()=>{if(!dirty||saveLine())editor()}
 $('blank').onclick=()=>{if(!dirty||saveLine())load(3)}
 $('sign').onclick=()=>{let n=+$('genType').value||12;if(saveLine()){if(!active().list.length)return showError('请先添加至少一个车站。');load(n)}}

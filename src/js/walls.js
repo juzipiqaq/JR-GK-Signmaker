@@ -15,7 +15,7 @@ function drawTall(model,canvas,c){
  canvas.width=cols*model.r;canvas.height=rows*model.r;c.scale(model.r/100,model.r/100)
  const ink='#14181c',gray='#bdc2c7',red='#bd2037'
  function rect(x,y,width,height,col){c.fillStyle=col;c.fillRect(x,y,width,height)}
- function text(v,x,y,size,room,col=ink,b=400,align='left'){c.fillStyle=col;c.textAlign=align;c.font=font(size,b);c.fillText(String(v??''),x,y,room)}
+ function text(v,x,y,size,room,col=ink,b=400,align='left'){c.fillStyle=col;c.textAlign=align;c.font=font(size,b);fitLabel(c,String(v??''),x,y,room,o.fit)}
  function disc(x,y,r,col){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=col;c.fill()}
  function arrow(x,y,dir,size,col=ink){
   c.save();c.translate(x,y);c.rotate(dir*Math.PI/4);c.scale(size/40,size/40);c.fillStyle=col;c.fill(new Path2D('M-20 0L0 -20L20 0L15 5L3.5 -7V20H-3.5V-7L-15 5Z'));c.restore()
@@ -28,23 +28,23 @@ function drawTall(model,canvas,c){
   const current=Math.max(0,Math.min(list.length-1,(+o.current||1)-1)),step=(h-58)/Math.max(1,list.length)
   const y=i=>38+step*((flip?list.length-i-1:i)+.5)
   disc(15,16,10,color);disc(15,16,7,'white');text(code,15,19,9,12,ink,700,'center')
-  text(o.lineCN||'线路',30,15,11,66,ink,700);text(o.lineEN||'Line',30,24,7,66)
+  text((o.lineCN||'线路')+(line?.loop?(rev?' · 内环':' · 外环'):''),30,15,11,66,ink,700);text(o.lineEN||'Line',30,24,7,66)
   if(!list.length)text('请在首页添加车站',50,60,9,90,ink,400,'center')
   else{
-   const beyond=rev?current>0:current<list.length-1,endColor=beyond?color:gray
+   const beyond=rev?current>0:current<list.length-1,endColor=line?.loop||beyond?color:gray
    rect(8,36,14,h-51,endColor)
-   if(up)rect(8,y(current),14,h-15-y(current),gray)
+   if(line?.loop){}else if(up)rect(8,y(current),14,h-15-y(current),gray)
    else rect(8,36,14,y(current)-36,gray)
-   c.fillStyle=unfinished(line?.list[rev?0:list.length-1])?gray:endColor;c.beginPath()
+   c.fillStyle=color;c.beginPath()
    c.moveTo(8,up?36:h-15);c.lineTo(22,up?36:h-15);c.lineTo(15,up?25:h-4);c.closePath();c.fill()
    list.forEach((v,i)=>{
-    const closed=unfinished(line?.list[i]),cy=y(i),here=i===current&&!closed,past=closed||(rev?i>current:i<current),col=here?red:past?'#858c93':ink
+    const closed=unfinished(line?.list[i]),cy=y(i),here=i===current&&!closed,past=closed||!line?.loop&&(rev?i>current:i<current),col=here?red:past?'#858c93':ink
     if(closed)rect(8,cy-step/2,14,step,gray);disc(15,cy,6.6,'white');if(here)disc(15,cy,6,red)
     text(code,15,cy-.4,5.3,9,here?'white':col,600,'center');text(String(i+1).padStart(2,'0'),15,cy+4.8,6.1,10,here?'white':col,700,'center')
     text(v+(closed?'（未完工）':''),27,cy-1,9.3,48,col,here?700:500);text(o.english?.[i],27,cy+6.6,6,48,col)
     const time=line?.list[i]?.[2],base=line?.list[current]?.[2]
     if(!here&&time!=null&&time!==''&&base!=null&&base!==''&&Number.isFinite(time-base))text(Math.abs(time-base),98,cy+2,6,10,col,500,'right')
-    const links=model.network.filter(l=>l!==line&&l.list.some(a=>a[0]===v))
+    const links=model.network.filter(l=>l!==line&&l.list.some(a=>line?.list[i]?sameStop(a,line.list[i]):a[0]===v))
     links.forEach((l,k)=>{
      const r=Math.min(5,9/links.length),py=cy+(k-(links.length-1)/2)*2*r
      disc(82,py,r,model.colors[l.num]||ink);disc(82,py,r*.73,'white');text(short(l),82,py+r*.3,r*.9,r*1.23,ink,700,'center')
@@ -57,19 +57,21 @@ function drawTall(model,canvas,c){
    const start=y,right=[1,2,3].includes(+g.dir),align=right?'right':'left',x=right?wallWidth-9:9
    arrow(wide?(right?wallWidth-28:28):(right?64:36),y+24,+g.dir,wide?42:54)
    const title=[g.code,g.cn].filter(Boolean).join(' ')
-   if(wide){text(title,right?wallWidth-56:56,y+23,20,136,ink,600,align);text(g.en,right?wallWidth-56:56,y+39,12,136,ink,400,align);y+=58}
+   if(wide){text(title,right?wallWidth-56:56,y+23,DESIGN.wallCN/factor,136,ink,600,align);text(g.en,right?wallWidth-56:56,y+35,DESIGN.wallEN/factor,136,ink,400,align);y+=58}
    else{
     y+=64
     if(rail)for(const num of g.routes){
      const l=model.network.find(l=>l.num===num);if(!l)continue
-     rect(9,y,82,11,model.colors[num]||ink);text(titleCN(l),x,y+29,15,82,ink,600,align);text(titleEN(l),x,y+41,9,82,ink,400,align)
-     const dest=endStop(l,g.ends?.[num]||'last')
-     if(dest){text(dest[0]+' 方向',x,y+52,9,82,ink,500,align);text('For '+dest[1],x,y+61,7.5,82,ink,400,align)}
+     rect(9,y,82,11,model.colors[num]||ink);text(titleCN(l),x,y+30,DESIGN.wallCN/factor,82,ink,600,align);text(titleEN(l),x,y+44,DESIGN.wallEN/factor,82,ink,400,align)
+     const end=g.ends?.[num]||'last',dest=endStop(l,end)
+     if(l.loop&&['first','last'].includes(end)){text(end==='first'?'内环':'外环',x,y+55,10,82,ink,500,align);text(end==='first'?'Inner Loop':'Outer Loop',x,y+64,8,82,ink,400,align)}
+     else
+     if(dest){text(dest[0]+' 方向',x,y+55,10,82,ink,500,align);text('For '+dest[1],x,y+64,8,82,ink,400,align)}
      y+=67
     }
-    text(title,x,y+16,17,82,ink,600,align);text(g.en,x,y+29,10,82,ink,400,align);y+=35
+    text(title,x,y+16,DESIGN.wallCN/factor,82,ink,600,align);text(g.en,x,y+30,DESIGN.wallEN/factor,82,ink,400,align);y+=35
    }
-   for(const row of notes(g)){const [cn,en]=row.split(/[|｜]/);text(cn.trim(),x,y+13,wide?15:12,wallWidth-18,ink,600,align);text(en?.trim(),x,y+25,wide?10:8,wallWidth-18,ink,400,align);y+=wide?36:30}
+   for(const row of notes(g)){const [cn,en]=row.split(/[|｜]/);text(cn.trim(),x,y+13,DESIGN.wallCN/factor,wallWidth-18,ink,600,align);text(en?.trim(),x,y+25,DESIGN.wallEN/factor,wallWidth-18,ink,400,align);y+=wide?36:30}
    y=start+stride(g)
   }
  }
