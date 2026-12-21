@@ -43,6 +43,16 @@ function editYards(sid, links) {
   const names = areas.map((a, i) => [i, a.name])
   choose(pick, names, state.area)
   choose(floor, [['all', '全部楼层'], ...levels.map((z) => [z, floor112(z)])], state.floor)
+  const mode = (overlay) => {
+    state.overlay = overlay
+    state.floor = 'all'
+    redraw()
+  }
+  $('floors113').onclick = () => mode(false)
+  $('overlay113').onclick = () => mode(true)
+  $('overlay113').setAttribute('aria-pressed', String(!!state.overlay))
+  $('floors113').setAttribute('aria-pressed', String(!state.overlay))
+  floor.hidden = !!state.overlay
   pick.onchange = () => {
     state.area = +pick.value
     state.id = null
@@ -106,7 +116,7 @@ function editYards(sid, links) {
         while (nums.has(String(id)) || nums.has(String(id + 1))) id += 2
         item.a = String(id)
         item.b = String(id + 1)
-        item.name = deckNo(id) + ' / ' + deckNo(id + 1)
+        item.name = deckTitle(item)
       } else {
         while (layers.some((p) => p.name === '线路 ' + id)) id++
         item.name = '线路 ' + id
@@ -137,7 +147,8 @@ function editYards(sid, links) {
   }
   const draw = () => yardScene(area, state, select, save)
   draw()
-  status.textContent = '选中图层后按 Delete 或 Backspace 删除　·　⌘ / Ctrl Z 撤销'
+  status.textContent =
+    (v ? floor112(v.level) + '　·　' : '') + '拖到同层站台旁自动吸附　·　按住 Option / Alt 自由拖动'
   if (!v) {
     label(panel, '选择图层以编辑名称、楼层和方向。')
     return
@@ -180,6 +191,24 @@ function editYards(sid, links) {
     return el
   }
   const deck = layers.find((p) => p.id === v.dock)
+  if (!rail) {
+    const duplicate = (withRails) => {
+      act(() => {
+        state.id = copyDeck113(area, v, withRails).id
+      })
+      $('plan').focus({ preventScroll: true })
+      const sheet = $('plan').parentElement
+      const dupe = area.layers.find((o) => o.id === state.id)
+      if (dupe && sheet)
+        sheet.scrollTop =
+          ((dupe.y + Number($('plan').dataset.origin || 0)) * $('plan').clientWidth) / 800 -
+          sheet.clientHeight / 2
+    }
+    const actions = bar(panel)
+    button(actions, '复制站台', () => duplicate(false)).id = 'duplicateDeck113'
+    if (layers.some((o) => o.dock === v.id))
+      button(actions, '连同线路复制', () => duplicate(true)).id = 'duplicateAll113'
+  }
   if (rail) {
     const slots = [['', '自由放置']]
     for (const p of layers.filter((p) => p.kind === 'deck'))
@@ -188,7 +217,13 @@ function editYards(sid, links) {
         if (!clash)
           slots.push([
             p.id + ':' + side,
-            p.name + ' · ' + (side < 0 ? 'A 面' : 'B 面') + ' · ' + floor112(p.level),
+            (p.customName ? p.name : p.shape) +
+              ' · ' +
+              (side < 0 ? 'A 面' : 'B 面') +
+              ' ' +
+              ((side < 0 ? p.a : p.b) ? deckNo(side < 0 ? p.a : p.b) : p.name) +
+              ' · ' +
+              floor112(p.level),
           ])
       }
     control(panel, '贴附站台', deck ? v.dock + ':' + v.side : '', slots, (val) =>
@@ -203,8 +238,8 @@ function editYards(sid, links) {
         if (!v.customName) v.name = id ? dockTitle(layers, v) + '线路' : '线路 ' + v.id.slice(1)
       }),
     )
-    if (deck) label(panel, '跟随站台移动和旋转。直接拖动线路可解除贴附。')
-    else label(panel, '可选择空闲站台面，也可保留为独立线路。')
+    if (deck) label(panel, '跟随站台移动与旋转。拖离站台或按住 Option / Alt 拖动可分离。')
+    else label(panel, '拖至同层空闲站台面可自动贴附，也可在此指定站台面。')
     field(
       'num',
       '服务线路',

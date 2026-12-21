@@ -27,6 +27,14 @@ const guide112 = [
   [
     '车站结构',
     [
+      [
+        '按楼层或叠层查看',
+        '按楼层时各层分区显示，可单选楼层。叠层时各层共用坐标，高层压在低层上。被遮住的图层可从左侧选择。',
+      ],
+      [
+        '吸附和复制',
+        '线路靠近同层空闲站台面会吸附，按住 Option 或 Alt 可自由移动。选中站台按 ⌘ D 或 Ctrl D 复制，也可以选择连同线路复制。',
+      ],
       ['按站场布置', '首次打开车站时会生成基础布局。可以删除所有图层从空白开始，也可以为其他区域新建站场。'],
       [
         '站台和线路分别编辑',
@@ -141,6 +149,15 @@ window.addEventListener(
       e.preventDefault()
       e.stopImmediatePropagation()
       if (!e.repeat) $('deleteLayer112')?.click()
+      return
+    }
+    if (!$('structure').hidden && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd') {
+      const action = $('duplicateDeck113')
+      if (action) {
+        e.preventDefault()
+        e.stopImmediatePropagation()
+        if (!e.repeat) action.click()
+      }
       return
     }
     if (e.key === '?') {

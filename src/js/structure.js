@@ -102,7 +102,8 @@ function showStation(id) {
   if (index.has(id)) pick.value = id
   const links = index.get(pick.value)
   $('plan').hidden = !links
-  for (const id of ['newYard', 'addDeck', 'addRail', 'floorView', 'yardPick']) $(id).disabled = !links
+  for (const id of ['newYard', 'floors113', 'overlay113', 'addDeck', 'addRail', 'floorView', 'yardPick'])
+    $(id).disabled = !links
   if (!links) {
     for (const id of ['yardInfo', 'layerList', 'layerFields', 'layerCount']) $(id).replaceChildren()
     $('yardStatus').textContent = '请先在首页保存线路及车站。'

@@ -2,7 +2,7 @@
 const floor112 = (n) => (+n === 0 ? 'G' : n > 0 ? n + 'F' : 'B' + Math.abs(n))
 const yardLevels = (layers) => [...new Set(layers.map((v) => v.level))].sort((a, b) => b - a)
 const deckNo = (n) => String(n || '').replace(/站台$/, '') + '站台'
-const deckTitle = (v) => [v.a, v.b].filter(Boolean).map(deckNo).join(' / ') || '未编号站台'
+const deckTitle = (v) => [v.a, v.b].filter(Boolean).map(deckNo).join(' · ') || '未编号站台'
 function dockTitle(layers, v) {
   const p = layers.find((x) => x.id === v.dock)
   if (!p) return ''
@@ -30,7 +30,10 @@ function moveDeck(layers, v) {
   for (const track of layers) if (track.dock === v.id) followDeck(layers, track)
 }
 function migrateArea(area) {
-  if (Array.isArray(area.layers)) return area.layers
+  if (Array.isArray(area.layers)) {
+    for (const v of area.layers) if (v.kind === 'deck' && !v.customName) v.name = deckTitle(v)
+    return area.layers
+  }
   area.layers = []
   area.serial = 0
   for (const p of area.platforms || []) {
@@ -43,7 +46,7 @@ function migrateArea(area) {
         shape: faces.length > 1 ? '岛式' : p.type,
         a: pair && i === 0 ? '' : faces[0].no,
         b: pair && i === 0 ? faces[0].no : faces[1]?.no || '',
-        name: faces.map((f) => deckNo(f.no)).join(' / '),
+        name: faces.map((f) => deckNo(f.no)).join(' · '),
       })
       return deck
     }
@@ -84,17 +87,24 @@ function yardScene(area, state, select, finished) {
   const canvas = $('plan'),
     layers = area.layers,
     all = state.floor === 'all'
+  const overlay = state.overlay && all
   const levels = all ? yardLevels(layers) : [+state.floor]
   const offsets = new Map()
   let height = 0
-  for (const n of levels) {
-    const items = layers.filter((v) => v.level === n)
+  if (overlay && levels.length) {
     const pad = (v) => Math.abs(Math.sin((v.angle * Math.PI) / 180)) * 212 + 42
-    const top = Math.min(0, ...items.map((v) => v.y - pad(v)))
-    offsets.set(n, height + 44 - top)
-    height +=
-      Math.max(all && levels.length > 1 ? 230 : 460, ...items.map((v) => v.y + pad(v) + 55)) - top + 44
-  }
+    const origin = 44 - Math.min(0, ...layers.map((v) => v.y - pad(v)))
+    for (const n of levels) offsets.set(n, origin)
+    height = origin + Math.max(460, ...layers.map((v) => v.y + pad(v) + 55))
+  } else
+    for (const n of levels) {
+      const items = layers.filter((v) => v.level === n)
+      const pad = (v) => Math.abs(Math.sin((v.angle * Math.PI) / 180)) * 212 + 42
+      const top = Math.min(0, ...items.map((v) => v.y - pad(v)))
+      offsets.set(n, height + 44 - top)
+      height +=
+        Math.max(all && levels.length > 1 ? 230 : 460, ...items.map((v) => v.y + pad(v) + 55)) - top + 44
+    }
   height = Math.max(440, height)
   const scale = Math.min(2, 12000 / height)
   canvas.width = 800 * scale
@@ -102,29 +112,39 @@ function yardScene(area, state, select, finished) {
   const c = canvas.getContext('2d')
   c.scale(scale, scale)
   const visible = layers.filter((v) => offsets.has(v.level))
+  if (overlay) visible.sort((a, b) => a.level - b.level)
+  canvas.dataset.origin = String(offsets.get(layers.find((v) => v.id === state.id)?.level) || 0)
   const dark = document.documentElement.dataset.theme === 'dark'
   const text = dark ? '#dce6f8' : '#475a74',
     blue = dark ? '#80b8ff' : '#1768d5'
   function paint() {
     c.clearRect(0, 0, 800, height)
     c.textBaseline = 'middle'
-    for (const n of levels) {
-      const y =
-        offsets.get(n) +
-        Math.min(
-          0,
-          ...visible
-            .filter((v) => v.level === n)
-            .map((v) => v.y - Math.abs(Math.sin((v.angle * Math.PI) / 180)) * 212 - 42),
-        ) -
-        22
+    if (overlay && levels.length) {
       c.fillStyle = dark ? '#263346' : '#ecf1f8'
-      c.fillRect(0, y - 22, 800, 40)
+      c.fillRect(0, 0, 800, 40)
       c.fillStyle = text
       c.font = font(15, 600)
       c.textAlign = 'left'
-      c.fillText(floor112(n) + (n === 0 ? '    地面层' : ''), 18, y)
-    }
+      c.fillText('叠层视图　' + levels.map(floor112).join('  ›  ') + '　 ·　上层至下层', 18, 20, 760)
+    } else
+      for (const n of levels) {
+        const y =
+          offsets.get(n) +
+          Math.min(
+            0,
+            ...visible
+              .filter((v) => v.level === n)
+              .map((v) => v.y - Math.abs(Math.sin((v.angle * Math.PI) / 180)) * 212 - 42),
+          ) -
+          22
+        c.fillStyle = dark ? '#263346' : '#ecf1f8'
+        c.fillRect(0, y - 22, 800, 40)
+        c.fillStyle = text
+        c.font = font(15, 600)
+        c.textAlign = 'left'
+        c.fillText(floor112(n) + (n === 0 ? '    地面层' : ''), 18, y)
+      }
     if (!visible.length) {
       c.textAlign = 'center'
       c.font = font(17, 500)
@@ -136,6 +156,7 @@ function yardScene(area, state, select, finished) {
         w = rail ? 416 : 362,
         h = rail ? 32 : 54
       c.save()
+      if (overlay && levels.length > 1) c.globalAlpha = v.level === levels[0] ? 0.88 : 0.75
       c.translate(v.x, v.y + offsets.get(v.level))
       c.rotate((v.angle * Math.PI) / 180)
       const color = rail ? d.colors[v.num] || '#526781' : dark ? '#394b65' : '#e0e8f3'
@@ -164,7 +185,7 @@ function yardScene(area, state, select, finished) {
         ]
           .filter(Boolean)
           .join('  ·  ')
-        c.fillText(label, 0, 0, 356)
+        label113(c, v, label, 0, 0, 356, 15, 600)
         if (v.dir !== 'right') c.fillText('◀', -190, 0)
         if (v.dir !== 'left') c.fillText('▶', 190, 0)
         if (v.track !== '正线') {
@@ -177,14 +198,23 @@ function yardScene(area, state, select, finished) {
           c.setLineDash([])
         }
       } else {
-        c.fillText(v.name, 0, -8, 335)
-        c.font = font(13, 500)
-        c.fillText(
-          [v.shape, v.a && 'A 面 ' + deckNo(v.a), v.b && 'B 面 ' + deckNo(v.b)].filter(Boolean).join('    '),
-          0,
-          12,
-          335,
-        )
+        paintPlatform113(c, v, c.fillStyle, blue)
+      }
+      if (overlay && levels.length > 1) {
+        c.save()
+        c.translate(-w / 2 - 17, 0)
+        c.rotate((-v.angle * Math.PI) / 180)
+        c.globalAlpha = 1
+        c.fillStyle = dark ? '#acbcd3' : '#425572'
+        c.fillRect(-15, -10, 30, 20)
+        c.fillStyle = dark ? '#0c1828' : 'white'
+        c.font = font(12, 600)
+        c.fillText(floor112(v.level), 0, 0, 28)
+        c.restore()
+      }
+      if (drag?.slot?.p === v) {
+        c.fillStyle = '#14b886'
+        c.fillRect(-180, drag.slot.side * 25 - 2, 360, 4)
       }
       if (state.id === v.id) {
         c.strokeStyle = blue
@@ -233,14 +263,21 @@ function yardScene(area, state, select, finished) {
       if (Math.hypot(x - drag.x, y - drag.y) < 4) return
       checkpoint()
       drag.started = true
-      v.dock = ''
-      if (v.kind === 'rail' && !v.customName) v.name = '线路 ' + v.id.slice(1)
     }
     const t = (v.angle * Math.PI) / 180,
       limit = Math.abs(Math.cos(t)) * 210 + Math.abs(Math.sin(t)) * 65
-    v.x = Math.max(limit, Math.min(800 - limit, ox + x - drag.x))
-    v.y = Math.max(70, Math.min(Math.max(oy, 460), oy + y - drag.y))
-    if (v.kind === 'deck') moveDeck(layers, v)
+    const px = Math.max(limit, Math.min(800 - limit, ox + x - drag.x))
+    const py = Math.max(55, Math.min(Math.max(oy, height - offsets.get(v.level) - 35), oy + y - drag.y))
+    if (v.kind === 'deck') {
+      v.x = px
+      v.y = py
+      moveDeck(layers, v)
+    } else {
+      drag.slot = railDrag113(layers, v, px, py, e.altKey)
+      $('yardStatus').textContent = drag.slot
+        ? '已吸附 · ' + drag.slot.p.name + ' · ' + (drag.slot.side < 0 ? 'A 面' : 'B 面')
+        : '自由移动 · 靠近同层空闲站台面可吸附'
+    }
     paint()
   }
   canvas.onpointerup =

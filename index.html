@@ -1,4 +1,4 @@
-<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>导视工坊 V1.1.2</title>
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>导视工坊 V1.1.3</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font:13px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#20252c;min-width:920px}
@@ -958,6 +958,33 @@ header {
 #structure .yardSide .toolrow button {
   padding: 8px 4px;
 }
+.mode113 {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--soft);
+}
+#structure .mode113 button {
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 10px;
+  border: none;
+  font-weight: 500;
+}
+#structure .mode113 button[aria-pressed='true'] {
+  background: var(--surface);
+  box-shadow: 0 1px 3px #16295024;
+  color: var(--accent);
+  font-weight: 600;
+}
+#structure #duplicateDeck113,
+#structure #duplicateAll113 {
+  background: var(--pale);
+  border: 0;
+  color: var(--accent);
+  font-weight: 600;
+}
 </style>
 <body class=hub><header><b>导视工坊</b><span id=appVersion></span><button id=homeBtn>首页</button><button id=stations110>车站</button><button id=manage>项目</button><button id=back>画布</button><button id=overviewBtn>总览</button><select class=editor id=current></select><div class=grow></div><small id=saved110></small><span id=tip></span><button class=editor id=undo>↶ 撤销</button><button class=editor id=redo>↷ 重做</button><button id=openFile>打开</button><input hidden id=file type=file accept=".json"><button id=save>保存工程</button><button class=editor id=batchEditor>批量导出</button><button id=exportBtn class="editor primary">导出透明 PNG ↓</button><select id=appearance aria-label="外观模式" title="切换外观模式"><option value=system>跟随系统</option><option value=light>白昼模式</option><option value=dark>暗夜模式</option></select></header>
 <div id=home><div id=hub><div class=row><h1 class=grow>线路与车站</h1><button id=help111>操作指南</button><button id=resetAll>清除所有</button><button class=primary id=blank>＋ 新建空白导视</button></div><small>按行车顺序维护中英文站名。选择本站，即可生成双语站名牌或 JR 式站序图。</small>
@@ -979,7 +1006,7 @@ header {
 <div class=yardDesk>
 <div class=yardSide><details id=stationMeta><summary>站名与换乘关系</summary><div id=platforms></div></details><div id=yardInfo></div>
 <div class=yardTitle>图层 <small id=layerCount></small></div><div id=layerList></div></div>
-<div class=yardBoard><div class=yardCommands><button id=addDeck>＋ 新建站台</button><button id=addRail>＋ 新建线路</button><select id=floorView aria-label="显示楼层"></select></div>
+<div class=yardBoard><div class=yardCommands><button id=addDeck>＋ 新建站台</button><button id=addRail>＋ 新建线路</button><div class=mode113><button id=floors113 aria-pressed=true>按楼层</button><button id=overlay113 aria-pressed=false>叠层</button></div><select id=floorView aria-label="显示楼层"></select></div>
 <div class=yardPaper><canvas id=plan width=800 height=580 tabindex=0 aria-label="站场图，选中后可按删除键移除图层"></canvas></div>
 <div id=yardStatus role=status></div></div>
 <div class=yardSide><div class=yardTitle>图层属性</div><div id=layerFields></div></div></div></div>
@@ -1188,6 +1215,12 @@ const releases=[
  '线路属性可选择服务线路、股道类型、股道编号、行车方向和目的地。站台编号使用完整的「站台」字样。',
  '选中图层后可用 Delete 或 Backspace 删除。删除站台会保留线路，撤销可以恢复贴附关系。',
  '楼层从高到低分区显示，地面为 G。操作指南按使用场景分栏，快捷键独立列出，首页按钮移除问号。'
+ ]},
+ {version:'V1.1.3',date:'2026-12-21',headline:'叠层预览、站台自动吸附与复制',items:[
+ '车站结构可在按楼层与叠层之间切换。叠层视图对齐各层坐标，并将高楼层绘制在低楼层上方。左侧图层列表仍可选中被覆盖的组件。',
+ '拖动线路靠近同层、空闲的站台面时自动吸附，绿色边线提示目标。小幅移动保持贴附，按住 Option 或 Alt 拖动可临时跳过吸附。',
+ '站台两侧分别显示对应的站台号。垂直线路的文字转为自上而下的正向排版，箭头保持实际行车方向。',
+ '选中站台可单独复制，也可连同贴附的线路一起复制。副本自动分配可用站台号，保留站台类型、楼层与角度。支持撤销和重做。'
  ]}
 ]
 function showChanges(){
@@ -3178,7 +3211,8 @@ function showStation(id) {
   if (index.has(id)) pick.value = id
   const links = index.get(pick.value)
   $('plan').hidden = !links
-  for (const id of ['newYard', 'addDeck', 'addRail', 'floorView', 'yardPick']) $(id).disabled = !links
+  for (const id of ['newYard', 'floors113', 'overlay113', 'addDeck', 'addRail', 'floorView', 'yardPick'])
+    $(id).disabled = !links
   if (!links) {
     for (const id of ['yardInfo', 'layerList', 'layerFields', 'layerCount']) $(id).replaceChildren()
     $('yardStatus').textContent = '请先在首页保存线路及车站。'
@@ -3370,11 +3404,130 @@ function mergeYards(sid, other) {
   for (const a of extra) dest.push({ ...a, name: a.name + ' · ' + other })
   delete d.yards[other]
 }
+// Test distance in the platform's coordinate system, independent of its rotation.
+function findDock113(layers, rail, x, y) {
+  let best = null
+  for (const p of layers) {
+    if (p.kind !== 'deck' || p.level !== rail.level) continue
+    const a = (p.angle * Math.PI) / 180,
+      dx = x - p.x,
+      dy = y - p.y
+    const along = Math.abs(dx * Math.cos(a) + dy * Math.sin(a))
+    const normal = dy * Math.cos(a) - dx * Math.sin(a)
+    for (const side of [-1, 1]) {
+      const held = rail.dock === p.id && rail.side === side
+      const gap = Math.abs(normal - side * 46)
+      if (gap > (held ? 44 : 31) || along > (held ? 188 : 158)) continue
+      if (layers.some((r) => r !== rail && r.dock === p.id && r.side === side)) continue
+      const score = gap + along * 0.22 - (held ? 9 : 0)
+      if (!best || score < best.score) best = { p, side, score }
+    }
+  }
+  return best
+}
+function railDrag113(layers, v, x, y, free) {
+  const slot = free ? null : findDock113(layers, v, x, y)
+  if (slot) {
+    v.dock = slot.p.id
+    v.side = slot.side
+    followDeck(layers, v)
+  } else {
+    v.dock = ''
+    v.x = x
+    v.y = y
+  }
+  if (!v.customName && !v.trackNo) v.name = slot ? dockTitle(layers, v) + '线路' : '线路 ' + v.id.slice(1)
+  return slot
+}
+function copyDeck113(area, source, withRails) {
+  const layers = area.layers,
+    copy = clone(source)
+  const taken = new Set(
+    layers
+      .filter((x) => x.kind === 'deck')
+      .flatMap((x) => [x.a, x.b])
+      .map((x) => String(x).replace(/站台$/, '')),
+  )
+  for (const key of ['a', 'b']) {
+    if (!copy[key]) continue
+    let n = 1
+    while (taken.has(String(n))) n++
+    copy[key] = String(n)
+    taken.add(copy[key])
+  }
+  copy.id = 'y' + ++area.serial
+  copy.name = copy.customName ? source.name + ' 副本' : deckTitle(copy)
+  const vertical = source.angle % 180 === 90
+  const peers = layers.filter((x) => x.level === source.level)
+  let placed = false
+  if (vertical)
+    for (const delta of [150, -150, 300, -300, 450, -450]) {
+      const x = source.x + delta
+      if (x > 76 && x < 724 && peers.every((p) => Math.abs(p.x - x) > 77 || Math.abs(p.y - source.y) > 430)) {
+        copy.x = x
+        placed = true
+        break
+      }
+    }
+  if (!placed) {
+    const extent = (v) => Math.abs(Math.sin((v.angle * Math.PI) / 180)) * 208 + 68
+    copy.y = Math.max(...peers.map((v) => v.y + extent(v))) + extent(copy) + 12
+  }
+  layers.push(copy)
+  if (withRails)
+    for (const rail of layers.filter((r) => r.dock === source.id)) {
+      const r = { ...rail, id: 'y' + ++area.serial, dock: copy.id }
+      followDeck(layers, r)
+      r.name = r.customName ? r.name + ' 副本' : dockTitle(layers, r) + '线路'
+      layers.push(r)
+    }
+  return copy
+}
+function label113(c, v, value, x, y, width, size, weight = 500) {
+  const angle = ((v.angle % 360) + 360) % 360
+  c.save()
+  c.translate(x, y)
+  if (angle === 90 || angle === 270) {
+    // Individual glyphs stay upright and are read from top to bottom on both vertical orientations.
+    c.rotate((-angle * Math.PI) / 180)
+    const chars = Array.from(value.replace(/\s*·\s*/g, '·'))
+    const step = Math.min(size + 1, width / Math.max(chars.length, 1))
+    c.font = font(Math.min(size, step), weight)
+    chars.forEach((s, i) => c.fillText(s, 0, (i - (chars.length - 1) / 2) * step, size + 1))
+  } else {
+    if (angle > 90 && angle < 270) c.rotate(Math.PI)
+    c.font = font(size, weight)
+    c.fillText(value, 0, 0, width)
+  }
+  c.restore()
+}
+function paintPlatform113(c, v, color, accent) {
+  const label = v.customName ? v.name : v.shape + '站台'
+  c.fillStyle = color
+  label113(c, v, label, 0, 0, 238, 15, 600)
+  for (const side of [-1, 1]) {
+    const num = String((side < 0 ? v.a : v.b) || '').replace(/站台$/, '')
+    if (!num) continue
+    const edge = side * 16
+    c.fillStyle = accent
+    c.fillRect(-166, edge - 10, 40, 20)
+    c.fillRect(126, edge - 10, 40, 20)
+    c.fillStyle = contrast(accent)
+    for (const x of [-146, 146]) {
+      c.save()
+      c.translate(x, edge)
+      c.rotate((-v.angle * Math.PI) / 180)
+      c.font = font(15, 700)
+      c.fillText(num, 0, 0, v.angle % 180 ? 18 : 36)
+      c.restore()
+    }
+  }
+}
 // Positions are local to a floor. Attachments are resolved from stable layer IDs.
 const floor112 = (n) => (+n === 0 ? 'G' : n > 0 ? n + 'F' : 'B' + Math.abs(n))
 const yardLevels = (layers) => [...new Set(layers.map((v) => v.level))].sort((a, b) => b - a)
 const deckNo = (n) => String(n || '').replace(/站台$/, '') + '站台'
-const deckTitle = (v) => [v.a, v.b].filter(Boolean).map(deckNo).join(' / ') || '未编号站台'
+const deckTitle = (v) => [v.a, v.b].filter(Boolean).map(deckNo).join(' · ') || '未编号站台'
 function dockTitle(layers, v) {
   const p = layers.find((x) => x.id === v.dock)
   if (!p) return ''
@@ -3402,7 +3555,10 @@ function moveDeck(layers, v) {
   for (const track of layers) if (track.dock === v.id) followDeck(layers, track)
 }
 function migrateArea(area) {
-  if (Array.isArray(area.layers)) return area.layers
+  if (Array.isArray(area.layers)) {
+    for (const v of area.layers) if (v.kind === 'deck' && !v.customName) v.name = deckTitle(v)
+    return area.layers
+  }
   area.layers = []
   area.serial = 0
   for (const p of area.platforms || []) {
@@ -3415,7 +3571,7 @@ function migrateArea(area) {
         shape: faces.length > 1 ? '岛式' : p.type,
         a: pair && i === 0 ? '' : faces[0].no,
         b: pair && i === 0 ? faces[0].no : faces[1]?.no || '',
-        name: faces.map((f) => deckNo(f.no)).join(' / '),
+        name: faces.map((f) => deckNo(f.no)).join(' · '),
       })
       return deck
     }
@@ -3456,17 +3612,24 @@ function yardScene(area, state, select, finished) {
   const canvas = $('plan'),
     layers = area.layers,
     all = state.floor === 'all'
+  const overlay = state.overlay && all
   const levels = all ? yardLevels(layers) : [+state.floor]
   const offsets = new Map()
   let height = 0
-  for (const n of levels) {
-    const items = layers.filter((v) => v.level === n)
+  if (overlay && levels.length) {
     const pad = (v) => Math.abs(Math.sin((v.angle * Math.PI) / 180)) * 212 + 42
-    const top = Math.min(0, ...items.map((v) => v.y - pad(v)))
-    offsets.set(n, height + 44 - top)
-    height +=
-      Math.max(all && levels.length > 1 ? 230 : 460, ...items.map((v) => v.y + pad(v) + 55)) - top + 44
-  }
+    const origin = 44 - Math.min(0, ...layers.map((v) => v.y - pad(v)))
+    for (const n of levels) offsets.set(n, origin)
+    height = origin + Math.max(460, ...layers.map((v) => v.y + pad(v) + 55))
+  } else
+    for (const n of levels) {
+      const items = layers.filter((v) => v.level === n)
+      const pad = (v) => Math.abs(Math.sin((v.angle * Math.PI) / 180)) * 212 + 42
+      const top = Math.min(0, ...items.map((v) => v.y - pad(v)))
+      offsets.set(n, height + 44 - top)
+      height +=
+        Math.max(all && levels.length > 1 ? 230 : 460, ...items.map((v) => v.y + pad(v) + 55)) - top + 44
+    }
   height = Math.max(440, height)
   const scale = Math.min(2, 12000 / height)
   canvas.width = 800 * scale
@@ -3474,29 +3637,39 @@ function yardScene(area, state, select, finished) {
   const c = canvas.getContext('2d')
   c.scale(scale, scale)
   const visible = layers.filter((v) => offsets.has(v.level))
+  if (overlay) visible.sort((a, b) => a.level - b.level)
+  canvas.dataset.origin = String(offsets.get(layers.find((v) => v.id === state.id)?.level) || 0)
   const dark = document.documentElement.dataset.theme === 'dark'
   const text = dark ? '#dce6f8' : '#475a74',
     blue = dark ? '#80b8ff' : '#1768d5'
   function paint() {
     c.clearRect(0, 0, 800, height)
     c.textBaseline = 'middle'
-    for (const n of levels) {
-      const y =
-        offsets.get(n) +
-        Math.min(
-          0,
-          ...visible
-            .filter((v) => v.level === n)
-            .map((v) => v.y - Math.abs(Math.sin((v.angle * Math.PI) / 180)) * 212 - 42),
-        ) -
-        22
+    if (overlay && levels.length) {
       c.fillStyle = dark ? '#263346' : '#ecf1f8'
-      c.fillRect(0, y - 22, 800, 40)
+      c.fillRect(0, 0, 800, 40)
       c.fillStyle = text
       c.font = font(15, 600)
       c.textAlign = 'left'
-      c.fillText(floor112(n) + (n === 0 ? '    地面层' : ''), 18, y)
-    }
+      c.fillText('叠层视图　' + levels.map(floor112).join('  ›  ') + '　 ·　上层至下层', 18, 20, 760)
+    } else
+      for (const n of levels) {
+        const y =
+          offsets.get(n) +
+          Math.min(
+            0,
+            ...visible
+              .filter((v) => v.level === n)
+              .map((v) => v.y - Math.abs(Math.sin((v.angle * Math.PI) / 180)) * 212 - 42),
+          ) -
+          22
+        c.fillStyle = dark ? '#263346' : '#ecf1f8'
+        c.fillRect(0, y - 22, 800, 40)
+        c.fillStyle = text
+        c.font = font(15, 600)
+        c.textAlign = 'left'
+        c.fillText(floor112(n) + (n === 0 ? '    地面层' : ''), 18, y)
+      }
     if (!visible.length) {
       c.textAlign = 'center'
       c.font = font(17, 500)
@@ -3508,6 +3681,7 @@ function yardScene(area, state, select, finished) {
         w = rail ? 416 : 362,
         h = rail ? 32 : 54
       c.save()
+      if (overlay && levels.length > 1) c.globalAlpha = v.level === levels[0] ? 0.88 : 0.75
       c.translate(v.x, v.y + offsets.get(v.level))
       c.rotate((v.angle * Math.PI) / 180)
       const color = rail ? d.colors[v.num] || '#526781' : dark ? '#394b65' : '#e0e8f3'
@@ -3536,7 +3710,7 @@ function yardScene(area, state, select, finished) {
         ]
           .filter(Boolean)
           .join('  ·  ')
-        c.fillText(label, 0, 0, 356)
+        label113(c, v, label, 0, 0, 356, 15, 600)
         if (v.dir !== 'right') c.fillText('◀', -190, 0)
         if (v.dir !== 'left') c.fillText('▶', 190, 0)
         if (v.track !== '正线') {
@@ -3549,14 +3723,23 @@ function yardScene(area, state, select, finished) {
           c.setLineDash([])
         }
       } else {
-        c.fillText(v.name, 0, -8, 335)
-        c.font = font(13, 500)
-        c.fillText(
-          [v.shape, v.a && 'A 面 ' + deckNo(v.a), v.b && 'B 面 ' + deckNo(v.b)].filter(Boolean).join('    '),
-          0,
-          12,
-          335,
-        )
+        paintPlatform113(c, v, c.fillStyle, blue)
+      }
+      if (overlay && levels.length > 1) {
+        c.save()
+        c.translate(-w / 2 - 17, 0)
+        c.rotate((-v.angle * Math.PI) / 180)
+        c.globalAlpha = 1
+        c.fillStyle = dark ? '#acbcd3' : '#425572'
+        c.fillRect(-15, -10, 30, 20)
+        c.fillStyle = dark ? '#0c1828' : 'white'
+        c.font = font(12, 600)
+        c.fillText(floor112(v.level), 0, 0, 28)
+        c.restore()
+      }
+      if (drag?.slot?.p === v) {
+        c.fillStyle = '#14b886'
+        c.fillRect(-180, drag.slot.side * 25 - 2, 360, 4)
       }
       if (state.id === v.id) {
         c.strokeStyle = blue
@@ -3605,14 +3788,21 @@ function yardScene(area, state, select, finished) {
       if (Math.hypot(x - drag.x, y - drag.y) < 4) return
       checkpoint()
       drag.started = true
-      v.dock = ''
-      if (v.kind === 'rail' && !v.customName) v.name = '线路 ' + v.id.slice(1)
     }
     const t = (v.angle * Math.PI) / 180,
       limit = Math.abs(Math.cos(t)) * 210 + Math.abs(Math.sin(t)) * 65
-    v.x = Math.max(limit, Math.min(800 - limit, ox + x - drag.x))
-    v.y = Math.max(70, Math.min(Math.max(oy, 460), oy + y - drag.y))
-    if (v.kind === 'deck') moveDeck(layers, v)
+    const px = Math.max(limit, Math.min(800 - limit, ox + x - drag.x))
+    const py = Math.max(55, Math.min(Math.max(oy, height - offsets.get(v.level) - 35), oy + y - drag.y))
+    if (v.kind === 'deck') {
+      v.x = px
+      v.y = py
+      moveDeck(layers, v)
+    } else {
+      drag.slot = railDrag113(layers, v, px, py, e.altKey)
+      $('yardStatus').textContent = drag.slot
+        ? '已吸附 · ' + drag.slot.p.name + ' · ' + (drag.slot.side < 0 ? 'A 面' : 'B 面')
+        : '自由移动 · 靠近同层空闲站台面可吸附'
+    }
     paint()
   }
   canvas.onpointerup =
@@ -3672,6 +3862,16 @@ function editYards(sid, links) {
   const names = areas.map((a, i) => [i, a.name])
   choose(pick, names, state.area)
   choose(floor, [['all', '全部楼层'], ...levels.map((z) => [z, floor112(z)])], state.floor)
+  const mode = (overlay) => {
+    state.overlay = overlay
+    state.floor = 'all'
+    redraw()
+  }
+  $('floors113').onclick = () => mode(false)
+  $('overlay113').onclick = () => mode(true)
+  $('overlay113').setAttribute('aria-pressed', String(!!state.overlay))
+  $('floors113').setAttribute('aria-pressed', String(!state.overlay))
+  floor.hidden = !!state.overlay
   pick.onchange = () => {
     state.area = +pick.value
     state.id = null
@@ -3735,7 +3935,7 @@ function editYards(sid, links) {
         while (nums.has(String(id)) || nums.has(String(id + 1))) id += 2
         item.a = String(id)
         item.b = String(id + 1)
-        item.name = deckNo(id) + ' / ' + deckNo(id + 1)
+        item.name = deckTitle(item)
       } else {
         while (layers.some((p) => p.name === '线路 ' + id)) id++
         item.name = '线路 ' + id
@@ -3766,7 +3966,8 @@ function editYards(sid, links) {
   }
   const draw = () => yardScene(area, state, select, save)
   draw()
-  status.textContent = '选中图层后按 Delete 或 Backspace 删除　·　⌘ / Ctrl Z 撤销'
+  status.textContent =
+    (v ? floor112(v.level) + '　·　' : '') + '拖到同层站台旁自动吸附　·　按住 Option / Alt 自由拖动'
   if (!v) {
     label(panel, '选择图层以编辑名称、楼层和方向。')
     return
@@ -3809,6 +4010,24 @@ function editYards(sid, links) {
     return el
   }
   const deck = layers.find((p) => p.id === v.dock)
+  if (!rail) {
+    const duplicate = (withRails) => {
+      act(() => {
+        state.id = copyDeck113(area, v, withRails).id
+      })
+      $('plan').focus({ preventScroll: true })
+      const sheet = $('plan').parentElement
+      const dupe = area.layers.find((o) => o.id === state.id)
+      if (dupe && sheet)
+        sheet.scrollTop =
+          ((dupe.y + Number($('plan').dataset.origin || 0)) * $('plan').clientWidth) / 800 -
+          sheet.clientHeight / 2
+    }
+    const actions = bar(panel)
+    button(actions, '复制站台', () => duplicate(false)).id = 'duplicateDeck113'
+    if (layers.some((o) => o.dock === v.id))
+      button(actions, '连同线路复制', () => duplicate(true)).id = 'duplicateAll113'
+  }
   if (rail) {
     const slots = [['', '自由放置']]
     for (const p of layers.filter((p) => p.kind === 'deck'))
@@ -3817,7 +4036,13 @@ function editYards(sid, links) {
         if (!clash)
           slots.push([
             p.id + ':' + side,
-            p.name + ' · ' + (side < 0 ? 'A 面' : 'B 面') + ' · ' + floor112(p.level),
+            (p.customName ? p.name : p.shape) +
+              ' · ' +
+              (side < 0 ? 'A 面' : 'B 面') +
+              ' ' +
+              ((side < 0 ? p.a : p.b) ? deckNo(side < 0 ? p.a : p.b) : p.name) +
+              ' · ' +
+              floor112(p.level),
           ])
       }
     control(panel, '贴附站台', deck ? v.dock + ':' + v.side : '', slots, (val) =>
@@ -3832,8 +4057,8 @@ function editYards(sid, links) {
         if (!v.customName) v.name = id ? dockTitle(layers, v) + '线路' : '线路 ' + v.id.slice(1)
       }),
     )
-    if (deck) label(panel, '跟随站台移动和旋转。直接拖动线路可解除贴附。')
-    else label(panel, '可选择空闲站台面，也可保留为独立线路。')
+    if (deck) label(panel, '跟随站台移动与旋转。拖离站台或按住 Option / Alt 拖动可分离。')
+    else label(panel, '拖至同层空闲站台面可自动贴附，也可在此指定站台面。')
     field(
       'num',
       '服务线路',
@@ -3952,6 +4177,14 @@ const guide112 = [
   [
     '车站结构',
     [
+      [
+        '按楼层或叠层查看',
+        '按楼层时各层分区显示，可单选楼层。叠层时各层共用坐标，高层压在低层上。被遮住的图层可从左侧选择。',
+      ],
+      [
+        '吸附和复制',
+        '线路靠近同层空闲站台面会吸附，按住 Option 或 Alt 可自由移动。选中站台按 ⌘ D 或 Ctrl D 复制，也可以选择连同线路复制。',
+      ],
       ['按站场布置', '首次打开车站时会生成基础布局。可以删除所有图层从空白开始，也可以为其他区域新建站场。'],
       [
         '站台和线路分别编辑',
@@ -4066,6 +4299,15 @@ window.addEventListener(
       e.preventDefault()
       e.stopImmediatePropagation()
       if (!e.repeat) $('deleteLayer112')?.click()
+      return
+    }
+    if (!$('structure').hidden && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd') {
+      const action = $('duplicateDeck113')
+      if (action) {
+        e.preventDefault()
+        e.stopImmediatePropagation()
+        if (!e.repeat) action.click()
+      }
       return
     }
     if (e.key === '?') {

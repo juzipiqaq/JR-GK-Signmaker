@@ -121,6 +121,33 @@ removeLayer(a,track);removeLayer(a,b)
 assert(migrateArea(clone(a)).length===0,'deleted default layers stay empty')
 }
 {
+ const area={serial:0,layers:[]},deck=layer112(area,'deck',1,400,300)
+ Object.assign(deck,{a:'1',b:'2',name:'岛式站台'})
+ const r=layer112(area,'rail',1,200,100),r2=layer112(area,'rail',0,300,300)
+ for(let a=0;a<360;a+=45){
+  deck.angle=a
+  const t=a*Math.PI/180
+  railDrag113(area.layers,r,400+Math.sin(t)*51,300-Math.cos(t)*51,false)
+  assert(r.dock===deck.id&&r.side===-1&&r.angle===a,'snap deck at '+a)
+ }
+ assert(!findDock113(area.layers,r2,r.x,r.y),'no snap across levels')
+ r2.level=1
+ assert(!findDock113(area.layers,r2,r.x,r.y),'occupied side protected')
+ railDrag113(area.layers,r,r.x,r.y,true)
+ assert(!r.dock,'bypass snapping')
+ deck.angle=270
+ railDrag113(area.layers,r,444,300,false)
+ assert(r.dock===deck.id&&r.side===1&&dockTitle(area.layers,r)==='2站台','opposite face after rotation')
+ const copy=copyDeck113(area,deck,true)
+ assert(copy.a==='3'&&copy.b==='4'&&copy.angle===270&&area.layers.at(-1).dock===copy.id,'copy with attached line')
+ const empty=copyDeck113(area,deck,false)
+ assert(!area.layers.some(o=>o.dock===empty.id)&&empty.a==='5','copy only deck')
+ const glyphs=[]
+ const mock={save(){},restore(){},translate(){},rotate(){},fillText(ch,x,y){glyphs.push([ch,y])}}
+ label113(mock,deck,'上行',0,0,200,15)
+ assert(glyphs.length===2&&glyphs[0][1]<glyphs[1][1],'vertical text reads top to bottom')
+}
+{
 adopt(clone(oldProject));load(18);d.keep=true;load(25);overview()
 globalThis.TextEncoder=class{encode(s){return Uint8Array.from(unescape(encodeURIComponent(s)),x=>x.charCodeAt(0))}}
 globalThis.Blob=class{constructor(parts){this.parts=parts}}

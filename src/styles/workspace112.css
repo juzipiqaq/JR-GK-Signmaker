@@ -362,3 +362,30 @@
 #structure .yardSide .toolrow button {
   padding: 8px 4px;
 }
+.mode113 {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--soft);
+}
+#structure .mode113 button {
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 10px;
+  border: none;
+  font-weight: 500;
+}
+#structure .mode113 button[aria-pressed='true'] {
+  background: var(--surface);
+  box-shadow: 0 1px 3px #16295024;
+  color: var(--accent);
+  font-weight: 600;
+}
+#structure #duplicateDeck113,
+#structure #duplicateAll113 {
+  background: var(--pale);
+  border: 0;
+  color: var(--accent);
+  font-weight: 600;
+}
