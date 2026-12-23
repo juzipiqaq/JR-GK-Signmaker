@@ -1,7 +1,24 @@
 {
-function paint(model=d){let cc=cv.getContext('2d'),texts=[],rects=[],arcs=[];cc.fillText=(...v)=>texts.push([cc.fillStyle,...v]);cc.fillRect=(...v)=>rects.push([cc.fillStyle,...v]);cc.arc=(...v)=>arcs.push(v);return {...renderSign(model,cv,cc),texts,rects,arcs}}
+function paint(model=d){let cc=cv.getContext('2d'),texts=[],rects=[],arcs=[];cc.fillText=(...v)=>texts.push(Object.assign([cc.fillStyle,...v],{align:cc.textAlign}));cc.fillRect=(...v)=>rects.push([cc.fillStyle,...v]);cc.arc=(...v)=>arcs.push(v);return {...renderSign(model,cv,cc),texts,rects,arcs}}
 function setF(label,v){let b=$('fields').children.find(b=>b['aria-label']===label);if(!b)throw Error(label);b.value=v;b.oninput();b.onchange?.()}
 adopt(clone(oldProject))
+{
+ const color='#ec3642'
+ for(const side of ['left','right']){
+  const o={...platform(side,'1'),lineCN:'1号线',lineEN:'Line 1',dark:true}
+  const model={...d,colors:{1:color},a:[o],w:3,h:70}
+  const out=paint(model),stripe=out.rects.find(r=>r[0]===color)
+  const labels=out.texts.filter(t=>[o.lineCN,o.lineEN].includes(t[1]))
+  const target=side==='left'?stripe[1]-12:stripe[1]+BAND+12
+  assert(labels.length===2&&labels.every(t=>Math.abs(t[2]-target)<.001&&t.align===(side==='left'?'right':'left')),'line labels face band '+side)
+  o.dark=false
+  assert(paint(model).texts.every(t=>t[0]==='#ffffff'),'line background stays white '+side)
+  o.textMode='contrast'
+  assert(paint(model).texts.every(t=>t[0]==='#000000'),'optional contrast '+side)
+  o.textMode='custom';o.textColor='#12aaff';o.dark=true
+  assert(paint(model).texts.every(t=>t[0]==='#12aaff'),'custom color on gray '+side)
+ }
+}
 for(let k=2;k<=21;k++){
  load(k);for(let i=0;i<d.a.length;i++){sel=i;ui()}
  let v=paint();if(!v.layout.every(x=>x.start>=-1e-6&&x.end<=1.00001)||v.texts.some(a=>a[1]===undefined||!Number.isFinite(a[2]+a[3])||a[4]<=0))throw Error('layout '+k+JSON.stringify(v.texts))

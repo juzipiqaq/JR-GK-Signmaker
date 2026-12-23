@@ -45,8 +45,9 @@ if([1,2,5,6,7,13,14,16,17].includes(o.t)||o.paint){
  const bg=o.paint|| (o.bg==='line'?d.colors[o.fillLine]||o.fillColor||color:fills[o.bg]||fills.white)
  rect(x,0,w+.01,100,bg);ink=contrast(bg)
 }
+if([1,2,3,4,5,13,16].includes(o.t))ink=textInk(o,ink,o.paint||([3,4].includes(o.t)?fills.yellow:fills[o.bg]||fills.white))
 if(o.t===9){
-let bg=o.paint||(o.inside?fills.yellow:fills.green);ink=contrast(bg);rect(x,0,w,100,bg)
+let bg=o.paint||(o.inside?fills.yellow:fills.green);ink=textInk(o,contrast(bg),bg);rect(x,0,w,100,bg)
 let lane=w/Number(o.lanes)
 if(+o.lanes>1){
 rect(x,34,w,66,fills.gray)
@@ -134,12 +135,12 @@ big(o.code||'1',start,nw,'left');pair(o.inside?'出口':'入口',o.inside?'Exit'
  c.restore();ink=baseInk
 }else if(o.t===10){
  const left=o.side!=='right',sign=left?1:-1,edge=left?x:x+w
- const plate=o.paint||(o.dark||o.hall?fills.gray:color);rect(x,0,w,100,plate);ink=contrast(plate)
+ const plate=o.paint||(o.dark||o.hall?fills.gray:color);rect(x,0,w,100,plate);ink=textInk(o,o.paint?contrast(plate):'#ffffff',plate)
  const tw=Math.min(numberWidth(o.track),w*.22),gap=12
  big(o.track,edge+sign*(13+tw/2),tw)
  const cn=o.lineCN||'线路',en=o.lineEN||'Line',hasDest=!!(o.cn||o.en)
  const space=w-tw-40-(o.dark?BAND+gap:0)
- const lw=Math.min(space*(hasDest ? .49 : 1),Math.max(65,measure(cn,29),measure(en,19)))
+ const lw=Math.min(space*(hasDest ? .49 : 1),Math.max(65,measure(cn,DESIGN.cn),measure(en,DESIGN.en)))
  const dw=Math.max(1,space-lw-gap)
  const align=left?'left':'right'
  let linePos=edge+sign*(tw+23)
@@ -151,7 +152,9 @@ big(o.code||'1',start,nw,'left');pair(o.inside?'出口':'入口',o.inside?'Exit'
   pair(cn,en,titlePos,limit,left?'right':'left')
   pair(o.cn,o.en,desPos,w*.46-20,align)
  }else{
-  pair(cn,en,linePos,lw,align)
+  // Both lines share the edge facing the stripe, even when the English name is shorter.
+  if(o.dark)pair(cn,en,linePos+sign*lw,lw,left?'right':'left')
+  else pair(cn,en,linePos,lw,align)
   let dp=linePos+sign*(lw+gap)
   if(o.dark){rect(left?dp:dp-BAND,20,BAND,80,color);dp+=sign*(BAND+gap)}
   pair(o.cn,o.en,dp,dw,align)

@@ -1,4 +1,4 @@
-<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>导视工坊 V1.1.3</title>
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>导视工坊 V1.1.4</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font:13px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#20252c;min-width:920px}
@@ -1109,6 +1109,13 @@ function contrast(hex) {
     .map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4))
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.179 ? '#000000' : 'white'
 }
+function textInk(item, fallback, background) {
+  if (item.textMode === 'white') return '#ffffff'
+  if (item.textMode === 'black') return '#000000'
+  if (item.textMode === 'custom' && /^#[a-f0-9]{6}$/i.test(item.textColor)) return item.textColor
+  if (item.textMode === 'contrast' && background) return contrast(background)
+  return fallback
+}
 function fitLabel(c, s, x, y, max, mode) {
   if (!s || max <= 0) return
   const measured = c.measureText(String(s)).width
@@ -1221,6 +1228,11 @@ const releases=[
  '拖动线路靠近同层、空闲的站台面时自动吸附，绿色边线提示目标。小幅移动保持贴附，按住 Option 或 Alt 拖动可临时跳过吸附。',
  '站台两侧分别显示对应的站台号。垂直线路的文字转为自上而下的正向排版，箭头保持实际行车方向。',
  '选中站台可单独复制，也可连同贴附的线路一起复制。副本自动分配可用站台号，保留站台类型、楼层与角度。支持撤销和重做。'
+ ]},
+ {version:'V1.1.4',date:'2026-12-22',headline:'站台方向排版与文字配色',items:[
+ 'JR 深灰底站台方向组件的中英文线路名靠色带对齐，左右镜像布局保持一致。',
+ '线路色和 JR 深灰底默认使用白字，切换底色不再根据线路亮度自动变成黑字。',
+ '组件属性新增文字颜色，可选模板默认、白色、黑色、自动对比或自定义颜色。支持多选改色、格式取样和工程保存。'
  ]}
 ]
 function showChanges(){
@@ -1889,8 +1901,9 @@ if([1,2,5,6,7,13,14,16,17].includes(o.t)||o.paint){
  const bg=o.paint|| (o.bg==='line'?d.colors[o.fillLine]||o.fillColor||color:fills[o.bg]||fills.white)
  rect(x,0,w+.01,100,bg);ink=contrast(bg)
 }
+if([1,2,3,4,5,13,16].includes(o.t))ink=textInk(o,ink,o.paint||([3,4].includes(o.t)?fills.yellow:fills[o.bg]||fills.white))
 if(o.t===9){
-let bg=o.paint||(o.inside?fills.yellow:fills.green);ink=contrast(bg);rect(x,0,w,100,bg)
+let bg=o.paint||(o.inside?fills.yellow:fills.green);ink=textInk(o,contrast(bg),bg);rect(x,0,w,100,bg)
 let lane=w/Number(o.lanes)
 if(+o.lanes>1){
 rect(x,34,w,66,fills.gray)
@@ -1978,12 +1991,12 @@ big(o.code||'1',start,nw,'left');pair(o.inside?'出口':'入口',o.inside?'Exit'
  c.restore();ink=baseInk
 }else if(o.t===10){
  const left=o.side!=='right',sign=left?1:-1,edge=left?x:x+w
- const plate=o.paint||(o.dark||o.hall?fills.gray:color);rect(x,0,w,100,plate);ink=contrast(plate)
+ const plate=o.paint||(o.dark||o.hall?fills.gray:color);rect(x,0,w,100,plate);ink=textInk(o,o.paint?contrast(plate):'#ffffff',plate)
  const tw=Math.min(numberWidth(o.track),w*.22),gap=12
  big(o.track,edge+sign*(13+tw/2),tw)
  const cn=o.lineCN||'线路',en=o.lineEN||'Line',hasDest=!!(o.cn||o.en)
  const space=w-tw-40-(o.dark?BAND+gap:0)
- const lw=Math.min(space*(hasDest ? .49 : 1),Math.max(65,measure(cn,29),measure(en,19)))
+ const lw=Math.min(space*(hasDest ? .49 : 1),Math.max(65,measure(cn,DESIGN.cn),measure(en,DESIGN.en)))
  const dw=Math.max(1,space-lw-gap)
  const align=left?'left':'right'
  let linePos=edge+sign*(tw+23)
@@ -1995,7 +2008,9 @@ big(o.code||'1',start,nw,'left');pair(o.inside?'出口':'入口',o.inside?'Exit'
   pair(cn,en,titlePos,limit,left?'right':'left')
   pair(o.cn,o.en,desPos,w*.46-20,align)
  }else{
-  pair(cn,en,linePos,lw,align)
+  // Both lines share the edge facing the stripe, even when the English name is shorter.
+  if(o.dark)pair(cn,en,linePos+sign*lw,lw,left?'right':'left')
+  else pair(cn,en,linePos,lw,align)
   let dp=linePos+sign*(lw+gap)
   if(o.dark){rect(left?dp:dp-BAND,20,BAND,80,color);dp+=sign*(BAND+gap)}
   pair(o.cn,o.en,dp,dw,align)
@@ -3004,12 +3019,31 @@ function studioPanel() {
     ],
     (m) => apply((v) => (v.fit = m)),
   )
+  const texts = list.filter(v=>[1,2,3,4,5,9,10,13,16].includes(v.t))
+  if(texts.length){
+    const current=texts[0], mixed=texts.some(v=>(v.textMode||'default')!==(current.textMode||'default'))
+    const modes=[['default','模板默认'],['white','白色'],['black','黑色'],['contrast','自动对比'],['custom','自定义']]
+    const select=control(box,'文字颜色',mixed?'mixed':current.textMode||'default',
+      mixed?[['mixed','多种颜色'],...modes]:modes,
+      value=>{if(value!=='mixed')change(()=>texts.forEach(v=>{v.textMode=value;if(value==='custom')v.textColor||='#ffffff'}))})
+    if(!mixed&&current.textMode==='custom'){
+      const color=control(box,'自定义文字颜色',current.textColor||'#ffffff',null,()=>{},'color')
+      let editing=false
+      color.oninput=()=>{if(!editing){record();editing=true}d.keep=true;for(const v of texts)v.textColor=color.value;draw()}
+      color.onchange=()=>{color.oninput();editing=false}
+    }
+    if(texts.some(v=>v.t===10)){
+      const hint=document.createElement('small')
+      hint.textContent='站台方向默认白字。浅色线路可选择黑色或自动对比。'
+      box.append(hint)
+    }
+  }
   control(box, '统一底色', o.paint || '#ffffff', null, (c) => apply((v) => (v.paint = c)), 'color')
   const styles = bar(box)
   button(styles, '还原底色', () => apply((v) => delete v.paint))
   button(styles, '取样', () => {
     brush = {}
-    for (const k of ['paint', 'fit', 'align', 'bg', 'dark']) brush[k] = o[k]
+    for (const k of ['paint', 'fit', 'align', 'bg', 'dark', 'textMode', 'textColor']) brush[k] = o[k]
     studioPanel()
   })
   if (brush) button(styles, '套用格式', () => apply((v) => Object.assign(v, brush)))

@@ -22,6 +22,13 @@ function contrast(hex) {
     .map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4))
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.179 ? '#000000' : 'white'
 }
+function textInk(item, fallback, background) {
+  if (item.textMode === 'white') return '#ffffff'
+  if (item.textMode === 'black') return '#000000'
+  if (item.textMode === 'custom' && /^#[a-f0-9]{6}$/i.test(item.textColor)) return item.textColor
+  if (item.textMode === 'contrast' && background) return contrast(background)
+  return fallback
+}
 function fitLabel(c, s, x, y, max, mode) {
   if (!s || max <= 0) return
   const measured = c.measureText(String(s)).width

@@ -175,12 +175,31 @@ function studioPanel() {
     ],
     (m) => apply((v) => (v.fit = m)),
   )
+  const texts = list.filter(v=>[1,2,3,4,5,9,10,13,16].includes(v.t))
+  if(texts.length){
+    const current=texts[0], mixed=texts.some(v=>(v.textMode||'default')!==(current.textMode||'default'))
+    const modes=[['default','模板默认'],['white','白色'],['black','黑色'],['contrast','自动对比'],['custom','自定义']]
+    const select=control(box,'文字颜色',mixed?'mixed':current.textMode||'default',
+      mixed?[['mixed','多种颜色'],...modes]:modes,
+      value=>{if(value!=='mixed')change(()=>texts.forEach(v=>{v.textMode=value;if(value==='custom')v.textColor||='#ffffff'}))})
+    if(!mixed&&current.textMode==='custom'){
+      const color=control(box,'自定义文字颜色',current.textColor||'#ffffff',null,()=>{},'color')
+      let editing=false
+      color.oninput=()=>{if(!editing){record();editing=true}d.keep=true;for(const v of texts)v.textColor=color.value;draw()}
+      color.onchange=()=>{color.oninput();editing=false}
+    }
+    if(texts.some(v=>v.t===10)){
+      const hint=document.createElement('small')
+      hint.textContent='站台方向默认白字。浅色线路可选择黑色或自动对比。'
+      box.append(hint)
+    }
+  }
   control(box, '统一底色', o.paint || '#ffffff', null, (c) => apply((v) => (v.paint = c)), 'color')
   const styles = bar(box)
   button(styles, '还原底色', () => apply((v) => delete v.paint))
   button(styles, '取样', () => {
     brush = {}
-    for (const k of ['paint', 'fit', 'align', 'bg', 'dark']) brush[k] = o[k]
+    for (const k of ['paint', 'fit', 'align', 'bg', 'dark', 'textMode', 'textColor']) brush[k] = o[k]
     studioPanel()
   })
   if (brush) button(styles, '套用格式', () => apply((v) => Object.assign(v, brush)))
